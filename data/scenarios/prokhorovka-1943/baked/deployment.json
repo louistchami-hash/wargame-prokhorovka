@@ -1,0 +1,280 @@
+{
+ "placements": [
+  {
+   "unit": "de.2sspzk",
+   "role": "hq",
+   "pos": {
+    "x": -5621.24,
+    "y": -5003.11
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "PC du corps non documenté : placé en arrière du dispositif, sur l'axe de ravitaillement."
+   }
+  },
+  {
+   "unit": "de.lssah",
+   "role": "hq",
+   "pos": {
+    "x": -716.72,
+    "y": -32.21
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "PC de la LSSAH sur la cote 241.6 (D §2, [A]) ; position de la cote estimée [C]."
+   }
+  },
+  {
+   "unit": "de.totenkopf",
+   "role": "hq",
+   "pos": {
+    "x": -6457.08,
+    "y": 894.02
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Au sud de la Psel, derrière la tête de pont (cartes de la bataille)."
+   }
+  },
+  {
+   "unit": "de.dasreich",
+   "role": "hq",
+   "pos": {
+    "x": -1756.56,
+    "y": -4783.36
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Au sud de la voie ferrée, derrière le front Storozhevoye–Vinogradovka (cartes de la bataille)."
+   }
+  },
+  {
+   "unit": "de.167id",
+   "role": "hq",
+   "pos": {
+    "x": -2812.85,
+    "y": -9121.53
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "À droite (au sud) de Das Reich (D §3)."
+   }
+  },
+  {
+   "unit": "su.5gta",
+   "role": "hq",
+   "pos": {
+    "x": 7573.85,
+    "y": 5122.99
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "PC de l'armée à Skorovka (hors carte) ; pion placé au poste d'observation présumé près de Prokhorovka."
+   }
+  },
+  {
+   "unit": "su.18tk",
+   "role": "hq",
+   "pos": {
+    "x": 1963.63,
+    "y": 5006.56
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Entre la Psel et Oktiabrski, troisième échelon et QG du corps (D §4.1) ; d'après les cartes de la bataille."
+   }
+  },
+  {
+   "unit": "su.29tk",
+   "role": "hq",
+   "pos": {
+    "x": 5051.84,
+    "y": 2449.93
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Au sud-ouest de Prokhorovka, de part et d'autre de la voie ferrée (cartes de la bataille)."
+   }
+  },
+  {
+   "unit": "su.5gvmk",
+   "role": "hq",
+   "pos": {
+    "x": 6307.19,
+    "y": 8681.28
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "En réserve au nord-est (D §4.1) ; carte de la nuit du 11/07."
+   }
+  },
+  {
+   "unit": "su.2gvtk",
+   "role": "hq",
+   "pos": {
+    "x": 4568.73,
+    "y": -6672.85
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Secteur Belenikhino–Vinogradovka, flanc de Das Reich (D §4.1)."
+   }
+  },
+  {
+   "unit": "su.2tk",
+   "role": "hq",
+   "pos": {
+    "x": 4563.24,
+    "y": -442.98
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Vers Storozhevoye et Iamki (169e Brigade, D §4.1) ; d'après les cartes de la bataille."
+   }
+  },
+  {
+   "unit": "su.9gvvdd",
+   "role": "hq",
+   "pos": {
+    "x": 3858.3,
+    "y": 3450.15
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Devant Prokhorovka, autour de la cote 252.2 (D §4.2)."
+   }
+  },
+  {
+   "unit": "su.95gvsd",
+   "role": "hq",
+   "pos": {
+    "x": -6168.63,
+    "y": 7346.11
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Au nord de la Psel, face à la tête de pont de Totenkopf (D §4.2)."
+   }
+  },
+  {
+   "unit": "su.52gvsd",
+   "role": "hq",
+   "pos": {
+    "x": -2804.22,
+    "y": 6786.94
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Au nord de la Psel, à l'est de la tête de pont (D §4.2, carte de la nuit du 11/07)."
+   }
+  },
+  {
+   "unit": "su.42gvsd",
+   "role": "hq",
+   "pos": {
+    "x": 3225.2,
+    "y": 6230.94
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Derrière les 18e et 29e Corps blindés, dont elle doit consolider les gains (D §4.2)."
+   }
+  },
+  {
+   "unit": "su.183sd",
+   "role": "hq",
+   "pos": {
+    "x": 2528.96,
+    "y": -3781.81
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "carte-utilisateur-1207",
+     "wikimedia-night-1107",
+     "prompt-partie-d"
+    ],
+    "note": "Secteur sud, Storozhevoye–Vinogradovka (D §4.2)."
+   }
+  }
+ ],
+ "meta": {
+  "sourcesHash": "529ad47bd144c28e",
+  "generator": "bake-terrain/1"
+ }
+}

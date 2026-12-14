@@ -161,7 +161,22 @@ export const ScenarioFile = z.strictObject({
   date: z.iso.date(),
   clock: Clock,
   scale: Scale,
-  map: z.strictObject({ terrain: z.string(), origin: z.strictObject({ lat: z.number(), lon: z.number() }) }),
+  map: z.strictObject({
+    /** Fichiers éditables (GeoJSON WGS84) et dossier des données cuites, relatifs au dossier du scénario. */
+    terrain: z.string(),
+    deployment: z.string(),
+    baked: z.string(),
+    /** Types de terrain partagés, relatif à data/. */
+    terrainTypes: z.string(),
+    /** Origine de la projection locale (Transverse Mercator). */
+    origin: z.strictObject({ lat: z.number(), lon: z.number() }),
+    /** Emprise jouable en mètres locaux. */
+    extent_m: z.strictObject({ minX: z.number(), minY: z.number(), maxX: z.number(), maxY: z.number() }),
+    elevation: z.strictObject({
+      source: z.literal("aws-terrarium"), zoom: z.number().int().min(8).max(15), cellSize_m: z.number().positive(),
+    }),
+    prov: Provenance,
+  }),
   weather: z.array(WeatherHour),
   sides: z.record(SideId, SideConfig),
   defaultPlayerSide: SideId,

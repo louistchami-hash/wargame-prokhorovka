@@ -1,0 +1,481 @@
+{
+  "$schema": "../../../schemas/oob.schema.json",
+  "side": "SU",
+  "defs": [
+    {
+      "id": "su.5gta",
+      "name": "5e Armée blindée de la Garde",
+      "shortName": "5 gv. TA",
+      "side": "SU",
+      "designation": "army",
+      "sizeSymbol": "XXXX",
+      "level": 0,
+      "branch": "tank",
+      "motorized": true,
+      "originalParentId": null,
+      "isHQ": false,
+      "commander": {
+        "name": "Pavel Rotmistrov",
+        "rank": "lieutenant-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "su.18tk",
+      "name": "18e Corps blindé",
+      "shortName": "18 tk",
+      "side": "SU",
+      "designation": "tankCorps",
+      "sizeSymbol": "XXX",
+      "level": 2,
+      "branch": "tank",
+      "motorized": true,
+      "originalParentId": "su.5gta",
+      "isHQ": false,
+      "commander": {
+        "name": "B. S. Bakharov",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "su.29tk",
+      "name": "29e Corps blindé",
+      "shortName": "29 tk",
+      "side": "SU",
+      "designation": "tankCorps",
+      "sizeSymbol": "XXX",
+      "level": 2,
+      "branch": "tank",
+      "motorized": true,
+      "originalParentId": "su.5gta",
+      "isHQ": false,
+      "commander": {
+        "name": "I. F. Kirichenko",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "su.5gvmk",
+      "name": "5e Corps mécanisé de la Garde",
+      "shortName": "5 gv. mk",
+      "side": "SU",
+      "designation": "mechCorps",
+      "sizeSymbol": "XXX",
+      "level": 2,
+      "branch": "mechanized",
+      "motorized": true,
+      "originalParentId": "su.5gta",
+      "isHQ": false,
+      "commander": {
+        "name": "B. M. Skvortsov",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ],
+        "note": "En réserve le 12/07 : engagé par l'IA seulement sur déclencheur (décision Q7). Deux brigades mécanisées envoyées au sud (absentes) : détail au jalon 2."
+      }
+    },
+    {
+      "id": "su.2gvtk",
+      "name": "2e Corps blindé de la Garde « Tatsinskaïa »",
+      "shortName": "2 gv. tk",
+      "side": "SU",
+      "designation": "tankCorps",
+      "sizeSymbol": "XXX",
+      "level": 2,
+      "branch": "tank",
+      "motorized": true,
+      "originalParentId": "su.5gta",
+      "isHQ": false,
+      "commander": {
+        "name": "A. S. Burdeiny",
+        "rank": "colonel",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ],
+        "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07 ; sa 26e Brigade blindée de la Garde est absente (décision Q7)."
+      }
+    },
+    {
+      "id": "su.2tk",
+      "name": "2e Corps blindé",
+      "shortName": "2 tk",
+      "side": "SU",
+      "designation": "tankCorps",
+      "sizeSymbol": "XXX",
+      "level": 2,
+      "branch": "tank",
+      "motorized": true,
+      "originalParentId": "su.5gta",
+      "isHQ": false,
+      "commander": {
+        "name": "A. F. Popov",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ],
+        "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07."
+      }
+    },
+    {
+      "id": "su.5gva",
+      "name": "5e Armée de la Garde",
+      "shortName": "5 gv. A",
+      "side": "SU",
+      "designation": "army",
+      "sizeSymbol": "XXXX",
+      "level": 0,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": null,
+      "isHQ": false,
+      "commander": {
+        "name": "A. S. Jadov",
+        "rank": "lieutenant-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "su.33gvsk",
+      "name": "33e Corps de fusiliers de la Garde",
+      "shortName": "33 gv. sk",
+      "side": "SU",
+      "designation": "rifleCorps",
+      "sizeSymbol": "XXX",
+      "level": 1,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.5gva",
+      "isHQ": false,
+      "commander": {
+        "name": "Iossif Popov",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.9gvvdd",
+      "name": "9e Division aéroportée de la Garde",
+      "shortName": "9 gv. vdd",
+      "side": "SU",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "airborne",
+      "motorized": false,
+      "originalParentId": "su.33gvsk",
+      "isHQ": false,
+      "commander": {
+        "name": "A. M. Sazonov",
+        "rank": "colonel",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ],
+        "note": "Combat en infanterie."
+      }
+    },
+    {
+      "id": "su.95gvsd",
+      "name": "95e Division de fusiliers de la Garde",
+      "shortName": "95 gv. sd",
+      "side": "SU",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.33gvsk",
+      "isHQ": false,
+      "commander": {
+        "name": "A. N. Liakhov",
+        "rank": "colonel",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.42gvsd",
+      "name": "42e Division de fusiliers de la Garde",
+      "shortName": "42 gv. sd",
+      "side": "SU",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.5gva",
+      "isHQ": false,
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ],
+        "note": "Indépendante au sein de la 5e Armée de la Garde selon Wikipédia (tranche I12 : ni 32e ni 33e Corps de fusiliers de la Garde). Deux régiments (D §4.2)."
+      }
+    },
+    {
+      "id": "su.6gva",
+      "name": "6e Armée de la Garde",
+      "shortName": "6 gv. A",
+      "side": "SU",
+      "designation": "army",
+      "sizeSymbol": "XXXX",
+      "level": 0,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": null,
+      "isHQ": false,
+      "commander": {
+        "name": "I. M. Tchistiakov",
+        "rank": "lieutenant-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.23gvsk",
+      "name": "23e Corps de fusiliers de la Garde",
+      "shortName": "23 gv. sk",
+      "side": "SU",
+      "designation": "rifleCorps",
+      "sizeSymbol": "XXX",
+      "level": 1,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.6gva",
+      "isHQ": false,
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.52gvsd",
+      "name": "52e Division de fusiliers de la Garde",
+      "shortName": "52 gv. sd",
+      "side": "SU",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.23gvsk",
+      "isHQ": false,
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ],
+        "note": "Très affaiblie (D §4.2)."
+      }
+    },
+    {
+      "id": "su.69a",
+      "name": "69e Armée",
+      "shortName": "69 A",
+      "side": "SU",
+      "designation": "army",
+      "sizeSymbol": "XXXX",
+      "level": 0,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": null,
+      "isHQ": false,
+      "commander": {
+        "name": "V. D. Kriouchenkine",
+        "rank": "lieutenant-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.48sk",
+      "name": "48e Corps de fusiliers",
+      "shortName": "48 sk",
+      "side": "SU",
+      "designation": "rifleCorps",
+      "sizeSymbol": "XXX",
+      "level": 1,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.69a",
+      "isHQ": false,
+      "commander": {
+        "name": "Z. Z. Rogozny",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "wiki-kursk-oob"
+        ]
+      }
+    },
+    {
+      "id": "su.183sd",
+      "name": "183e Division de fusiliers",
+      "shortName": "183 sd",
+      "side": "SU",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "rifle",
+      "motorized": false,
+      "originalParentId": "su.48sk",
+      "isHQ": false,
+      "commander": {
+        "name": "A. S. Kostitsyne",
+        "rank": "major-général",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ]
+      }
+    }
+  ],
+  "initial": []
+}

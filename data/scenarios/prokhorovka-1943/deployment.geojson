@@ -1,0 +1,375 @@
+{
+ "type": "FeatureCollection",
+ "name": "prokhorovka-1943-deploiement",
+ "description": "Positions des QG de formation au matin du 12/07/1943 (WGS84). Provisoires (confiance C) jusqu'au placement des bataillons au jalon 2.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.2sspzk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "PC du corps non documenté : placé en arrière du dispositif, sur l'axe de ravitaillement."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.56,
+     50.955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "PC de la LSSAH sur la cote 241.6 (D §2, [A]) ; position de la cote estimée [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.62979,
+     50.99971
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Au sud de la Psel, derrière la tête de pont (cartes de la bataille)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.548,
+     51.008
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Au sud de la voie ferrée, derrière le front Storozhevoye–Vinogradovka (cartes de la bataille)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.615,
+     50.957
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "À droite (au sud) de Das Reich (D §3)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6,
+     50.918
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gta",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "PC de l'armée à Skorovka (hors carte) ; pion placé au poste d'observation présumé près de Prokhorovka."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.748,
+     51.046
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Entre la Psel et Oktiabrski, troisième échelon et QG du corps (D §4.1) ; d'après les cartes de la bataille."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.668,
+     51.045
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Au sud-ouest de Prokhorovka, de part et d'autre de la voie ferrée (cartes de la bataille)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.712,
+     51.022
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "En réserve au nord-est (D §4.1) ; carte de la nuit du 11/07."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.73,
+     51.078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Secteur Belenikhino–Vinogradovka, flanc de Das Reich (D §4.1)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.705,
+     50.94
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Vers Storozhevoye et Iamki (169e Brigade, D §4.1) ; d'après les cartes de la bataille."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.705,
+     50.996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Devant Prokhorovka, autour de la cote 252.2 (D §4.2)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.695,
+     51.031
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Au nord de la Psel, face à la tête de pont de Totenkopf (D §4.2)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.552,
+     51.066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Au nord de la Psel, à l'est de la tête de pont (D §4.2, carte de la nuit du 11/07)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6,
+     51.061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Derrière les 18e et 29e Corps blindés, dont elle doit consolider les gains (D §4.2)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.686,
+     51.056
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "prompt-partie-d"
+     ],
+     "note": "Secteur sud, Storozhevoye–Vinogradovka (D §4.2)."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.676,
+     50.966
+    ]
+   }
+  }
+ ]
+}

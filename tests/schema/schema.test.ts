@@ -52,6 +52,8 @@ describe("exemples JSON", () => {
 
 describe("données du dépôt", () => {
   it("scenario.json et sources.json sont valides", () => {
+    const r = ScenarioFile.safeParse(readJson("data/scenarios/prokhorovka-1943/scenario.json"));
+    expect(r.success, r.success ? "" : JSON.stringify(r.error.issues)).toBe(true);
     expect(ScenarioFile.safeParse(readJson("data/scenarios/prokhorovka-1943/scenario.json")).success).toBe(true);
     expect(SourcesFile.safeParse(readJson("data/scenarios/prokhorovka-1943/sources.json")).success).toBe(true);
   });

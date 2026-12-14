@@ -176,9 +176,27 @@
   },
   "map": {
     "terrain": "terrain.geojson",
+    "deployment": "deployment.geojson",
+    "baked": "baked",
+    "terrainTypes": "terrain/terrain-types.json",
     "origin": {
       "lat": 51.0,
-      "lon": 36.62
+      "lon": 36.64
+    },
+    "extent_m": {
+      "minX": -11000,
+      "minY": -11000,
+      "maxX": 11000,
+      "maxY": 11000
+    },
+    "elevation": {
+      "source": "aws-terrarium",
+      "zoom": 13,
+      "cellSize_m": 25
+    },
+    "prov": {
+      "confidence": "design",
+      "note": "Emprise de 22 × 22 km centrée sur 51,00 N, 36,64 E : du Krasny Oktiabr (ouest) à l'est de Prokhorovka, de la Psel nord jusqu'au sud de Belenikhino. Couvre l'arc de combat de D §1."
     }
   },
   "weather": [

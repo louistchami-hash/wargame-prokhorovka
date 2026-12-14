@@ -1,0 +1,552 @@
+{
+  "$schema": "../../schemas/terrain-types.schema.json",
+  "defaultArea": "steppe",
+  "areas": [
+    {
+      "id": "steppe",
+      "label": "Champs et steppe",
+      "speed": {
+        "tracked_heavy": 1,
+        "tracked_medium": 1,
+        "tracked_light": 1,
+        "halftrack": 1,
+        "wheeled": 1,
+        "towed": 1,
+        "foot": 1
+      },
+      "cover": {
+        "direct": 0.05,
+        "indirect": 0.05
+      },
+      "concealment": 0.25,
+      "losHeight_m": 0,
+      "defenseMod": 1.0,
+      "supplyCost": 1,
+      "influenceBlock": 0,
+      "prov": {
+        "confidence": "design",
+        "note": "Terrain par défaut : champs de céréales hautes en juillet, steppe ouverte. Référence des multiplicateurs."
+      }
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "speed": {
+        "tracked_heavy": 0.6,
+        "tracked_medium": 0.6,
+        "tracked_light": 0.65,
+        "halftrack": 0.6,
+        "wheeled": 0.7,
+        "towed": 0.6,
+        "foot": 0.8
+      },
+      "cover": {
+        "direct": 0.4,
+        "indirect": 0.35
+      },
+      "concealment": 0.6,
+      "losHeight_m": 6,
+      "defenseMod": 1.5,
+      "supplyCost": 1,
+      "influenceBlock": 0.2,
+      "prov": {
+        "confidence": "design",
+        "note": "Isbas, jardins et vergers : couvert défensif et ralentissement (C §4)."
+      }
+    },
+    {
+      "id": "town",
+      "label": "Bourg",
+      "speed": {
+        "tracked_heavy": 0.5,
+        "tracked_medium": 0.5,
+        "tracked_light": 0.55,
+        "halftrack": 0.5,
+        "wheeled": 0.7,
+        "towed": 0.5,
+        "foot": 0.75
+      },
+      "cover": {
+        "direct": 0.5,
+        "indirect": 0.45
+      },
+      "concealment": 0.7,
+      "losHeight_m": 10,
+      "defenseMod": 1.8,
+      "supplyCost": 1,
+      "influenceBlock": 0.3,
+      "prov": {
+        "confidence": "design",
+        "note": "Prokhorovka : bâti plus dense, gare."
+      }
+    },
+    {
+      "id": "sovkhoz",
+      "label": "Sovkhoz",
+      "speed": {
+        "tracked_heavy": 0.6,
+        "tracked_medium": 0.6,
+        "tracked_light": 0.65,
+        "halftrack": 0.6,
+        "wheeled": 0.7,
+        "towed": 0.6,
+        "foot": 0.8
+      },
+      "cover": {
+        "direct": 0.45,
+        "indirect": 0.4
+      },
+      "concealment": 0.55,
+      "losHeight_m": 8,
+      "defenseMod": 1.6,
+      "supplyCost": 1,
+      "influenceBlock": 0.2,
+      "prov": {
+        "confidence": "design",
+        "note": "Ferme d'État : bâtiments en dur, points d'appui (D §2)."
+      }
+    },
+    {
+      "id": "wood",
+      "label": "Bois",
+      "speed": {
+        "tracked_heavy": 0.3,
+        "tracked_medium": 0.35,
+        "tracked_light": 0.4,
+        "halftrack": 0.25,
+        "wheeled": 0.15,
+        "towed": 0.2,
+        "foot": 0.7
+      },
+      "cover": {
+        "direct": 0.3,
+        "indirect": 0.3
+      },
+      "concealment": 0.8,
+      "losHeight_m": 12,
+      "defenseMod": 1.3,
+      "supplyCost": 2,
+      "influenceBlock": 0.3,
+      "prov": {
+        "confidence": "design",
+        "note": "Bosquets et bois : couvert léger, masque la vue (C §4)."
+      }
+    },
+    {
+      "id": "balka",
+      "label": "Ravin (balka)",
+      "speed": {
+        "tracked_heavy": 0.15,
+        "tracked_medium": 0.2,
+        "tracked_light": 0.25,
+        "halftrack": 0.15,
+        "wheeled": 0.1,
+        "towed": 0.1,
+        "foot": 0.8
+      },
+      "cover": {
+        "direct": 0.5,
+        "indirect": 0.3
+      },
+      "concealment": 0.7,
+      "losHeight_m": 0,
+      "defenseMod": 1.3,
+      "supplyCost": 2.5,
+      "influenceBlock": 0.2,
+      "prov": {
+        "confidence": "design",
+        "note": "Obstacle aux blindés, couvert et couloir d'infiltration pour l'infanterie (D §2, C §4). Le creux lui-même est porté par le relief."
+      }
+    },
+    {
+      "id": "floodplain",
+      "label": "Prairie humide (vallée)",
+      "speed": {
+        "tracked_heavy": 0.55,
+        "tracked_medium": 0.6,
+        "tracked_light": 0.7,
+        "halftrack": 0.5,
+        "wheeled": 0.4,
+        "towed": 0.4,
+        "foot": 0.8
+      },
+      "cover": {
+        "direct": 0.05,
+        "indirect": 0.1
+      },
+      "concealment": 0.35,
+      "losHeight_m": 1,
+      "defenseMod": 1.1,
+      "supplyCost": 1.5,
+      "influenceBlock": 0.1,
+      "prov": {
+        "confidence": "design",
+        "note": "Fond de la vallée de la Psel, sol meuble."
+      }
+    },
+    {
+      "id": "wetland",
+      "label": "Marais",
+      "speed": {
+        "tracked_heavy": 0.1,
+        "tracked_medium": 0.15,
+        "tracked_light": 0.25,
+        "halftrack": 0.15,
+        "wheeled": 0.05,
+        "towed": 0.05,
+        "foot": 0.4
+      },
+      "cover": {
+        "direct": 0.05,
+        "indirect": 0.15
+      },
+      "concealment": 0.45,
+      "losHeight_m": 2,
+      "defenseMod": 1.2,
+      "supplyCost": 4,
+      "influenceBlock": 0.4,
+      "prov": {
+        "confidence": "design",
+        "note": "Zones humides des rives de la Psel (D §2)."
+      }
+    }
+  ],
+  "lines": [
+    {
+      "id": "river",
+      "label": "Rivière",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_medium": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_light": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "halftrack": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "wheeled": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "towed": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 30,
+          "disorg": 20
+        }
+      },
+      "prov": {
+        "confidence": "design",
+        "note": "Psel : infranchissable aux véhicules hors ponts, gués et ponts du génie (D §2). L'infanterie passe à gué lentement."
+      }
+    },
+    {
+      "id": "stream",
+      "label": "Ruisseau",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 15,
+          "disorg": 10
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 10,
+          "disorg": 8
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 10,
+          "disorg": 8
+        },
+        "halftrack": {
+          "allowed": true,
+          "time_min": 15,
+          "disorg": 10
+        },
+        "wheeled": {
+          "allowed": true,
+          "time_min": 30,
+          "disorg": 15
+        },
+        "towed": {
+          "allowed": true,
+          "time_min": 30,
+          "disorg": 15
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 5,
+          "disorg": 3
+        }
+      },
+      "prov": {
+        "confidence": "design",
+        "note": "Ruisseau, souvent au fond d'un ravin : ralentissement au franchissement."
+      }
+    },
+    {
+      "id": "road_main",
+      "label": "Route principale",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "halftrack": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "wheeled": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "towed": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        }
+      },
+      "along": {
+        "tracked_heavy": 1.0,
+        "tracked_medium": 1.0,
+        "tracked_light": 1.0,
+        "halftrack": 1.0,
+        "wheeled": 1.0,
+        "towed": 1.0,
+        "foot": 1.0
+      },
+      "prov": {
+        "confidence": "design",
+        "note": "Vitesse sur route : 100 % de la vitesse sur route du matériel (C §9.1)."
+      }
+    },
+    {
+      "id": "road_dirt",
+      "label": "Chemin de terre",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "halftrack": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "wheeled": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "towed": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 0,
+          "disorg": 0
+        }
+      },
+      "along": {
+        "tracked_heavy": 0.85,
+        "tracked_medium": 0.85,
+        "tracked_light": 0.9,
+        "halftrack": 0.85,
+        "wheeled": 0.75,
+        "towed": 0.75,
+        "foot": 1.0
+      },
+      "prov": {
+        "confidence": "design",
+        "note": "Chemin de terre : fraction de la vitesse sur route ; à réduire par sol mouillé (météo)."
+      }
+    },
+    {
+      "id": "railway",
+      "label": "Voie ferrée",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "halftrack": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "wheeled": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "towed": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 2,
+          "disorg": 2
+        }
+      },
+      "losHeight_m": 0,
+      "prov": {
+        "confidence": "design",
+        "note": "Voie ferrée sans remblai notable."
+      }
+    },
+    {
+      "id": "rail_embankment",
+      "label": "Voie ferrée en remblai",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 10,
+          "disorg": 10
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 8,
+          "disorg": 8
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 8,
+          "disorg": 8
+        },
+        "halftrack": {
+          "allowed": true,
+          "time_min": 12,
+          "disorg": 12
+        },
+        "wheeled": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "towed": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 3,
+          "disorg": 2
+        }
+      },
+      "losHeight_m": 4,
+      "prov": {
+        "confidence": "design",
+        "note": "Remblai : obstacle partiel pour les blindés (D §2) ; roues : seulement aux passages à niveau. Masque de vue de 4 m."
+      }
+    },
+    {
+      "id": "at_ditch",
+      "label": "Fossé antichar",
+      "crossing": {
+        "tracked_heavy": {
+          "allowed": true,
+          "time_min": 45,
+          "disorg": 30
+        },
+        "tracked_medium": {
+          "allowed": true,
+          "time_min": 40,
+          "disorg": 30
+        },
+        "tracked_light": {
+          "allowed": true,
+          "time_min": 40,
+          "disorg": 30
+        },
+        "halftrack": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "wheeled": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "towed": {
+          "allowed": false,
+          "time_min": 0,
+          "disorg": 0
+        },
+        "foot": {
+          "allowed": true,
+          "time_min": 5,
+          "disorg": 5
+        }
+      },
+      "engineersNegate": true,
+      "prov": {
+        "confidence": "design",
+        "note": "Obstacle aux blindés sauf génie ou franchissement lent (C §4) ; aucun épisode scripté (D §2)."
+      }
+    }
+  ]
+}

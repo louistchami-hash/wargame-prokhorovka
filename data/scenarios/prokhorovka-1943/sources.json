@@ -28,7 +28,8 @@
       "title": "Battle of Prokhorovka — Wikipedia",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Prokhorovka",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "wiki-kursk-oob",
@@ -36,7 +37,8 @@
       "title": "Battle of Kursk order of battle — Wikipedia",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Battle_of_Kursk_order_of_battle",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "zamulin-acg-05",
@@ -143,7 +145,8 @@
       ],
       "publisher": "The Dupuy Institute",
       "url": "https://dupuyinstitute.org/2019/08/30/where-were-the-181st-and-170th-tank-brigades-on-12-july/",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "dupuy-xviii-opponents",
@@ -154,7 +157,8 @@
       ],
       "publisher": "The Dupuy Institute",
       "url": "https://dupuyinstitute.org/2019/08/14/who-all-was-facing-the-xviii-tank-corps/",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "dupuy-29tc-losses",
@@ -198,7 +202,9 @@
       ],
       "publisher": "The Dupuy Institute",
       "url": "https://dupuyinstitute.org/2021/03/18/storozhevoye-map-for-the-game-prokhorovka/",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14",
+      "note": "Photo aérienne allemande du 21/06/1943 (bois et village de Storozhevoye). Commentaires de B. Wheatley (19-21/03/2021) : au plus 16 blindés perdus définitivement par le IIe Corps blindé SS du 11 au 20/07/1943, au plus 522 blindés en inventaire le 11/07 ; fossé antichar."
     },
     {
       "id": "dupuy-map-oktyabrskii",
@@ -209,7 +215,8 @@
       ],
       "publisher": "The Dupuy Institute",
       "url": "https://dupuyinstitute.org/2021/03/25/oktyabrskii-map-for-the-game-prokhorovka/",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "dupuy-eastern-front",
@@ -278,7 +285,8 @@
       "title": "Prokhorovka, Battle of Kursk, night 11 July (Wikimedia)",
       "publisher": "Wikimedia Commons",
       "url": "https://en.wikipedia.org/wiki/File:Prokhorovka,_Battle_of_Kursk,_night_11_July.png",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "berkeley-german-maps",
@@ -302,7 +310,8 @@
       "title": "AWS Terrain Tiles (Mapzen, dérivées notamment du SRTM ~30 m)",
       "publisher": "Amazon Web Services / Mapzen",
       "url": "https://registry.opendata.aws/terrain-tiles/",
-      "status": "unconsulted"
+      "status": "consulted",
+      "consulted": "2026-12-14"
     },
     {
       "id": "osm",
@@ -311,7 +320,7 @@
       "publisher": "OpenStreetMap contributors",
       "url": "https://www.openstreetmap.org/",
       "status": "unconsulted",
-      "note": "Carte d'aujourd'hui : n'utiliser que pour la géométrie stable (Psel, voie ferrée, emplacement des villages anciens)."
+      "note": "Carte d'aujourd'hui : n'utiliser que pour la géométrie stable (Psel, voie ferrée, emplacement des villages anciens). Lu via Overture Maps (overture-2026-11-18)."
     },
     {
       "id": "opentopomap",
@@ -394,6 +403,28 @@
       ],
       "year": 2021,
       "status": "offline"
+    },
+    {
+      "id": "overture-2026-11-18",
+      "kind": "dataset",
+      "title": "Overture Maps Foundation, version 2026-11-18 (thèmes base, transportation, divisions, places), dérivés d'OpenStreetMap",
+      "publisher": "Overture Maps Foundation",
+      "url": "https://docs.overturemaps.org/",
+      "status": "consulted",
+      "consulted": "2026-12-14",
+      "note": "Lu sur le miroir S3 officiel (overturemaps-us-west-2) faute d'accès à Overpass. Données OSM sous licence ODbL."
+    },
+    {
+      "id": "wheatley-2021-jsms",
+      "kind": "article",
+      "title": "Article de Ben Wheatley sur la bataille de Prokhorovka d'après les photographies aériennes allemandes (DOI 10.1080/16161262.2021.1889278)",
+      "authors": [
+        "Ben Wheatley"
+      ],
+      "year": 2021,
+      "url": "https://doi.org/10.1080/16161262.2021.1889278",
+      "status": "unconsulted",
+      "note": "Cité par l'auteur dans les commentaires de dupuy-map-storozhevoye : fossé antichar relevé sur la photo GX-3734-SK-61 du 16/07/1943 ; inventaires SS du 20/07 et du 1/08/1943. Titre exact à relever."
     }
   ]
 }

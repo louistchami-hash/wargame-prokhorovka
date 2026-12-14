@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/oob.schema.json",
+  "side": "DE",
+  "defs": [
+    {
+      "id": "de.2sspzk",
+      "name": "IIe Corps blindé SS (II. SS-Panzerkorps)",
+      "shortName": "II. SS-PzK",
+      "side": "DE",
+      "designation": "corps",
+      "sizeSymbol": "XXX",
+      "level": 1,
+      "branch": "panzer",
+      "motorized": true,
+      "originalParentId": null,
+      "isHQ": false,
+      "commander": {
+        "name": "Paul Hausser",
+        "rank": "SS-Obergruppenführer",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d",
+            "wiki-kursk-oob"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "de.lssah",
+      "name": "1re Division de grenadiers blindés SS « Leibstandarte SS Adolf Hitler »",
+      "shortName": "LSSAH",
+      "side": "DE",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "panzergrenadier",
+      "motorized": true,
+      "originalParentId": "de.2sspzk",
+      "isHQ": false,
+      "commander": {
+        "name": "Theodor Wisch",
+        "rank": "SS-Brigadeführer",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "de.dasreich",
+      "name": "2e Division de grenadiers blindés SS « Das Reich »",
+      "shortName": "Das Reich",
+      "side": "DE",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "panzergrenadier",
+      "motorized": true,
+      "originalParentId": "de.2sspzk",
+      "isHQ": false,
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "de.totenkopf",
+      "name": "3e Division de grenadiers blindés SS « Totenkopf »",
+      "shortName": "Totenkopf",
+      "side": "DE",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "panzergrenadier",
+      "motorized": true,
+      "originalParentId": "de.2sspzk",
+      "isHQ": false,
+      "commander": {
+        "name": "Hermann Priess",
+        "rank": "SS-Brigadeführer",
+        "prov": {
+          "confidence": "B",
+          "source": [
+            "prompt-partie-d"
+          ]
+        }
+      },
+      "prov": {
+        "confidence": "B",
+        "source": [
+          "prompt-partie-d"
+        ]
+      }
+    },
+    {
+      "id": "de.167id",
+      "name": "167e Division d'infanterie (éléments)",
+      "shortName": "167. ID",
+      "side": "DE",
+      "designation": "division",
+      "sizeSymbol": "XX",
+      "level": 2,
+      "branch": "infantry",
+      "motorized": false,
+      "originalParentId": "de.2sspzk",
+      "isHQ": false,
+      "prov": {
+        "confidence": "C",
+        "source": [
+          "prompt-partie-d",
+          "wiki-kursk-oob"
+        ],
+        "note": "Éléments à droite de Das Reich, dont elle reprend une partie du secteur le 12/07 (D §3). Rattachée au XLVIIIe Corps blindé au 5/07 (Wikipédia) : rattachement au IIe Corps blindé SS le 12/07 à vérifier au jalon 2."
+      }
+    }
+  ],
+  "initial": []
+}

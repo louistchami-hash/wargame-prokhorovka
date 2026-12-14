@@ -4,7 +4,7 @@ import { Deg, EquipmentId, Polyline, Provenance, SideId, sourced, UnitId, Vec2 }
 
 export const Branch = z.enum([
   "panzer", "panzergrenadier", "tank", "heavyTank", "motorRifle", "mechanized",
-  "rifle", "airborne", "artillery", "rocketArtillery", "spArtillery", "antitank",
+  "rifle", "infantry", "airborne", "artillery", "rocketArtillery", "spArtillery", "antitank",
   "assaultGun", "recon", "engineer", "antiair", "motorcycle", "signals", "hq",
 ]);
 export type Branch = z.infer<typeof Branch>;

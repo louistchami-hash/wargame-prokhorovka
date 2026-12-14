@@ -17,13 +17,17 @@
     "test:watch": "vitest",
     "validate": "tsx tools/validate-data.ts",
     "schemas": "tsx tools/export-json-schemas.ts",
-    "test:smoke": "playwright test --trace off"
+    "test:smoke": "playwright test --trace off",
+    "fetch-elevation": "tsx tools/fetch-elevation.ts",
+    "bake": "tsx tools/bake-terrain.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
     "eslint": "^10.17.0",
+    "pngjs": "^7.0.0",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
@@ -31,6 +35,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@fontsource/roboto-condensed": "^5.3.1",
     "pixi.js": "^8.23.0",
     "zod": "^4.6.7"
   }
