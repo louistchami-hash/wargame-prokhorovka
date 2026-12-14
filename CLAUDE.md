@@ -1,0 +1,41 @@
+# CLAUDE.md — règles du projet (à lire en premier)
+
+Wargame opératif à mouvement libre, navigateur. Scénario V1 : Prokhorovka, 12 juillet 1943.
+
+## Documents de référence (`docs/`)
+Ordre de priorité en cas de contradiction :
+1. `docs/PROMPT_COMPLET.md` **partie B** (décisions validées) ;
+2. `docs/CONCEPTION_V1.md` (architecture, schémas, jalons) ;
+3. `docs/PROMPT_COMPLET.md` partie C (cahier des charges).
+Données historiques : partie D ; sources : partie E. Images : `docs/references/`.
+Journaux tenus à jour : `docs/DECISIONS.md`, `docs/JALONS.md`.
+
+## Règles absolues
+- Pas d'hexagones ni de grille visible (une grille interne fine et invisible est permise pour les calculs).
+- Pas de boutons Détacher / Rattacher / Élargir / Resserrer comme interaction principale.
+- Pas de chiffre historique inventé ou arrondi sans le signaler.
+- Pas d'événement historique scripté et forcé (la chronologie sert à l'IA et à la calibration).
+- Pas de logique de jeu dans `render/` ni `ui/`.
+
+## Architecture
+- `src/sim/` : pur et déterministe. Ni DOM, ni `Date.now`, ni `Math.random`, ni `Math.sin/cos/exp/atan2/pow`
+  → utiliser `src/sim/core/dmath.ts` et `src/sim/core/rng.ts` (xoshiro128**). Itérer en ordre trié par id.
+- `sim/` n'importe jamais `render/`, `ui/`, `client/` (vérifié par ESLint).
+- L'IA ne reçoit qu'un `SideView`, jamais le `GameState`.
+- Types inférés des schémas Zod (`src/schema/`). Données en JSON dans `data/`, validées.
+
+## Provenance
+Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimation, `note` obligatoire) ou
+`design` (paramètre de jeu). Sources référencées dans `data/scenarios/*/sources.json`.
+
+## Méthode
+- Un jalon à la fois. À la fin : critères (partie B.3), tests, `JALONS.md` + `DECISIONS.md`,
+  commit « Jalon N terminé », push, compte rendu court, puis **arrêt et attente de l'OK**.
+- Commits intermédiaires réguliers et push. Faire simple d'abord, signaler toute simplification.
+- Choix important et ambigu → poser la question.
+
+## Commandes
+- `npm run dev` — serveur de développement (Vite)
+- `npm test` — tests (Vitest)
+- `npm run validate` — validation de toutes les données
+- `npm run typecheck`, `npm run lint`, `npm run build`
