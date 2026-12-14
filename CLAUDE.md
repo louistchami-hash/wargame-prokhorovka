@@ -35,7 +35,10 @@ Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimat
 - Choix important et ambigu → poser la question.
 
 ## Commandes
-- `npm run dev` — serveur de développement (Vite)
-- `npm test` — tests (Vitest)
-- `npm run validate` — validation de toutes les données
+- `npm run dev` — serveur de développement (Vite, http://localhost:5173)
+- `npm test` — tests du moteur et des schémas (Vitest)
+- `npm run test:smoke` — test de fumée du rendu (Playwright, Chromium)
+- `npm run validate` — validation de toutes les données de `data/`
+- `npm run schemas` — régénère `schemas/*.schema.json` (à relancer après toute modification de `src/schema/`)
 - `npm run typecheck`, `npm run lint`, `npm run build`
+- TypeScript reste en 6.0.x (typescript-eslint ne gère pas encore 7.x).

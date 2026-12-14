@@ -1,0 +1,32 @@
+{
+  "rangeBands": { "edges_m": [0, 500, 1000, 1500, 2000], "prov": { "confidence": "design" } },
+  "types": [
+    {
+      "id": "fixture_tank",
+      "name": "Char d'exemple (fixture de test, pas une donnée de jeu)",
+      "shortName": "Exemple",
+      "nation": "SU",
+      "category": "tank",
+      "targetClass": "mediumArmor",
+      "crew": 4,
+      "armor": {
+        "front_mm": { "value": 45, "confidence": "C", "note": "valeur d'exemple pour les tests" },
+        "side_mm": { "value": 40, "confidence": "C", "note": "valeur d'exemple pour les tests" }
+      },
+      "antiArmor": {
+        "penetration_mm": { "value": [70, 60, 50, 40], "confidence": "C", "note": "valeur d'exemple pour les tests" },
+        "hit": { "value": [0.8, 0.6, 0.4, 0.2], "confidence": "design" },
+        "rof_perMin": { "value": 4, "confidence": "design" }
+      },
+      "antiPersonnel": { "value": [1, 0.8, 0.5, 0.3], "confidence": "design" },
+      "mobility": {
+        "class": "tracked_medium",
+        "road_kmh": { "value": 15, "confidence": "design", "note": "C §9.1 : blindés 15 km/h sur route" },
+        "offroad_kmh": { "value": 7, "confidence": "design" }
+      },
+      "reliability": { "value": 0.02, "confidence": "design" },
+      "silhouette": { "value": 1, "confidence": "design" },
+      "prov": { "confidence": "design", "note": "fixture" }
+    }
+  ]
+}

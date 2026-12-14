@@ -14,8 +14,9 @@ Prérequis : Node.js 20 ou plus récent.
 ```bash
 npm install
 npm run dev        # ouvre le jeu sur http://localhost:5173
-npm test           # tests du moteur
+npm test           # tests du moteur et des schémas
 npm run validate   # validation des données (schémas Zod)
+npm run test:smoke # test de fumée du rendu (Playwright ; ailleurs : npx playwright install chromium)
 ```
 
 ## Organisation
@@ -28,4 +29,5 @@ npm run validate   # validation des données (schémas Zod)
 | `src/render/` | Rendu PixiJS |
 | `src/ui/` | Interface et interactions |
 | `tools/` | Scripts Node : altitude, cuisson du terrain, validation, calibration |
-| `tests/` | Tests Vitest |
+| `schemas/` | JSON Schema générés depuis Zod (autocomplétion dans l'éditeur) |
+| `tests/` | Tests Vitest (`*.test.ts`) et Playwright (`e2e/*.spec.ts`) |

@@ -16,10 +16,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate": "tsx tools/validate-data.ts",
-    "schemas": "tsx tools/export-json-schemas.ts"
+    "schemas": "tsx tools/export-json-schemas.ts",
+    "test:smoke": "playwright test --trace off"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "tsx": "^4.23.16",

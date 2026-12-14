@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../schemas/sources.schema.json",
+  "sources": [
+    {
+      "id": "prompt-partie-d",
+      "kind": "compilation",
+      "title": "Annexe de données du cahier des charges (docs/PROMPT_COMPLET.md, partie D)",
+      "status": "consulted",
+      "note": "Compilation secondaire fournie par l'utilisateur, avec ses propres niveaux de confiance. Les chiffres repris d'elle citent aussi, quand c'est possible, la source primaire qu'elle indique ; à recouper."
+    },
+    {
+      "id": "carte-utilisateur-1207",
+      "kind": "map",
+      "title": "Carte de la bataille de Prokhorovka, 12 juillet 1943 (fournie par l'utilisateur, docs/references/carte-prokhorovka-12-juillet-1943.png)",
+      "status": "consulted",
+      "note": "Carte de synthèse moderne ; positions et lignes schématiques. Échelle indicative 500 m."
+    },
+    {
+      "id": "miniatures-bataille-de-france",
+      "kind": "image",
+      "title": "Miniatures YouTube de la série « La Bataille de France » (docs/references/miniatures-bataille-de-france.webp)",
+      "status": "consulted",
+      "note": "Référence de style visuel uniquement."
+    },
+    {
+      "id": "wiki-prokhorovka",
+      "kind": "web",
+      "title": "Battle of Prokhorovka — Wikipedia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Prokhorovka",
+      "status": "unconsulted"
+    },
+    {
+      "id": "wiki-kursk-oob",
+      "kind": "web",
+      "title": "Battle of Kursk order of battle — Wikipedia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Kursk_order_of_battle",
+      "status": "unconsulted"
+    },
+    {
+      "id": "zamulin-acg-05",
+      "kind": "web",
+      "title": "Zamulin, blindés de la 5e Armée blindée de la Garde au 11/07 (ArmchairGeneral, RKKA in WWII)",
+      "authors": [
+        "Valeriy Zamulin"
+      ],
+      "publisher": "ArmchairGeneral",
+      "url": "http://www.armchairgeneral.com/rkkaww2/battles/Kursk/Zamulin_3_ZKB/Zamulin_3_05.htm",
+      "status": "unconsulted"
+    },
+    {
+      "id": "zamulin-acg-08",
+      "kind": "web",
+      "title": "Zamulin, pertes de la 5e Armée blindée de la Garde le 12/07 (ArmchairGeneral)",
+      "authors": [
+        "Valeriy Zamulin"
+      ],
+      "publisher": "ArmchairGeneral",
+      "url": "http://www.armchairgeneral.com/rkkaww2/battles/Kursk/Zamulin_3_ZKB/Zamulin_3_08.htm",
+      "status": "unconsulted"
+    },
+    {
+      "id": "zamulin-acg-index",
+      "kind": "web",
+      "title": "Dossier Koursk / Zamulin sur ArmchairGeneral",
+      "publisher": "ArmchairGeneral",
+      "url": "http://www.armchairgeneral.com/rkkaww2/battles/Kursk/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-kursk",
+      "kind": "web",
+      "title": "The Dupuy Institute — catégorie Kursk (Kursk Data Base)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/category/kursk/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-lssah-1107",
+      "kind": "web",
+      "title": "The Dupuy Institute — LSSAH : « But it really wasn't just a tank battle » (inventaire du 11/07)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/07/26/but-it-really-wasnt-just-a-tank-battle/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-totenkopf-losses",
+      "kind": "web",
+      "title": "The Dupuy Institute — « What about Totenkopf's losses? »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/07/24/what-about-totenkopfs-losses/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-dasreich-0607",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Das Reich tank losses on 6 July » (inventaires de début juillet)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2018/09/05/das-reich-tank-losses-on-6-july/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-stug-prokhorovka",
+      "kind": "web",
+      "title": "The Dupuy Institute — « So what were the assault guns doing at Prokhorovka? »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/08/21/so-what-were-the-assault-guns-doing-at-prokhorovka/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-lssah-pzrgt-org",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Summation of argument of LSSAH PzRgt organization in July 1943 »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2021/03/04/summation-of-argument-of-lssah-pzrgt-organization-in-july-1943/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-181-170-positions",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Where were the 181st and 170th Tank Brigades on 12 July? »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/08/30/where-were-the-181st-and-170th-tank-brigades-on-12-july/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-xviii-opponents",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Who all was facing the XVIII Tank Corps? »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/08/14/who-all-was-facing-the-xviii-tank-corps/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-29tc-losses",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Losses of the 32nd and 31st Tank Brigades at Prokhorovka »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/09/17/losses-of-the-32nd-and-31st-tank-brigades-at-prokhorovka/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-tank-losses-1213",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Tank losses on 12-13 July 1943 »",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2019/07/23/tank-losses-on-12-13-july-1943/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-lssah-morning-1207",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Morning reports, LSSAH, 12 July » (horaires, fuseaux)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2021/01/26/morning-reports-lssah-12-july-1932/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-map-storozhevoye",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Storozhevoye map for the game Prokhorovka » (réf. carte 1:50 000 M 37-38A)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2021/03/18/storozhevoye-map-for-the-game-prokhorovka/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-map-oktyabrskii",
+      "kind": "web",
+      "title": "The Dupuy Institute — « Oktyabrskii map for the game Prokhorovka » (carte et photo aérienne)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/2021/03/25/oktyabrskii-map-for-the-game-prokhorovka/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-eastern-front",
+      "kind": "web",
+      "title": "The Dupuy Institute — Catégorie Eastern Front (pertes et sorties de la 2e Armée aérienne et du VIII. Fliegerkorps, 5-18/07)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/category/world-war-ii/eastern-front/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "dupuy-hourly-1207",
+      "kind": "web",
+      "title": "The Dupuy Institute — Catégorie World War II, page 10 (rapports horaires du 12/07, dont l'attaque fratricide de 13:00)",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "publisher": "The Dupuy Institute",
+      "url": "https://dupuyinstitute.org/category/world-war-ii/page/10/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "wheatley-uea-81739",
+      "kind": "pdf",
+      "title": "Ben Wheatley, pertes blindées du IIe Corps blindé SS (version publiée, dépôt UEA n° 81739)",
+      "authors": [
+        "Ben Wheatley"
+      ],
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/81739/1/Published_Version.pdf",
+      "status": "unconsulted",
+      "note": "Titre exact et revue à relever lors de la consultation."
+    },
+    {
+      "id": "wheatley-2024-slain-tiger",
+      "kind": "pdf",
+      "title": "Ben Wheatley, « Slain Tiger », Journal of Slavic Military Studies (2024), dépôt UEA",
+      "authors": [
+        "Ben Wheatley"
+      ],
+      "year": 2024,
+      "url": "https://ueaeprints.uea.ac.uk/98147/1/Wheatley_2024_JSMS.pdf",
+      "status": "unconsulted",
+      "note": "Titre complet à relever lors de la consultation."
+    },
+    {
+      "id": "whn-ribbentrop",
+      "kind": "web",
+      "title": "Ribbentrop at Prokhorovka — Warfare History Network",
+      "publisher": "Warfare History Network",
+      "url": "https://warfarehistorynetwork.com/article/ribbentrop-at-prokhorovka/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "tankmuseum-prokhorovka",
+      "kind": "web",
+      "title": "Prokhorovka and the Myth of the Largest Tank Battle — The Tank Museum",
+      "publisher": "The Tank Museum",
+      "url": "https://tankmuseum.org/?p=12801",
+      "status": "unconsulted"
+    },
+    {
+      "id": "wikimedia-night-1107",
+      "kind": "map",
+      "title": "Prokhorovka, Battle of Kursk, night 11 July (Wikimedia)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://en.wikipedia.org/wiki/File:Prokhorovka,_Battle_of_Kursk,_night_11_July.png",
+      "status": "unconsulted"
+    },
+    {
+      "id": "berkeley-german-maps",
+      "kind": "map",
+      "title": "Cartes topographiques militaires allemandes de l'URSS, 1943-44 (UC Berkeley)",
+      "publisher": "UC Berkeley Library",
+      "url": "https://digicoll.lib.berkeley.edu/record/260121",
+      "status": "unconsulted"
+    },
+    {
+      "id": "indiana-soviet-maps",
+      "kind": "map",
+      "title": "Cartes topographiques militaires soviétiques (Indiana University Libraries)",
+      "publisher": "Indiana University Libraries",
+      "url": "https://libraries.indiana.edu/node/3219",
+      "status": "unconsulted"
+    },
+    {
+      "id": "aws-terrain-tiles",
+      "kind": "dataset",
+      "title": "AWS Terrain Tiles (Mapzen, dérivées notamment du SRTM ~30 m)",
+      "publisher": "Amazon Web Services / Mapzen",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "osm",
+      "kind": "dataset",
+      "title": "OpenStreetMap (via Overpass API) — géométrie actuelle",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/",
+      "status": "unconsulted",
+      "note": "Carte d'aujourd'hui : n'utiliser que pour la géométrie stable (Psel, voie ferrée, emplacement des villages anciens)."
+    },
+    {
+      "id": "opentopomap",
+      "kind": "dataset",
+      "title": "OpenTopoMap",
+      "publisher": "OpenTopoMap",
+      "url": "https://opentopomap.org/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "migflug-kursk-air",
+      "kind": "web",
+      "title": "Kursk air battle 1943: Il-2, PTAB, Ju 87G, Hs 129 (synthèse)",
+      "publisher": "MiGFlug",
+      "url": "https://migflug.com/afterburner/kursk-air-battle-1943-il-2-ptab-ju-87g-hs-129/",
+      "status": "unconsulted"
+    },
+    {
+      "id": "zamulin-2011",
+      "kind": "book",
+      "title": "Demolishing the Myth: The Tank Battle at Prokhorovka, Kursk, July 1943",
+      "authors": [
+        "Valeriy Zamulin"
+      ],
+      "year": 2011,
+      "publisher": "Helion",
+      "status": "offline"
+    },
+    {
+      "id": "lawrence-2015",
+      "kind": "book",
+      "title": "Kursk: The Battle of Prokhorovka",
+      "authors": [
+        "Christopher A. Lawrence"
+      ],
+      "year": 2015,
+      "publisher": "Aberdeen Books",
+      "status": "offline"
+    },
+    {
+      "id": "glantz-house-1999",
+      "kind": "book",
+      "title": "The Battle of Kursk",
+      "authors": [
+        "David M. Glantz",
+        "Jonathan M. House"
+      ],
+      "year": 1999,
+      "publisher": "University Press of Kansas",
+      "status": "offline"
+    },
+    {
+      "id": "bergstrom-2007",
+      "kind": "book",
+      "title": "Kursk: The Air Battle, July 1943",
+      "authors": [
+        "Christer Bergström"
+      ],
+      "year": 2007,
+      "publisher": "Ian Allan / Chevron",
+      "status": "offline"
+    },
+    {
+      "id": "nipe-2011",
+      "kind": "book",
+      "title": "Blood, Steel, and Myth: The II. SS-Panzer-Korps and the Road to Prochorowka, July 1943",
+      "authors": [
+        "George M. Nipe"
+      ],
+      "year": 2011,
+      "publisher": "RZM",
+      "status": "offline"
+    },
+    {
+      "id": "toppel-2021",
+      "kind": "article",
+      "title": "« The Battle of Prokhorovka: Facts Against Fables », Journal of Slavic Military Studies",
+      "authors": [
+        "Roman Töppel"
+      ],
+      "year": 2021,
+      "status": "offline"
+    }
+  ]
+}

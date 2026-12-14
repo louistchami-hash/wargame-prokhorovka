@@ -1,0 +1,2258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "startUTC": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "turns": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "turnDuration_min": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "substeps": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "zones": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "utcOffset_min": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "prov": {
+                "type": "object",
+                "properties": {
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "utcOffset_min",
+              "prov"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sideZone": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "SU"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string"
+          },
+          "required": [
+            "DE",
+            "SU"
+          ]
+        },
+        "displayZone": {
+          "type": "string"
+        },
+        "sunReference": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "startUTC",
+        "turns",
+        "turnDuration_min",
+        "substeps",
+        "zones",
+        "sideZone",
+        "displayZone",
+        "sunReference"
+      ],
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "object",
+      "properties": {
+        "maneuverLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "levels": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string"
+              },
+              "frontage_km": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "opt": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "opt",
+                    "max"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "postureFrontageMod": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "attack",
+                    "advance",
+                    "defend",
+                    "holdFirm",
+                    "delay",
+                    "withdraw",
+                    "reserve",
+                    "march"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "commandRadius_km": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "orderDelayBase_min": {
+                "type": "number",
+                "minimum": 0
+              },
+              "prov": {
+                "type": "object",
+                "properties": {
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "level",
+              "name",
+              "commandRadius_km",
+              "orderDelayBase_min",
+              "prov"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "engagementRange_m": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "gridCell_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "prov": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "confidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "maneuverLevel",
+        "levels",
+        "engagementRange_m",
+        "gridCell_m",
+        "prov"
+      ],
+      "additionalProperties": false
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "terrain": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "terrain",
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "weather": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "cloud": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "scattered",
+              "low",
+              "overcast"
+            ]
+          },
+          "precip": {
+            "type": "string",
+            "enum": [
+              "none",
+              "rain",
+              "thunderstorm"
+            ]
+          },
+          "visibility_km": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "ground": {
+            "type": "string",
+            "enum": [
+              "dry",
+              "wet",
+              "mud"
+            ]
+          },
+          "airOps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "turn",
+          "cloud",
+          "precip",
+          "visibility_km",
+          "ground",
+          "airOps",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sides": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "DE",
+          "SU"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "supplySources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "DE",
+                    "SU"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "edge",
+                    "road",
+                    "depot"
+                  ]
+                },
+                "geometry": {
+                  "anyOf": [
+                    {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "throughput": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "side",
+                "kind",
+                "geometry",
+                "prov"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reinforcements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "arrive": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "entry": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                },
+                "enabledBy": {
+                  "type": "object",
+                  "properties": {
+                    "option": {
+                      "type": "string"
+                    },
+                    "choice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "option",
+                    "choice"
+                  ],
+                  "additionalProperties": false
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "unit",
+                "arrive",
+                "entry",
+                "prov"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "withdrawals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "at": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "unit",
+                "at",
+                "prov"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "aiPlan": {
+            "type": "string"
+          },
+          "attritionDefault": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "value",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "attritionByDivision": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "design"
+                  ]
+                },
+                "source": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "value",
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "supplySources",
+          "reinforcements",
+          "withdrawals",
+          "aiPlan"
+        ],
+        "additionalProperties": false
+      },
+      "required": [
+        "DE",
+        "SU"
+      ]
+    },
+    "defaultPlayerSide": {
+      "type": "string",
+      "enum": [
+        "DE",
+        "SU"
+      ]
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "choices": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "patches": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "setEquipment"
+                          },
+                          "unit": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                          },
+                          "equipment": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9_]*$"
+                          },
+                          "operational": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "unit",
+                          "equipment",
+                          "operational"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "removeUnit"
+                          },
+                          "unit": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "unit"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "addUnit"
+                          },
+                          "unit": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                          },
+                          "def": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "shortName": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "side": {
+                                "type": "string",
+                                "enum": [
+                                  "DE",
+                                  "SU"
+                                ]
+                              },
+                              "designation": {
+                                "type": "string",
+                                "enum": [
+                                  "army",
+                                  "corps",
+                                  "tankCorps",
+                                  "mechCorps",
+                                  "rifleCorps",
+                                  "division",
+                                  "regiment",
+                                  "brigade",
+                                  "battalion",
+                                  "abteilung",
+                                  "detachment",
+                                  "company"
+                                ]
+                              },
+                              "sizeSymbol": {
+                                "type": "string",
+                                "enum": [
+                                  "I",
+                                  "II",
+                                  "III",
+                                  "X",
+                                  "XX",
+                                  "XXX",
+                                  "XXXX"
+                                ]
+                              },
+                              "level": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "branch": {
+                                "type": "string",
+                                "enum": [
+                                  "panzer",
+                                  "panzergrenadier",
+                                  "tank",
+                                  "heavyTank",
+                                  "motorRifle",
+                                  "mechanized",
+                                  "rifle",
+                                  "airborne",
+                                  "artillery",
+                                  "rocketArtillery",
+                                  "spArtillery",
+                                  "antitank",
+                                  "assaultGun",
+                                  "recon",
+                                  "engineer",
+                                  "antiair",
+                                  "motorcycle",
+                                  "signals",
+                                  "hq"
+                                ]
+                              },
+                              "motorized": {
+                                "type": "boolean"
+                              },
+                              "originalParentId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "isHQ": {
+                                "type": "boolean"
+                              },
+                              "hqOf": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                              },
+                              "commander": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "rank": {
+                                    "type": "string"
+                                  },
+                                  "skill": {
+                                    "type": "object",
+                                    "properties": {
+                                      "value": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "confidence": {
+                                        "type": "string",
+                                        "enum": [
+                                          "A",
+                                          "B",
+                                          "C",
+                                          "design"
+                                        ]
+                                      },
+                                      "source": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                        }
+                                      },
+                                      "note": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "value",
+                                      "confidence"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "prov": {
+                                    "type": "object",
+                                    "properties": {
+                                      "confidence": {
+                                        "type": "string",
+                                        "enum": [
+                                          "A",
+                                          "B",
+                                          "C",
+                                          "design"
+                                        ]
+                                      },
+                                      "source": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                        }
+                                      },
+                                      "note": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "confidence"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "rank",
+                                  "prov"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "companies": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "equipment": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "pattern": "^[a-z0-9][a-z0-9_]*$"
+                                      },
+                                      "additionalProperties": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "prov": {
+                                      "type": "object",
+                                      "properties": {
+                                        "confidence": {
+                                          "type": "string",
+                                          "enum": [
+                                            "A",
+                                            "B",
+                                            "C",
+                                            "design"
+                                          ]
+                                        },
+                                        "source": {
+                                          "minItems": 1,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                          }
+                                        },
+                                        "note": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "confidence"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "equipment",
+                                    "prov"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "toeRef": {
+                                "type": "string"
+                              },
+                              "display": {
+                                "type": "object",
+                                "properties": {
+                                  "color": {
+                                    "type": "string"
+                                  },
+                                  "stripe": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              "prov": {
+                                "type": "object",
+                                "properties": {
+                                  "confidence": {
+                                    "type": "string",
+                                    "enum": [
+                                      "A",
+                                      "B",
+                                      "C",
+                                      "design"
+                                    ]
+                                  },
+                                  "source": {
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                    }
+                                  },
+                                  "note": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "confidence"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "shortName",
+                              "side",
+                              "designation",
+                              "sizeSymbol",
+                              "level",
+                              "branch",
+                              "motorized",
+                              "originalParentId",
+                              "isHQ",
+                              "prov"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "state": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                              },
+                              "parentId": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "pos": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "x",
+                                  "y"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "facing": {
+                                "type": "number"
+                              },
+                              "front": {
+                                "type": "object",
+                                "properties": {
+                                  "line": {
+                                    "minItems": 2,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "x": {
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "x",
+                                        "y"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "width_km": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                },
+                                "required": [
+                                  "line",
+                                  "width_km"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "path": {
+                                "minItems": 2,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "x": {
+                                      "type": "number"
+                                    },
+                                    "y": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "x",
+                                    "y"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posture": {
+                                "type": "string",
+                                "enum": [
+                                  "attack",
+                                  "advance",
+                                  "defend",
+                                  "holdFirm",
+                                  "delay",
+                                  "withdraw",
+                                  "reserve",
+                                  "march"
+                                ]
+                              },
+                              "equipment": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9][a-z0-9_]*$"
+                                },
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "operational": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "damaged": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "inRepair": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "destroyed": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "captured": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "operational",
+                                    "damaged",
+                                    "inRepair",
+                                    "destroyed"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "personnel": {
+                                "type": "object",
+                                "properties": {
+                                  "present": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "killed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "wounded": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "missing": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "present",
+                                  "killed",
+                                  "wounded",
+                                  "missing"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "morale": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "fatigue": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "experience": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "cohesion": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "disorganization": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "entrenchment": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "supply": {
+                                "type": "object",
+                                "properties": {
+                                  "ammo": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                  },
+                                  "fuel": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                  },
+                                  "inSupply": {
+                                    "type": "boolean"
+                                  },
+                                  "pathCost": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "ammo",
+                                  "fuel",
+                                  "inSupply"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "command": {
+                                "type": "object",
+                                "properties": {
+                                  "distanceToHQ_m": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "linkQuality": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "overridesParent": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "distanceToHQ_m",
+                                  "linkQuality",
+                                  "overridesParent"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "orders": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "flags": {
+                                "type": "object",
+                                "properties": {
+                                  "inContact": {
+                                    "type": "boolean"
+                                  },
+                                  "encircled": {
+                                    "type": "boolean"
+                                  },
+                                  "broken": {
+                                    "type": "boolean"
+                                  },
+                                  "reorganizingUntil": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "inContact",
+                                  "encircled",
+                                  "broken"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "unit",
+                          "def"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "prov",
+                "patches"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "default",
+          "choices"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "radius_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "points": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "DE",
+                "SU"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number"
+            },
+            "required": [
+              "DE",
+              "SU"
+            ]
+          },
+          "initialController": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "DE",
+                  "SU"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "place",
+          "radius_m",
+          "points",
+          "initialController",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "victory": {
+      "type": "object",
+      "properties": {
+        "lossWeights": {
+          "type": "object",
+          "propertyNames": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "tank",
+                  "commandTank",
+                  "observationTank",
+                  "assaultGun",
+                  "tankDestroyer",
+                  "spArtillery",
+                  "towedArtillery",
+                  "rocketArtillery",
+                  "towedAT",
+                  "aaGun",
+                  "infantrySquad",
+                  "mgTeam",
+                  "mortar",
+                  "halftrack",
+                  "armoredCar",
+                  "truck"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "personnel"
+              }
+            ]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "encircledPenalty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "decisive": {
+              "type": "number"
+            },
+            "marginal": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "decisive",
+            "marginal"
+          ],
+          "additionalProperties": false
+        },
+        "prov": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "confidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "lossWeights",
+        "encircledPenalty",
+        "thresholds",
+        "prov"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "properties": {
+        "armorLossRatio_SU_DE": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "prov": {
+              "type": "object",
+              "properties": {
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "design"
+                  ]
+                },
+                "source": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "prov"
+          ],
+          "additionalProperties": false
+        },
+        "deArmorDamagedOrDestroyed": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "prov": {
+              "type": "object",
+              "properties": {
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "design"
+                  ]
+                },
+                "source": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "prov"
+          ],
+          "additionalProperties": false
+        },
+        "suArmorDamagedOrDestroyed": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "prov": {
+              "type": "object",
+              "properties": {
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "design"
+                  ]
+                },
+                "source": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "prov"
+          ],
+          "additionalProperties": false
+        },
+        "suArmorIrrecoverable": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "deCasualties": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "suCasualties": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "suKilledMissing": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "deIrrecoverableMax": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "noDecisiveBreakthrough": {
+          "type": "boolean",
+          "const": true
+        },
+        "seeds": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "passFraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "armorLossRatio_SU_DE",
+        "deArmorDamagedOrDestroyed",
+        "suArmorDamagedOrDestroyed",
+        "deCasualties",
+        "suCasualties",
+        "deIrrecoverableMax",
+        "noDecisiveBreakthrough",
+        "seeds",
+        "passFraction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "date",
+    "clock",
+    "scale",
+    "map",
+    "weather",
+    "sides",
+    "defaultPlayerSide",
+    "options",
+    "objectives",
+    "calibration"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "atTime"
+            },
+            "minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "minute"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "lossesExceed"
+            },
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "type",
+            "pct"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "enemyWithin"
+            },
+            "dist_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "dist_m"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "orderComplete"
+            },
+            "orderId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "orderId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "of": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "of"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

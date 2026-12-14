@@ -1,0 +1,33 @@
+{
+  "side": "SU",
+  "defs": [
+    {
+      "id": "su.example.bde", "name": "Brigade d'exemple", "shortName": "1 tbr", "side": "SU",
+      "designation": "brigade", "sizeSymbol": "X", "level": 3, "branch": "tank", "motorized": true,
+      "originalParentId": null, "isHQ": false, "prov": { "confidence": "design", "note": "fixture" }
+    },
+    {
+      "id": "su.example.bde.1", "name": "1er bataillon de chars (exemple)", "shortName": "1/1 tbr", "side": "SU",
+      "designation": "battalion", "sizeSymbol": "II", "level": 4, "branch": "tank", "motorized": true,
+      "originalParentId": "su.example.bde", "isHQ": false,
+      "commander": { "name": "N. N.", "rank": "major", "prov": { "confidence": "design" } },
+      "companies": [{ "id": "c1", "name": "1re compagnie", "equipment": { "fixture_tank": 10 }, "prov": { "confidence": "design" } }],
+      "prov": { "confidence": "design" }
+    }
+  ],
+  "initial": [
+    {
+      "id": "su.example.bde.1", "parentId": "su.example.bde",
+      "pos": { "x": 1000, "y": 2000 }, "facing": 270,
+      "front": { "line": [{ "x": 1000, "y": 1500 }, { "x": 1000, "y": 2500 }], "width_km": 1 },
+      "posture": "defend",
+      "equipment": { "fixture_tank": { "operational": 9, "damaged": 1, "inRepair": 0, "destroyed": 0 } },
+      "personnel": { "present": 40, "killed": 0, "wounded": 0, "missing": 0 },
+      "morale": 70, "fatigue": 10, "experience": 50, "cohesion": 80, "disorganization": 0, "entrenchment": 0.2,
+      "supply": { "ammo": 100, "fuel": 100, "inSupply": true },
+      "command": { "distanceToHQ_m": 800, "linkQuality": 1, "overridesParent": false },
+      "orders": [],
+      "flags": { "inContact": false, "encircled": false, "broken": false }
+    }
+  ]
+}

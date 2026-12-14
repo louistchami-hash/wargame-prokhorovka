@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "side": {
+      "type": "string",
+      "enum": [
+        "DE",
+        "SU"
+      ]
+    },
+    "defs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shortName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "SU"
+            ]
+          },
+          "designation": {
+            "type": "string",
+            "enum": [
+              "army",
+              "corps",
+              "tankCorps",
+              "mechCorps",
+              "rifleCorps",
+              "division",
+              "regiment",
+              "brigade",
+              "battalion",
+              "abteilung",
+              "detachment",
+              "company"
+            ]
+          },
+          "sizeSymbol": {
+            "type": "string",
+            "enum": [
+              "I",
+              "II",
+              "III",
+              "X",
+              "XX",
+              "XXX",
+              "XXXX"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "panzer",
+              "panzergrenadier",
+              "tank",
+              "heavyTank",
+              "motorRifle",
+              "mechanized",
+              "rifle",
+              "airborne",
+              "artillery",
+              "rocketArtillery",
+              "spArtillery",
+              "antitank",
+              "assaultGun",
+              "recon",
+              "engineer",
+              "antiair",
+              "motorcycle",
+              "signals",
+              "hq"
+            ]
+          },
+          "motorized": {
+            "type": "boolean"
+          },
+          "originalParentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isHQ": {
+            "type": "boolean"
+          },
+          "hqOf": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "commander": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "rank": {
+                "type": "string"
+              },
+              "skill": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "prov": {
+                "type": "object",
+                "properties": {
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "rank",
+              "prov"
+            ],
+            "additionalProperties": false
+          },
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "equipment": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_]*$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "equipment",
+                "prov"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "toeRef": {
+            "type": "string"
+          },
+          "display": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "stripe": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "shortName",
+          "side",
+          "designation",
+          "sizeSymbol",
+          "level",
+          "branch",
+          "motorized",
+          "originalParentId",
+          "isHQ",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "initial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pos": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "facing": {
+            "type": "number"
+          },
+          "front": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "width_km": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "line",
+              "width_km"
+            ],
+            "additionalProperties": false
+          },
+          "path": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "posture": {
+            "type": "string",
+            "enum": [
+              "attack",
+              "advance",
+              "defend",
+              "holdFirm",
+              "delay",
+              "withdraw",
+              "reserve",
+              "march"
+            ]
+          },
+          "equipment": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "operational": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "damaged": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "inRepair": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "destroyed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "captured": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "operational",
+                "damaged",
+                "inRepair",
+                "destroyed"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "personnel": {
+            "type": "object",
+            "properties": {
+              "present": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "killed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "wounded": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "missing": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "present",
+              "killed",
+              "wounded",
+              "missing"
+            ],
+            "additionalProperties": false
+          },
+          "morale": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "fatigue": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "experience": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "cohesion": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "disorganization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "entrenchment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "supply": {
+            "type": "object",
+            "properties": {
+              "ammo": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fuel": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "inSupply": {
+                "type": "boolean"
+              },
+              "pathCost": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "ammo",
+              "fuel",
+              "inSupply"
+            ],
+            "additionalProperties": false
+          },
+          "command": {
+            "type": "object",
+            "properties": {
+              "distanceToHQ_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "linkQuality": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "overridesParent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "distanceToHQ_m",
+              "linkQuality",
+              "overridesParent"
+            ],
+            "additionalProperties": false
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flags": {
+            "type": "object",
+            "properties": {
+              "inContact": {
+                "type": "boolean"
+              },
+              "encircled": {
+                "type": "boolean"
+              },
+              "broken": {
+                "type": "boolean"
+              },
+              "reorganizingUntil": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "inContact",
+              "encircled",
+              "broken"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "parentId",
+          "posture",
+          "equipment",
+          "personnel",
+          "morale",
+          "fatigue",
+          "experience",
+          "cohesion",
+          "disorganization",
+          "entrenchment",
+          "supply",
+          "command",
+          "orders",
+          "flags"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "side",
+    "defs",
+    "initial"
+  ],
+  "additionalProperties": false
+}
