@@ -1,0 +1,35 @@
+{
+  "name": "wargame-prokhorovka",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Wargame opératif à mouvement libre — Prokhorovka, 12 juillet 1943",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate": "tsx tools/validate-data.ts",
+    "schemas": "tsx tools/export-json-schemas.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "pixi.js": "^8.23.0",
+    "zod": "^4.6.7"
+  }
+}

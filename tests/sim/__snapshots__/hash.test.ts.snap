@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`empreinte d'état > est figée 1`] = `"b4ae1fc616768268"`;
