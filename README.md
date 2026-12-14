@@ -16,8 +16,18 @@ npm install
 npm run dev        # ouvre le jeu sur http://localhost:5173
 npm test           # tests du moteur et des schémas
 npm run validate   # validation des données (schémas Zod)
-npm run test:smoke # test de fumée du rendu (Playwright ; ailleurs : npx playwright install chromium)
+npm run test:smoke # tests du rendu (Playwright ; ailleurs : npx playwright install chromium)
 ```
+
+Commandes de la carte : glisser pour déplacer, molette pour zoomer sous le curseur, flèches et `+` / `−` au clavier,
+`Origine` (ou `0`) pour la vue d'ensemble, `F` pour afficher le compteur d'images par seconde.
+Ajouter `?aa=0` à l'adresse désactive l'anticrénelage (machines sans carte graphique).
+
+## Données géographiques
+
+`data/scenarios/prokhorovka-1943/terrain.geojson` et `deployment.geojson` s'éditent en WGS84 (QGIS, geojson.io),
+puis `npm run bake` les projette en mètres et produit `baked/` (terrain, déploiement, raster d'altitude de 25 m).
+Les types de terrain et leurs effets sont dans `data/terrain/terrain-types.json`.
 
 ## Organisation
 

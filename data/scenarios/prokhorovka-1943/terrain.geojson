@@ -31454,7 +31454,6 @@
     "name": "Pont flottant (Krasny Oktiabr)",
     "owner": "DE",
     "capacity_perSubstep": 24,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
@@ -31462,7 +31461,7 @@
       "wiki-prokhorovka",
       "dupuy-181-170-positions"
      ],
-     "note": "Totenkopf tient une tête de pont au nord de la Psel avec des ponts flottants (D §3.4) ; ponts pour les blindés posés à l'ouest de Bogoroditskoye l'après-midi du 11/07 (Dupuy). Emplacement supposé au plus près de Krasny Oktiabr ; classe 24 t : le Tiger (57 t) ne passe pas, à vérifier."
+     "note": "Totenkopf tient une tête de pont au nord de la Psel avec des ponts flottants (D §3.4) ; ponts pour les blindés posés à l'ouest de Bogoroditskoye l'après-midi du 11/07 (Dupuy). Emplacement supposé au plus près de Krasny Oktiabr. Des Tiger de Totenkopf sont signalés sur la cote 226.6 le 12 (D §4.1) : le passage des chars lourds était donc possible. Pas de limite de poids sans source (à traiter au jalon 3)."
     }
    },
    "geometry": {
@@ -31483,7 +31482,6 @@
     "name": "Pont flottant (Kozlovka)",
     "owner": "DE",
     "capacity_perSubstep": 24,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
@@ -31491,7 +31489,7 @@
       "wiki-prokhorovka",
       "dupuy-181-170-positions"
      ],
-     "note": "Totenkopf tient une tête de pont au nord de la Psel avec des ponts flottants (D §3.4) ; ponts pour les blindés posés à l'ouest de Bogoroditskoye l'après-midi du 11/07 (Dupuy). Emplacement supposé au plus près de Kozlovka ; classe 24 t : le Tiger (57 t) ne passe pas, à vérifier."
+     "note": "Totenkopf tient une tête de pont au nord de la Psel avec des ponts flottants (D §3.4) ; ponts pour les blindés posés à l'ouest de Bogoroditskoye l'après-midi du 11/07 (Dupuy). Emplacement supposé au plus près de Kozlovka. Des Tiger de Totenkopf sont signalés sur la cote 226.6 le 12 (D §4.1) : le passage des chars lourds était donc possible. Pas de limite de poids sans source (à traiter au jalon 3)."
     }
    },
    "geometry": {
@@ -31511,14 +31509,13 @@
     "lineId": "psel",
     "name": "Pont (Vesioly)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (tertiary) près de Vesioly ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (tertiary) près de Vesioly ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {
@@ -31538,14 +31535,13 @@
     "lineId": "psel",
     "name": "Pont (Krasny Oktiabr)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (unclassified) près de Krasny Oktiabr ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (unclassified) près de Krasny Oktiabr ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {
@@ -31565,14 +31561,13 @@
     "lineId": "psel",
     "name": "Pont (Prelestnoe)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (tertiary) près de Prelestnoe ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (tertiary) près de Prelestnoe ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {
@@ -31592,14 +31587,13 @@
     "lineId": "psel",
     "name": "Pont (Bugrovka)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (tertiary) près de Bugrovka ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (tertiary) près de Bugrovka ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {
@@ -31619,14 +31613,13 @@
     "lineId": "psel",
     "name": "Pont (Srednyaya Olshanka)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (residential) près de Srednyaya Olshanka ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (residential) près de Srednyaya Olshanka ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {
@@ -31646,14 +31639,13 @@
     "lineId": "psel",
     "name": "Pont (Srednyaya Olshanka)",
     "capacity_perSubstep": 36,
-    "maxBridgeClass_t": 24,
     "prov": {
      "confidence": "C",
      "source": [
       "osm",
       "overture-2026-11-18"
      ],
-     "note": "Franchissement routier actuel (track) près de Srednyaya Olshanka ; pont de 1943 supposé au même endroit. Capacité et classe : valeurs de design."
+     "note": "Franchissement routier actuel (track) près de Srednyaya Olshanka ; pont de 1943 supposé au même endroit. Capacité : valeur de design ; limite de poids non documentée (jalon 3)."
     }
    },
    "geometry": {

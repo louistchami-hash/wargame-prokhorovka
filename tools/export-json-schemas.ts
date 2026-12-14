@@ -6,11 +6,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { EquipmentCatalog, OobFile, ScenarioFile, SourcesFile } from "../src/schema";
+import { DeploymentGeoJson, EquipmentCatalog, OobFile, ScenarioFile, SourcesFile, TerrainGeoJson, TerrainTypesFile } from "../src/schema";
 
 const outDir = join(import.meta.dirname, "..", "schemas");
 mkdirSync(outDir, { recursive: true });
-const all: Record<string, z.ZodType> = { sources: SourcesFile, scenario: ScenarioFile, oob: OobFile, equipment: EquipmentCatalog };
+const all: Record<string, z.ZodType> = {
+  sources: SourcesFile, scenario: ScenarioFile, oob: OobFile, equipment: EquipmentCatalog,
+  "terrain-types": TerrainTypesFile, terrain: TerrainGeoJson, deployment: DeploymentGeoJson,
+};
 for (const [name, schema] of Object.entries(all)) {
   const json = z.toJSONSchema(schema, { unrepresentable: "any", io: "input" });
   writeFileSync(join(outDir, `${name}.schema.json`), JSON.stringify(json, null, 2) + "\n");

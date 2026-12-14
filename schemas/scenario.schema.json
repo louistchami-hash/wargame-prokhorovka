@@ -329,6 +329,15 @@
         "terrain": {
           "type": "string"
         },
+        "deployment": {
+          "type": "string"
+        },
+        "baked": {
+          "type": "string"
+        },
+        "terrainTypes": {
+          "type": "string"
+        },
         "origin": {
           "type": "object",
           "properties": {
@@ -344,11 +353,95 @@
             "lon"
           ],
           "additionalProperties": false
+        },
+        "extent_m": {
+          "type": "object",
+          "properties": {
+            "minX": {
+              "type": "number"
+            },
+            "minY": {
+              "type": "number"
+            },
+            "maxX": {
+              "type": "number"
+            },
+            "maxY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "minX",
+            "minY",
+            "maxX",
+            "maxY"
+          ],
+          "additionalProperties": false
+        },
+        "elevation": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "const": "aws-terrarium"
+            },
+            "zoom": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 15
+            },
+            "cellSize_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "source",
+            "zoom",
+            "cellSize_m"
+          ],
+          "additionalProperties": false
+        },
+        "prov": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "design"
+              ]
+            },
+            "source": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "confidence"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
         "terrain",
-        "origin"
+        "deployment",
+        "baked",
+        "terrainTypes",
+        "origin",
+        "extent_m",
+        "elevation",
+        "prov"
       ],
       "additionalProperties": false
     },
@@ -986,6 +1079,7 @@
                                   "motorRifle",
                                   "mechanized",
                                   "rifle",
+                                  "infantry",
                                   "airborne",
                                   "artillery",
                                   "rocketArtillery",

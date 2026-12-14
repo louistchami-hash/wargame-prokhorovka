@@ -548,7 +548,11 @@
     "deIrrecoverableMax": {
       "value": 10,
       "confidence": "design",
-      "note": "Seuil de test pour « très peu de pertes définitives » (D §6 : au moins 1 Tiger de la LSSAH détruit le 12 ou le 13, selon Wheatley)."
+      "source": [
+        "dupuy-map-storozhevoye",
+        "prompt-partie-d"
+      ],
+      "note": "Seuil de test validé par l'utilisateur (2026-12-14) pour « très peu de pertes définitives » le 12/07 (D §6). Repère : Wheatley (commentaires Dupuy) compte au plus 16 blindés perdus définitivement par tout le IIe Corps blindé SS du 11 au 20/07/1943."
     },
     "noDecisiveBreakthrough": true,
     "seeds": 20,

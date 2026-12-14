@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "defaultArea": {
+      "type": "string"
+    },
+    "areas": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-zA-Z0-9_]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "speed": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "tracked_heavy",
+                "tracked_medium",
+                "tracked_light",
+                "halftrack",
+                "wheeled",
+                "towed",
+                "foot"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            },
+            "required": [
+              "tracked_heavy",
+              "tracked_medium",
+              "tracked_light",
+              "halftrack",
+              "wheeled",
+              "towed",
+              "foot"
+            ]
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "direct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "indirect": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "direct",
+              "indirect"
+            ],
+            "additionalProperties": false
+          },
+          "concealment": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "losHeight_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "defenseMod": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "supplyCost": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "influenceBlock": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "speed",
+          "cover",
+          "concealment",
+          "losHeight_m",
+          "defenseMod",
+          "supplyCost",
+          "influenceBlock",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lines": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "crossing": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "tracked_heavy",
+                "tracked_medium",
+                "tracked_light",
+                "halftrack",
+                "wheeled",
+                "towed",
+                "foot"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                },
+                "time_min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "disorg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "allowed",
+                "time_min",
+                "disorg"
+              ],
+              "additionalProperties": false
+            },
+            "required": [
+              "tracked_heavy",
+              "tracked_medium",
+              "tracked_light",
+              "halftrack",
+              "wheeled",
+              "towed",
+              "foot"
+            ]
+          },
+          "along": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "tracked_heavy",
+                "tracked_medium",
+                "tracked_light",
+                "halftrack",
+                "wheeled",
+                "towed",
+                "foot"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            },
+            "required": [
+              "tracked_heavy",
+              "tracked_medium",
+              "tracked_light",
+              "halftrack",
+              "wheeled",
+              "towed",
+              "foot"
+            ]
+          },
+          "losHeight_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "engineersNegate": {
+            "type": "boolean"
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "crossing",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "defaultArea",
+    "areas",
+    "lines"
+  ],
+  "additionalProperties": false
+}

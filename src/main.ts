@@ -1,26 +1,51 @@
 /**
- * Point d'entrée du client. Jalon 0 : une scène Pixi vide, plein écran.
+ * Point d'entrée du client. Jalon 1 : carte de la bataille, pions des corps et divisions, légende.
  */
-import { Application } from "pixi.js";
+import "@fontsource/roboto-condensed/400.css";
+import "@fontsource/roboto-condensed/700.css";
+import "@fontsource/roboto-condensed/400-italic.css";
+import "@fontsource/roboto-condensed/700-italic.css";
+import "./ui/styles.css";
+import { loadScenarioData } from "./client/scenarioData";
+import { MapView } from "./render/MapView";
+import { attachCameraControls } from "./ui/interaction/cameraControls";
+import { mountLegend } from "./ui/panels/legend";
+import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip } from "./ui/panels/mapChrome";
 
 async function main(): Promise<void> {
   const host = document.getElementById("app");
   if (!host) throw new Error("#app introuvable");
+  const loading = document.createElement("div");
+  loading.className = "loading";
+  loading.textContent = "Chargement de la carte…";
+  host.appendChild(loading);
 
-  const app = new Application();
-  await app.init({
-    resizeTo: host,
-    background: "#eef0e4", // fond clair de carte topographique (partie C §12)
-    antialias: true,
-    autoDensity: true,
-    resolution: window.devicePixelRatio || 1,
-  });
-  host.appendChild(app.canvas);
+  // Les polices doivent être chargées avant de créer les textes Pixi.
+  await Promise.all(["400 12px", "700 12px", "italic 400 12px", "italic 700 12px"].map((f) => document.fonts.load(`${f} "Roboto Condensed"`)));
+  const data = await loadScenarioData();
+  const view = await MapView.create(host, data);
+  loading.remove();
+
+  attachCameraControls(view, view.app.canvas);
+  mountHeader(host, "Prokhorovka · 12 juillet 1943", "Carte du scénario · positions des formations provisoires");
+  mountLegend(host);
+  mountScaleBar(host, view);
+  mountHelp(host);
+  mountTooltip(host, view);
+  mountFpsMeter(host, view);
 
   // Repère pour les tests de fumée et le débogage.
-  (window as unknown as { __pixiApp?: Application }).__pixiApp = app;
+  (window as unknown as { __map?: MapView }).__map = view;
 }
 
 main().catch((err: unknown) => {
   console.error(err);
+  const host = document.getElementById("app");
+  if (host) {
+    host.innerHTML = "";
+    const p = document.createElement("div");
+    p.className = "loading error";
+    p.textContent = `Erreur au chargement : ${err instanceof Error ? err.message : String(err)}`;
+    host.appendChild(p);
+  }
 });

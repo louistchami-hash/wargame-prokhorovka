@@ -24,6 +24,11 @@ Journaux tenus à jour : `docs/DECISIONS.md`, `docs/JALONS.md`.
 - L'IA ne reçoit qu'un `SideView`, jamais le `GameState`.
 - Types inférés des schémas Zod (`src/schema/`). Données en JSON dans `data/`, validées.
 
+## Données géographiques
+- Éditables : `terrain.geojson`, `deployment.geojson` (WGS84). Cuites (mètres locaux, Transverse Mercator) : `baked/`.
+- OSM = carte actuelle : seulement la géométrie stable ; tout le reste est calé sur les cartes d'époque (partie B, Q2).
+- Overpass est inaccessible depuis l'environnement : OSM est lu via Overture Maps sur S3 (`tools/research/`).
+
 ## Provenance
 Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimation, `note` obligatoire) ou
 `design` (paramètre de jeu). Sources référencées dans `data/scenarios/*/sources.json`.
@@ -39,6 +44,8 @@ Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimat
 - `npm test` — tests du moteur et des schémas (Vitest)
 - `npm run test:smoke` — test de fumée du rendu (Playwright, Chromium)
 - `npm run validate` — validation de toutes les données de `data/`
+- `npm run bake` — cuit terrain.geojson, deployment.geojson et l'altitude → `baked/` (à relancer après toute édition ; la validation signale une cuisson périmée)
+- `npm run fetch-elevation` — télécharge les tuiles d'altitude (dossier `elevation.src/`, ignoré par git)
 - `npm run schemas` — régénère `schemas/*.schema.json` (à relancer après toute modification de `src/schema/`)
 - `npm run typecheck`, `npm run lint`, `npm run build`
 - TypeScript reste en 6.0.x (typescript-eslint ne gère pas encore 7.x).
