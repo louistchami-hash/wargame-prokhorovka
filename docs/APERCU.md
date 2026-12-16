@@ -14,8 +14,9 @@ d'un jalon quand une étape mérite d'être vue. L'historique des versions reste
    `slug` ci-dessus, `base_version` = version en ligne).
 
 Contraintes de l'hébergement, et choix qui en découlent :
-- **On ne publie que notre propre code et nos données.** Pixi est chargé depuis `cdn.jsdelivr.net` (même version que
-  `package.json`) et la police depuis Google Fonts, deux hôtes autorisés dans les artifacts. Zod n'est pas utilisé dans le navigateur :
+- **On ne publie que notre propre code et nos données.** Pixi et Preact sont chargés depuis `cdn.jsdelivr.net` (versions
+  installées, celles des tests ; Preact par une carte d'import) et la police depuis Google Fonts, deux hôtes autorisés dans les
+  artifacts. Zod n'est pas utilisé dans le navigateur :
   les données sont validées avant publication par `npm run validate` et les tests.
 - Pas d'`eval` : Pixi est chargé avec son module `unsafe-eval`, qui le rend compatible avec cette politique.
 - Pas de fichier binaire (`.bin` refusé) : le raster d'altitude est en base64 dans `elevation.json`.
@@ -23,3 +24,8 @@ Contraintes de l'hébergement, et choix qui en découlent :
 
 Si une page reste vide ou affiche « la bibliothèque graphique (Pixi) n'a pas pu être chargée », c'est que `cdn.jsdelivr.net`
 est inaccessible depuis le navigateur (pare-feu, extension de blocage).
+
+## Versions publiées
+- Jalon 1 : carte et rendu.
+- Début du jalon 2 : style « Bergen ».
+- Fin du jalon 2 (version `1797417294-ccc7`) : ordre de bataille complet, zoom sémantique, sélection, panneau d'unité.
