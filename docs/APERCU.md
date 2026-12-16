@@ -31,3 +31,5 @@ est inaccessible depuis le navigateur (pare-feu, extension de blocage).
 - Fin du jalon 2 (version `1797417294-ccc7`) : ordre de bataille complet, zoom sémantique, sélection, panneau d'unité.
 - Fin du jalon 3 (version `1797429608-32a4`) : zones d'opération, ouverture au survol, verrouillage d'échelon, ordres à la
   souris, fronts et densité, liens au QG, bac à sable.
+- Représentation révisée (version `1797441095-cc20`) : vue calme, territoire à 3 états, zones organiques, ordres « défendre
+  une zone » et « attaquer », état sur le pion, flèches corrigées.
