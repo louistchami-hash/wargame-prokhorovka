@@ -6,7 +6,7 @@ import { Graphics } from "pixi.js";
 import type { EquipmentType, UnitDef, UnitState, Vec2 } from "../../schema";
 import { headingVec } from "../../sim/core/geom";
 import { frontDensity } from "../../sim/systems/front";
-import { FRONT, FRONT_STYLE } from "../palette";
+import { FRONT, FRONT_STYLE, scaleBucket } from "../palette";
 
 /** Densité → [0, 1] sur une échelle logarithmique. */
 export function densityLevel(d: number): number {
@@ -28,7 +28,7 @@ export class FrontLayer {
   constructor(private readonly defsById: ReadonlyMap<string, UnitDef>, private readonly catalog: ReadonlyMap<string, EquipmentType>) {}
 
   update(states: Readonly<Record<string, UnitState>>, scale: number, stateVersion: number): boolean {
-    const b = 1.25 ** Math.round(Math.log(scale) / Math.log(1.25));
+    const b = scaleBucket(scale);
     const key = `${stateVersion}|${b}`;
     if (key === this.key) return false;
     this.key = key;

@@ -15,7 +15,7 @@ import { computePlanned, drawHandles, OrderLayer, type Handle, type OrderLike, t
 import { LabelLayer, type HoverInfo } from "./layers/labels";
 import { buildReliefSprite } from "./layers/relief";
 import { TerrainVectorLayer } from "./layers/terrainVector";
-import { SELECTION_COLOR } from "./palette";
+import { SELECTION_COLOR, scaleBucket } from "./palette";
 
 export type MapHit = { kind: "unit"; id: string } | { kind: "place"; info: HoverInfo };
 
@@ -211,10 +211,13 @@ export class MapView {
       this.counters.layout(this.camera);
       const cam = this.camera;
       const toScreen = (p: Vec2): { x: number; y: number } => cam.worldToScreen(p.x, p.y);
-      // Liens et ordres en mètres : redessinés si l'état, la coupe, l'aperçu, le clignotement ou l'échelle (par paliers) changent.
-      const b = 1.25 ** Math.round(Math.log(cam.scale) / Math.log(1.25));
-      const key = `${this.stateVersion}|${b}|${this.counters.cutVersion}|${this.overlayVersion}|${this.blinkOn}|${animating ? this.renders : 0}`;
-      if (key !== this.worldOverlayKey) {
+      // Liens et ordres en mètres : redessinés si l'état, la coupe, l'aperçu, le clignotement ou l'échelle (par paliers)
+      // changent ; masqués pendant les animations des pions (ils les suivraient image par image) et redessinés à la fin.
+      const b = scaleBucket(cam.scale);
+      this.links.g.visible = !animating;
+      this.orders.g.visible = !animating || this.preview !== null;
+      const key = `${this.stateVersion}|${b}|${this.counters.cutVersion}|${this.overlayVersion}|${this.blinkOn}`;
+      if (!animating && key !== this.worldOverlayKey) {
         this.worldOverlayKey = key;
         const R = (p: Vec2): { x: number; y: number } => ({ x: p.x, y: -p.y });
         const posR = (id: string): { x: number; y: number } | null => {
@@ -224,6 +227,9 @@ export class MapView {
         this.links.draw(this.counters.visibleIds, this.views, this.states, posR, this.blinkOn, 1 / b);
         const planned = computePlanned(this.counters.visibleIds, this.views, this.tasks, this.orderList, this.selected, (id) => this.counters.displayedWorld(id));
         this.orders.draw(planned, this.preview, R, 1 / b);
+      } else if (animating && this.preview !== null && key !== this.worldOverlayKey) {
+        this.worldOverlayKey = "";
+        this.orders.draw({ paths: [], lines: [] }, this.preview, (p) => ({ x: p.x, y: -p.y }), 1 / b);
       }
       this.handleG.clear();
       drawHandles(this.handleG, this.handles, toScreen);

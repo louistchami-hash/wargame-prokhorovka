@@ -6,8 +6,8 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 |---|---|---|
 | 0 | Socle | ✅ validé (2026-12-14) |
 | 1 | Carte et rendu | ✅ validé (2026-12-16) |
-| 2 | Données et hiérarchie | 🟦 terminé, en attente de validation |
-| 3 | Mouvement et front élastique | ⬜ |
+| 2 | Données et hiérarchie | ✅ validé (2026-12-16) |
+| 3 | Mouvement et front élastique | 🟦 terminé, en attente de validation |
 | 4 | Tour simultané | ⬜ |
 | 5 | Combat et territoire | ⬜ |
 | 6 | Ravitaillement et commandement | ⬜ |
@@ -16,7 +16,45 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 2 — Données et hiérarchie (🟦 terminé, en attente de validation)
+## Jalon 3 — Mouvement et front élastique (🟦 terminé, en attente de validation)
+
+| Critère | État | Vérification |
+|---|---|---|
+| Retours du jalon 2 : zones d'opération, ouverture au survol, verrouillage d'échelon | ✔ à valider | tests de rendu (zones, survol avec délai et fermeture, verrouillage Régiment au dézoom) ; `tests/sim/envelope.test.ts` |
+| Glisser = ordre de mouvement avec chemin prévisualisé | ✔ | grille de coût par classe de mobilité, A* lissé ; aperçu pendant le glisser ; test de rendu et `tests/sim/movement.test.ts` (franchissement de la Psel, route plus rapide) |
+| Tracer une ligne, avec répartition automatique et réserve | ✔ | clic droit glissé ; répartition au prorata de la valeur de combat, bornée, réserve réglable, soutiens derrière ; tests |
+| Poignées d'étirement | ✔ | bouts du front d'un élément, bouts de la ligne d'une formation ; test de rendu |
+| Bande de densité | ✔ | épaisseur, opacité, couleur selon valeur de combat / km |
+| Enveloppes, liens au QG et leur dégradation | ✔ | enveloppes (retours ci-dessus) ; liens : bon, dégradé, faible (pointillés), rompu (clignote) ; test de dégradation |
+| Bac à sable avec « avancer de 10 min » | ✔ | barre du bac à sable, touche N ; test de déterminisme (mêmes ordres, même empreinte) |
+
+**Ce qui existe**
+- Moteur (pur, déterministe) :
+  - `sim/systems/` : `costGrid.ts`, `pathfind.ts`, `mobility.ts`, `front.ts`, `command.ts`, `envelope.ts` ;
+  - `sim/game/` : contexte, décomposition des ordres (`plan.ts`), bac à sable (`sandbox.ts`).
+- Interface :
+  - gestes d'ordres, aperçus, poignées ;
+  - bandes de front, liens au QG, ordres planifiés ;
+  - barre du bac à sable, sélecteur d'échelon ;
+  - panneau d'unité : front tenu, densité, mouvement en cours, lien au QG.
+- Tests : 87 tests unitaires et 14 tests de rendu, dont un garde-fou de performance.
+
+**Simplifications et écarts** (voir `DECISIONS.md`, jalon 3) :
+- pas d'encombrement des ponts et routes ;
+- pas d'effet de la nuit ni du contact sur la vitesse ;
+- pas de colonne de marche ;
+- pas de menu de posture ;
+- A* lissé au lieu de Theta*.
+
+**Reste pour plus tard** :
+- tour simultané, délais d'ordres, ordres conditionnels, flèches d'attaque (jalon 4) ;
+- combat et contact (jalon 5) ;
+- malus de commandement (jalon 6) ;
+- style (plus tard, à la demande de l'utilisateur).
+
+---
+
+## Jalon 2 — Données et hiérarchie (✅ validé le 2026-12-16)
 
 | Critère | État | Vérification |
 |---|---|---|

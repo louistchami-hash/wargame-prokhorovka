@@ -8,7 +8,7 @@ import { Container, Graphics } from "pixi.js";
 import type { UnitState, Vec2 } from "../../schema";
 import type { UnitView } from "../../sim/scenario/unitViews";
 import { envelopeContains, formationEnvelope, type Envelope } from "../../sim/systems/envelope";
-import { ENVELOPE, ENVELOPE_STYLE } from "../palette";
+import { ENVELOPE, ENVELOPE_STYLE, scaleBucket } from "../palette";
 import { dashes, flat } from "./terrainVector";
 
 export class EnvelopeLayer {
@@ -48,9 +48,9 @@ export class EnvelopeLayer {
     return e;
   }
 
-  /** Échelle arrondie par paliers de 1,25 : évite de recalculer à chaque image d'un zoom. */
+  /** Échelle arrondie par paliers (SCALE_STEP) : évite de recalculer à chaque image d'un zoom. */
   private bucket(scale: number): number {
-    return 1.25 ** Math.round(Math.log(scale) / Math.log(1.25));
+    return scaleBucket(scale);
   }
 
   contains(id: string, p: Vec2, states: Readonly<Record<string, UnitState>>, scale: number, stateVersion: number): boolean {

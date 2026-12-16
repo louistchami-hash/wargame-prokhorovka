@@ -16,8 +16,8 @@ export function mountHeader(host: HTMLElement, title: string, subtitle: string):
 export function mountHelp(host: HTMLElement): void {
   const el = document.createElement("div");
   el.className = "panel help";
-  el.innerHTML = "Glisser : déplacer · Molette : zoomer · Origine : vue d'ensemble<br>"
-    + "Clic : sélectionner · Maj + clic : ajouter · Maj + glisser : lasso · Survol ou Alt : ouvrir une formation · Double-clic : la garder ouverte · Échap : tout refermer";
+  el.innerHTML = "Carte : glisser pour déplacer · molette pour zoomer · Origine : vue d'ensemble · Clic : sélectionner · Maj + clic, Maj + glisser : ajouter, lasso<br>"
+    + "Ordres : glisser un pion = mouvement · clic droit glissé = ligne à tenir (sélection) · poignées = étirer le front · N : avancer de 10 min · Échap : annuler, tout refermer";
   host.appendChild(el);
 }
 

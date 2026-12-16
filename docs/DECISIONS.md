@@ -266,3 +266,117 @@ tout le corps du 11 au 20/07 selon Wheatley (commentaires de la page Dupuy sur l
 - L'interface garde son état dans des signaux Preact (`src/ui/state.ts`). La carte les reçoit par des méthodes
   (`setSelection`, `setOpened`) : le rendu ne dépend pas de Preact.
 - Aperçu en ligne : Preact chargé depuis jsDelivr par une carte d'import, comme Pixi. Seul notre code est publié.
+
+## Jalon 3 — Mouvement et front élastique
+
+### Validation du jalon 2 et retours (2026-12-16), traités en début de jalon
+- **Zones d'opération** :
+  - chaque formation affichée a une bulle translucide de la couleur du camp, à contour marqué, qui englobe tous ses éléments.
+    C'est l'enveloppe de C §5.3 : enveloppe convexe des positions et des fronts, élargie avec des coins arrondis
+    (`sim/systems/envelope.ts`) ;
+  - un élément à plus de 3 fois la distance médiane (et à plus de 3 km) n'agrandit pas la bulle : il y est relié par un trait
+    (C §5.3, design) ;
+  - la formation parente ouverte (division au niveau des régiments, régiment au niveau des bataillons) garde un contour en
+    tirets, sans remplissage marqué.
+- **Ouverture au survol** :
+  - une formation s'ouvre après 550 ms au-dessus de son pion, ou tout de suite avec Alt ;
+  - elle reste ouverte tant que le pointeur est dans sa zone, et se referme 400 ms après en être sorti ;
+  - les ouvertures s'empilent (division, puis régiment dedans) ;
+  - un clic dans la zone, hors des pions, sélectionne la formation ouverte ;
+  - case « Ouvrir au survol » pour désactiver ; préférence gardée dans le navigateur.
+- **Verrouillage d'échelon** :
+  - sélecteur Auto / Corps / Division / Régiment / Bataillon ; le niveau verrouillé ne suit plus le zoom ;
+  - l'échelle graphique indique « (verrouillé) » ; préférence gardée dans le navigateur.
+- Style : inchangé à la demande de l'utilisateur.
+
+### Mouvement (C §9.1, CONCEPTION §4)
+- **Grille de coût** par classe de mobilité, au pas `gridCell_m` (50 m) : temps de traversée de chaque cellule.
+  - Zones : multiplicateur du type de terrain, le plus pénalisant l'emporte.
+  - Routes et chemins : vitesse sur route × coefficient du type de ligne.
+  - Obstacles linéaires (Psel, ruisseaux, remblai, fossé antichar) : interdits ou ralentis selon `terrain-types.json`, sauf
+    autour (90 m) des franchissements de la ligne.
+  - Effet des franchissements (design, `CROSSING_EFFECT`) :
+    - ponts et passages à niveau : passage normal ;
+    - ponts flottants : + 2 min ;
+    - gués : + 10 min, + 20 min pour les roues, + 5 min à pied.
+  - Construite à la demande : environ 15 à 25 ms par classe.
+- **Chemins** : A* à 8 voisins sans couper les coins, puis lissage par raccourcis en ligne droite qui ne coûtent pas plus cher.
+  - Résultat : chemins à angle libre, sans escalier, de 2 à 25 ms d'un bout à l'autre de la carte.
+  - Simplification : A* lissé plutôt que Theta* ; le résultat visible est équivalent.
+- **Vitesses de marche** par classe (`scenario.json`, `scale.marchRate_kmh`, design) :
+
+  | Classe | Route (km/h) | Tout-terrain (km/h) |
+  |---|---|---|
+  | Blindés moyens | 15 | 7 |
+  | Blindés lourds | 12 | 6 |
+  | Blindés légers | 16 | 8 |
+  | Semi-chenillés | 15 | 7 |
+  | Roues | 20 | 6 |
+  | Artillerie hippomobile | 5 | 3,5 |
+  | À pied | 4 | 3 |
+
+  Ce sont les valeurs de C §9.1, étendues aux autres classes.
+- Classe d'un élément (règle de design, `sim/systems/mobility.ts`) :
+  - celle de ses blindés les plus nombreux ;
+  - sinon semi-chenillés ou roues s'il est motorisé ;
+  - sinon traction hippomobile s'il a des canons ;
+  - sinon à pied.
+- **Avance** par pas d'une minute, la vitesse suivant la cellule traversée. En marche : posture « marche », pas de front.
+  À l'arrivée : front déployé (ligne reçue, sinon largeur optimale face au cap) et posture « défense ».
+- **Simplifications signalées** (prévues aux jalons suivants) :
+  - pas d'encombrement des ponts ni des routes ;
+  - pas de ralentissement de nuit ni au contact ;
+  - pas de colonne de marche : une formation se déplace en gardant les places relatives de ses éléments ;
+  - pas de menu de posture.
+
+### Front élastique (C §6)
+- Seuls les éléments de combat tiennent un front : pas les QG, l'artillerie, l'antiaérien ni les transmissions, ni les
+  éléments en réserve ou en marche.
+- Largeurs : `scale.levels[*].frontage_km` (par arme) × modificateur de posture (design, jalon 0).
+- Front de départ : face à l'élément ennemi le plus proche, sur la largeur optimale.
+- **Densité** = valeur de combat effective (matériel × état) / largeur tenue. La bande est dessinée du côté de l'ennemi :
+  épaisseur, opacité et couleur passent de « mince » (pâle) à « solide » (foncée) sur une échelle logarithmique, de 0,7 à
+  60 par km (réglage d'affichage).
+- **Ligne à tenir** (clic droit glissé, ordre `hold`), répartie par le QG (`sim/game/plan.ts`) :
+  - **réserve** : un élément de combat sur trois par défaut, réglable (aucune, 1/4, 1/3, 1/2) ; ce sont les plus éloignés
+    de la ligne. Ils se placent 1,5 km derrière le secteur de leur formation ;
+  - éléments en ligne : rangés par sous-formation puis par position le long de la ligne ;
+  - largeurs **au prorata de la valeur de combat**, bornées par [min, max] de chaque élément ;
+  - ligne trop longue : trous répartis entre les éléments ; ligne trop courte : recouvrement ;
+  - soutiens derrière leur secteur (design) : QG à 1,2 km, artillerie à 2,5 km, autres à 1,5 km ;
+  - plusieurs unités sélectionnées se partagent la ligne au prorata de leur valeur de combat, dans l'ordre où elles sont
+    le long du tracé ; chacune répartit ensuite sa part.
+- **Poignées d'étirement** :
+  - au bout du front d'un élément arrêté et sélectionné : l'autre bout reste fixe, la longueur est bornée à [min, max] ;
+  - au bout de la ligne d'une formation sélectionnée : elle est redistribuée ;
+  - les deux donnent un nouvel ordre `hold`.
+- Un ordre plus récent remplace les tâches des éléments concernés ; un ordre direct à un élément le marque « ordre propre »
+  (décision Q11).
+
+### Enveloppes et liens au QG (C §5.3)
+- Lien de chaque pion affiché vers le QG dont il dépend :
+  - celui de sa formation ; pour un élément de QG, celui de la formation supérieure ;
+  - à défaut, le premier QG ancêtre placé.
+- Qualité du lien (design) : 1 jusqu'au rayon de commandement du QG (`commandRadius_km` de son échelon), puis décroissance
+  linéaire jusqu'à 0 à deux rayons.
+- Affichage :
+  - bon : fil fin et discret ;
+  - dégradé : orange ;
+  - faible : pointillés rouges ;
+  - rompu : pointillés rouges clignotants.
+- Les malus (délai d'ordres, cohésion, ravitaillement, artillerie) viendront au jalon 6.
+
+### Bac à sable
+- Barre en haut de la carte :
+  - heure (05:00, heure de Moscou) ;
+  - « Avancer de 10 min » (touche N), qui exécute le mouvement du moteur ;
+  - réserve des lignes, « Annuler les ordres » de la sélection, « Recommencer ».
+- Le jalon 4 branchera le même moteur sur le tour simultané.
+- Déterminisme testé : mêmes ordres, même empreinte d'état.
+
+### Interaction
+- Le glisser d'un pion donne un ordre (C §7) ; le glisser sur le fond de carte la déplace toujours.
+- Le pion glissé entraîne toute la sélection s'il en fait partie.
+- Le chemin s'affiche pendant le glisser, en rouge s'il n'existe pas.
+- Liens et ordres sont dessinés en mètres : ils ne sont redessinés qu'au changement d'état, d'aperçu ou d'échelle (par
+  paliers), pas pendant un déplacement de la carte. Coût processeur du rendu : environ 5 ms par image (p95) ici.

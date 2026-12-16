@@ -121,3 +121,10 @@ export const FRONT = {
 export const LINK = { good: 0x4a4f55, goodSU: 0x8e3a32, warn: 0xd98a00, bad: 0xc0281c, px: 1.2 };
 /** Ordres planifiés et aperçus. */
 export const ORDER_STYLE = { path: 0x1d4f91, hold: 0x1d4f91, preview: 0x0b63ce, reserve: 0x6a3d9a, handle: 0xffffff, handleEdge: 0x0b63ce };
+
+/**
+ * Paliers d'échelle des couches dessinées en mètres avec une épaisseur écran (enveloppes, fronts, liens, ordres) : elles ne
+ * sont redessinées que quand l'échelle franchit un palier (épaisseurs justes à ±20 % près).
+ */
+export const SCALE_STEP = 1.5;
+export const scaleBucket = (scale: number): number => SCALE_STEP ** Math.round(Math.log(scale) / Math.log(SCALE_STEP));
