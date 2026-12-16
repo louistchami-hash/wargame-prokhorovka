@@ -332,3 +332,59 @@ test("performance : coût processeur du rendu par image pendant le pan et le zoo
   // on borne le coût processeur, qui doit laisser une large marge dans les 16,7 ms d'une image à 60 i/s.
   expect(r.cpuP95).toBeLessThan(8);
 });
+
+test("caméra : immobile sans action, zoom autour du curseur, changement d'échelon sans recadrage", async ({ page }) => {
+  await zoomTo(page, 0.1);
+  const box = (await page.locator("#app canvas").boundingBox())!;
+  const cam = () => page.evaluate(() => { const c = (window as unknown as { __map: MapLike & { camera: { screenToWorld(x: number, y: number): { x: number; y: number } } } }).__map.camera; return { s: c.scale, w: c.screenToWorld(300, 200) }; });
+  const a = await cam();
+  await page.waitForTimeout(1500);
+  const b = await cam();
+  expect(b.w.x).toBeCloseTo(a.w.x, 0);
+  expect(b.w.y).toBeCloseTo(a.w.y, 0);
+  // Molette sur le point écran (300, 200) : ce point du monde ne bouge pas.
+  await page.mouse.move(box.x + 300, box.y + 200);
+  for (const d of [-240, -240, 240, 480]) { await page.mouse.wheel(0, d); await page.waitForTimeout(350); }
+  await page.waitForTimeout(600);
+  const c = await cam();
+  expect(Math.abs(c.w.x - a.w.x)).toBeLessThan(30);
+  expect(Math.abs(c.w.y - a.w.y)).toBeLessThan(30);
+  // Changer d'échelon ne déplace pas la caméra.
+  await page.click('.eb-seg button:has-text("Régiment")');
+  await page.waitForTimeout(600);
+  const d = await cam();
+  expect(d.s).toBeCloseTo(c.s, 5);
+  expect(d.w.x).toBeCloseTo(c.w.x, 0);
+});
+
+test("ligne de front (L) : les unités choisies s'alignent ; Espace avance le tour ; un QG peut se déplacer", async ({ page }) => {
+  const ids = await page.evaluate(() => {
+    const w = window as unknown as { __game: { game: { value: { units: Record<string, { pos: { x: number; y: number } }> } } } };
+    return Object.keys(w.__game.game.value.units).filter((i) => i.startsWith("su.29tk.32.tb")).slice(0, 2);
+  });
+  expect(ids.length).toBe(2);
+  await page.click('.eb-seg button:has-text("Bataillon")');
+  await zoomTo(page, 0.25, ids[0]);
+  const p = await counterAt(page, ids[0]!);
+  await page.mouse.click(p.x, p.y);
+  const q = await counterAt(page, ids[1]!);
+  await page.keyboard.down("Shift"); await page.mouse.click(q.x, q.y); await page.keyboard.up("Shift");
+  await rightStroke(page, p, [[-150, -40], [-150, 120]], "l");
+  const g = await gameState(page);
+  // Un seul ordre (outil de placement), une tâche par unité choisie.
+  expect(g.orders.length).toBe(1);
+  for (const i of ids) expect(g.tasks).toContain(i);
+  await page.keyboard.press("Space");
+  await expect(page.locator(".sb-clock")).toHaveText("05:10");
+  // Un QG reçoit lui aussi un ordre de mouvement.
+  const hq = await page.evaluate(() => {
+    const w = window as unknown as { __game: { game: { value: { units: Record<string, { pos: { x: number; y: number } }> } }; issue: (r: unknown) => unknown } };
+    const u = w.__game.game.value.units["su.29tk.qg"]!;
+    w.__game.issue({ kind: "move", target: "su.29tk.qg", dest: { x: u.pos.x - 1500, y: u.pos.y } });
+    return w.__game.game.value;
+  });
+  expect(hq).toBeTruthy();
+  const g2 = await gameState(page);
+  expect(g2.tasks).toContain("su.29tk.qg");
+  await page.click('button:has-text("Recommencer")');
+});

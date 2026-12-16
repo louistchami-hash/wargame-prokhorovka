@@ -330,7 +330,7 @@ export class MapView {
       // l'échelle (par paliers) changent ; masqués pendant les animations des pions et redessinés à la fin.
       const b = scaleBucket(cam.scale);
       this.links.g.visible = !animating;
-      this.orders.g.visible = !animating || this.preview !== null;
+      this.orders.g.visible = true; // ordres et chemins restent visibles pendant les déplacements
       const key = `${this.stateVersion}|${b}|${this.counters.cutVersion}|${this.overlayVersion}|${this.blinkOn}`;
       if (!animating && key !== this.worldOverlayKey) {
         this.worldOverlayKey = key;

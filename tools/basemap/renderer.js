@@ -10,14 +10,14 @@
   const S = {
     paper: "#f5f2e6",
     hypsoLow: [234, 240, 220], hypsoHigh: [248, 244, 230],
-    wood: { shadow: "#7aa964", fill: "#a8d08c", dot: "rgba(104,150,80,0.45)", edge: "rgba(96,140,74,0.7)" },
+    wood: { shadow: "#6f9f58", fill: "#96c578", dot: "rgba(84,132,62,0.5)", edge: "rgba(82,126,60,0.75)" },
     floodplain: { fill: "rgba(205,228,214,0.85)" },
     wetland: { fill: "rgba(178,214,206,0.9)", reed: "rgba(70,120,110,0.45)" },
     balka: { fill: "rgba(186,196,140,0.45)", edge: "rgba(120,98,60,0.75)" },
-    village: { fill: "#dcd3c7", edge: "#a99a8a" },
-    town: { fill: "#d2c5b6", edge: "#968371" },
+    village: { fill: "#cfc4b6", edge: "#8f7f6e" },
+    town: { fill: "#c3b4a3", edge: "#7f6c5a" },
     sovkhoz: { fill: "#e3d2b0", edge: "#ad905e" },
-    river: { outer: "#3e86cf", inner: "#7fb7e8" },
+    river: { outer: "#2c74c4", inner: "#6aa6e0" },
     stream: "#5a9ad8",
     road_main: { casing: "#93805e", fill: "#f5d98e" },
     road_dirt: { fill: "#b59f78" },
@@ -77,7 +77,7 @@
     const c = cv.getContext("2d");
     const s = W / (maxX - minX);
     const X = (x) => M + (x - minX) * s, Y = (y) => M + (maxY - y) * s;
-    const k = [0.72, 0.86, 1][level] ?? 1; // épaisseurs selon le niveau
+    const k = [0.9, 0.95, 1][level] ?? 1; // épaisseurs selon le niveau (les tuiles grossières sont vues réduites)
     // Motifs ancrés dans le repère du monde (raccords invisibles).
     const pattern = (img, scaleK = 1) => { const p = c.createPattern(img, "repeat"); p.setTransform(new DOMMatrix().translate(M - minX * s, M + maxY * s).scale(scaleK)); return p; };
     const path = (rings) => { c.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? c.lineTo(X(p.x), Y(p.y)) : c.moveTo(X(p.x), Y(p.y)))); c.closePath(); } };
@@ -104,9 +104,9 @@
     if (bal.length) { c.save(); c.filter = "blur(1.5px)"; path(bal); c.fillStyle = S.balka.fill; c.fill("evenodd"); c.restore(); c.save(); path(bal); c.setLineDash([5 * k, 3 * k]); c.lineWidth = 1.1 * k; c.strokeStyle = S.balka.edge; c.stroke(); c.restore(); }
     // 4. Eau : ruisseaux puis rivière (contour plus foncé, centre plus clair)
     c.lineCap = "round"; c.lineJoin = "round";
-    for (const l of lines("stream")) { line(l.pts); c.strokeStyle = S.stream; c.lineWidth = Math.max(1.1 * k, 4 * s); c.stroke(); }
+    for (const l of lines("stream")) { line(l.pts); c.strokeStyle = S.stream; c.lineWidth = Math.max([1.8, 1.5, 1.3][level] ?? 1.3, 4 * s); c.stroke(); }
     for (const l of lines("river")) {
-      const w = Math.max(3.4 * k, (l.width_m ?? 15) * s);
+      const w = Math.max([5, 4.2, 3.6][level] ?? 3.6, (l.width_m ?? 15) * s);
       line(l.pts); c.strokeStyle = S.river.outer; c.lineWidth = w + 1.6 * k; c.stroke();
       line(l.pts); c.strokeStyle = S.river.inner; c.lineWidth = Math.max(1, w - 1.4 * k); c.stroke();
     }

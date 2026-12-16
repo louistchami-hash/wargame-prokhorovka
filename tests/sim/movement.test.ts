@@ -170,3 +170,35 @@ describe("ordres et bac à sable", () => {
     expect(run()).toBe(run());
   });
 });
+
+describe("qualité des mouvements (jalon 3.5)", () => {
+  it("toutes les unités peuvent recevoir un ordre de mouvement, QG compris", () => {
+    let st = createSandbox(ctx, a.states);
+    const ids = Object.keys(a.states).sort();
+    for (const id of ids) {
+      const p = a.states[id]!.pos!;
+      st = issueOrder(ctx, st, { kind: "move", target: id, dest: { x: p.x + 800, y: p.y - 600 } });
+      expect(st.tasks[id], id).toBeDefined();
+    }
+  });
+
+  it("une formation marche en colonne : départs échelonnés, trajectoires minute par minute", () => {
+    let st = createSandbox(ctx, a.states);
+    const c = views.get("su.18tk")!.pos;
+    st = issueOrder(ctx, st, { kind: "move", target: "su.18tk", dest: { x: c.x - 3000, y: c.y - 2500 } });
+    const waits = Object.values(st.tasks).map((t) => t.wait_min ?? 0);
+    expect(Math.max(...waits)).toBeGreaterThan(0);
+    st = stepSandbox(ctx, st, 10);
+    for (const tr of Object.values(st.trails!)) expect(tr.length).toBe(11);
+  });
+
+  it("ligne de front : les éléments se répartissent le long du tracé", () => {
+    let st = createSandbox(ctx, a.states);
+    const c = views.get("su.29tk.32")!.pos;
+    const line = [{ x: c.x - 1500, y: c.y - 1500 }, { x: c.x + 1500, y: c.y - 2500 }];
+    st = issueOrder(ctx, st, { kind: "line", target: "su.29tk.32", targets: ["su.29tk.32"], line });
+    st = stepSandbox(ctx, st, 180);
+    const fighters = views.get("su.29tk.32")!.leaves.filter((l) => !a.defsById.get(l)!.isHQ && a.defsById.get(l)!.branch !== "artillery");
+    for (const l of fighters) expect(distPointPolyline(st.units[l]!.pos!, line)).toBeLessThan(250);
+  });
+});

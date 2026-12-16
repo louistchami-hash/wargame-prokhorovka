@@ -16,7 +16,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #eef0e4; fon
 .header { top: 10px; left: 10px; padding: 6px 10px; pointer-events: none; }
 .hd-title { font-weight: 700; font-size: 17px; letter-spacing: 0.2px; }
 .hd-sub { font-size: 12px; color: var(--ui-muted); margin-top: 1px; }
-.help { left: 10px; bottom: 10px; padding: 4px 8px; font-size: 11px; color: var(--ui-muted); pointer-events: none; }
+.help { left: 10px; bottom: 10px; padding: 4px 8px; font-size: 12px; color: var(--ui-muted); pointer-events: none; }
 .scalebar { left: 10px; bottom: 54px; padding: 5px 9px 4px; display: flex; gap: 10px; align-items: flex-end; pointer-events: none; }
 .sb-north { font-weight: 700; font-size: 12px; line-height: 1; text-align: center; display: flex; flex-direction: column-reverse; align-items: center; }
 .sb-north span { font-size: 10px; }

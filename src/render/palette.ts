@@ -131,9 +131,9 @@ export const scaleBucket = (scale: number): number => SCALE_STEP ** Math.round(M
 
 /** Territoire (C §12 révisé, cartes de l'ISW) : teintes pleines et douces, hachures fines et peu contrastées si disputé. */
 export const TERRITORY = {
-  DE: [120, 128, 138, 78] as const,
-  SU: [200, 118, 104, 72] as const,
-  hatch: { spacingPx: 6, widthPx: 0.8, DE: 0x6e747c, SU: 0xb46458, alpha: 0.32 },
+  DE: [112, 120, 132, 46] as const,
+  SU: [196, 110, 96, 40] as const,
+  hatch: { spacingPx: 6, widthPx: 0.7, DE: 0x6e747c, SU: 0xb46458, alpha: 0.2 },
 };
 /** Zones organiques : couleurs désaturées, remplissage qui s'estompe vers les bords, contour fin à l'intérieur. */
 export const ZONE_STYLE = {
