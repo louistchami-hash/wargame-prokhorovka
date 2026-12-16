@@ -58,3 +58,15 @@ dessinées sur la vraie carte, avec les vraies positions ; ce n'est pas encore d
 - **Moteur** : la `front` d'une unité devient une empreinte, un polygone avec un cap, une largeur et une profondeur.
   L'ordre `hold` devient `defend` avec une zone.
 - Je mettrai à jour C §6, §7 et §12 dans `DECISIONS.md`.
+
+## Ajustements validés le 2026-12-16 (maquettes v2 : `planche-maquettes-v2.webp`)
+1. Pastilles : 2 au plus sur le pion, alertes d'abord (⊘, puis !, puis ≡, puis R), les autres dans l'info-bulle ; pas de
+   pastille « en mouvement ».
+2. Hachures « disputé » : fines (0,8 px) et peu contrastées.
+3. Gestes : boucle au clic droit = zone, trait = flèche ; touches de secours Z (zone) et A (attaque).
+4. Terrain : zones et territoire calculés en distance **géodésique** sur la grille, la Psel et les ravins faisant barrière.
+   Une zone s'arrête à la rivière, sauf ordre explicite : l'empreinte d'un ordre ne garde que la partie accessible depuis
+   le QG sans franchir de barrière.
+5. Échelons : proportions `design` réglables par camp. Valeurs par défaut proposées :
+   - Soviétiques : 70 % en 1er échelon, 20 % en 2e, 10 % en réserve ;
+   - Allemands : 60 % en 1er échelon, 15 % en 2e, 25 % en réserve mobile.
