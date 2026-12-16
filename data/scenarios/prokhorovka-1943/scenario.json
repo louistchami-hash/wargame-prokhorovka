@@ -169,6 +169,42 @@
       "motorRifle": 1000
     },
     "gridCell_m": 50,
+    "marchRate_kmh": {
+      "rates": {
+        "tracked_heavy": {
+          "road": 12,
+          "offroad": 6
+        },
+        "tracked_medium": {
+          "road": 15,
+          "offroad": 7
+        },
+        "tracked_light": {
+          "road": 16,
+          "offroad": 8
+        },
+        "halftrack": {
+          "road": 15,
+          "offroad": 7
+        },
+        "wheeled": {
+          "road": 20,
+          "offroad": 6
+        },
+        "towed": {
+          "road": 5,
+          "offroad": 3.5
+        },
+        "foot": {
+          "road": 4,
+          "offroad": 3
+        }
+      },
+      "prov": {
+        "confidence": "design",
+        "note": "Valeurs de départ de C §9.1 (blindés 15 km/h sur route et 6 à 8 km/h en tout-terrain, infanterie 4 et 3 km/h), étendues aux autres classes : lourds plus lents, roues rapides sur route mais lentes hors route, artillerie hippomobile au pas. Multipliées par le terrain (terrain-types.json). À équilibrer ; divisées par 2 ou 3 de nuit et au contact (jalons 4 et 5)."
+      }
+    },
     "prov": {
       "confidence": "design",
       "note": "Distances d'engagement : ordre de grandeur de la partie C §9.3 (1 à 2 km pour les blindés)."

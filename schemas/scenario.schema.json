@@ -283,6 +283,88 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "marchRate_kmh": {
+          "type": "object",
+          "properties": {
+            "rates": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "tracked_heavy",
+                  "tracked_medium",
+                  "tracked_light",
+                  "halftrack",
+                  "wheeled",
+                  "towed",
+                  "foot"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "road": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offroad": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "road",
+                  "offroad"
+                ],
+                "additionalProperties": false
+              },
+              "required": [
+                "tracked_heavy",
+                "tracked_medium",
+                "tracked_light",
+                "halftrack",
+                "wheeled",
+                "towed",
+                "foot"
+              ]
+            },
+            "prov": {
+              "type": "object",
+              "properties": {
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "design"
+                  ]
+                },
+                "source": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rates",
+            "prov"
+          ],
+          "additionalProperties": false
+        },
         "prov": {
           "type": "object",
           "properties": {
@@ -319,6 +401,7 @@
         "levels",
         "engagementRange_m",
         "gridCell_m",
+        "marchRate_kmh",
         "prov"
       ],
       "additionalProperties": false

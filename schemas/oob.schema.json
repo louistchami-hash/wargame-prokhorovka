@@ -362,6 +362,12 @@
               "maximum": 9007199254740991
             }
           },
+          "exhaustive": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "prov": {
             "type": "object",
             "properties": {

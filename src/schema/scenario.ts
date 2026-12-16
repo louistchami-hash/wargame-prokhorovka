@@ -1,6 +1,6 @@
 /** Scénario (CONCEPTION_V1 §3.6, décisions Q3, Q5, Q6, Q7, Q9). */
 import { z } from "zod";
-import { EquipmentId, Polyline, Provenance, SideId, sourced, SourcedNumber, UnitId, Vec2 } from "./common";
+import { EquipmentId, MobilityClass, Polyline, Provenance, SideId, sourced, SourcedNumber, UnitId, Vec2 } from "./common";
 import { EquipmentCategory } from "./equipment";
 import { Condition } from "./orders";
 import { Branch, LevelDef, UnitDef, UnitState } from "./units";
@@ -103,6 +103,14 @@ export const Scale = z.strictObject({
   }),
   /** Pas des grilles internes invisibles (coût, influence, ligne de vue). */
   gridCell_m: z.number().positive(),
+  /**
+   * Vitesse de marche d'une unité (km/h) par classe de mobilité, sur route et en tout-terrain (C §9.1). Les vitesses du
+   * catalogue sont celles des engins ; celles-ci, plus basses, sont celles d'une colonne. Multipliées ensuite par le terrain.
+   */
+  marchRate_kmh: z.strictObject({
+    rates: z.record(MobilityClass, z.strictObject({ road: z.number().positive(), offroad: z.number().positive() })),
+    prov: Provenance,
+  }),
   prov: Provenance,
 }).superRefine((s, ctx) => {
   s.levels.forEach((l, i) => {
