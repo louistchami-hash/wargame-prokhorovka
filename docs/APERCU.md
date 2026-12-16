@@ -34,3 +34,5 @@ est inaccessible depuis le navigateur (pare-feu, extension de blocage).
   souris, fronts et densité, liens au QG, bac à sable.
 - Représentation révisée (version `1797441095-cc20`) : vue calme, territoire à 3 états, zones organiques, ordres « défendre
   une zone » et « attaquer », état sur le pion, flèches corrigées.
+- Jalon 3.5 « qualité » (version `1797448326-ff64`) : fond de carte pré-rendu, caméra stable, marche en colonne continue,
+  chemins visibles, heure d'arrivée, outil « ligne de front » (L), Espace = tour suivant.
