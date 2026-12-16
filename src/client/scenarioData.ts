@@ -1,14 +1,16 @@
 /**
- * Chargement des données du scénario dans le navigateur (fichiers cuits + ordre de bataille), validées par Zod.
- * Le client ne fait que lire : aucune règle ici.
+ * Chargement des données du scénario dans le navigateur (fichiers cuits + ordre de bataille).
+ * Ces fichiers sont validés par schéma avant chaque publication (`npm run validate`, tests) : le client ne fait
+ * que des contrôles de cohérence légers, sans Zod, pour rester petit. Aucune règle de jeu ici.
  */
 import deploymentUrl from "../../data/scenarios/prokhorovka-1943/baked/deployment.json?url";
-import elevationUrl from "../../data/scenarios/prokhorovka-1943/baked/elevation.bin?url";
+import elevationUrl from "../../data/scenarios/prokhorovka-1943/baked/elevation.json?url";
 import terrainUrl from "../../data/scenarios/prokhorovka-1943/baked/terrain.json?url";
 import oobDeUrl from "../../data/scenarios/prokhorovka-1943/oob.de.json?url";
 import oobSuUrl from "../../data/scenarios/prokhorovka-1943/oob.su.json?url";
 import scenarioUrl from "../../data/scenarios/prokhorovka-1943/scenario.json?url";
-import { DeploymentBaked, OobFile, ScenarioFile, TerrainData, type UnitDef } from "../schema";
+import type { DeploymentBaked, OobFile, ScenarioFile, TerrainData, UnitDef } from "../schema";
+import { decodeElevation, type ElevationFileLike } from "../sim/core/elevation";
 import { buildFormationViews, type FormationView } from "../sim/scenario/formationView";
 
 export interface ScenarioData {
@@ -26,19 +28,25 @@ async function json(url: string): Promise<unknown> {
   return r.json();
 }
 
+function expect<T>(v: unknown, what: string, ok: (x: T) => boolean): T {
+  if (!v || typeof v !== "object" || !ok(v as T)) throw new Error(`données invalides : ${what}`);
+  return v as T;
+}
+
 export async function loadScenarioData(): Promise<ScenarioData> {
-  const [scenarioJ, terrainJ, deployJ, deJ, suJ, elevBuf] = await Promise.all([
+  const [scenarioJ, terrainJ, deployJ, deJ, suJ, elevJ] = await Promise.all([
     json(scenarioUrl), json(terrainUrl), json(deploymentUrl), json(oobDeUrl), json(oobSuUrl),
-    fetch(elevationUrl).then((r) => { if (!r.ok) throw new Error(`altitude : HTTP ${r.status}`); return r.arrayBuffer(); }),
+    json(elevationUrl),
   ]);
-  const scenario = ScenarioFile.parse(scenarioJ);
-  const terrain = TerrainData.parse(terrainJ);
-  const deployment = DeploymentBaked.parse(deployJ);
-  const defs = [...OobFile.parse(deJ).defs, ...OobFile.parse(suJ).defs];
+  const scenario = expect<ScenarioFile>(scenarioJ, "scenario", (x) => typeof x.id === "string" && !!x.map);
+  const terrain = expect<TerrainData>(terrainJ, "terrain", (x) => Array.isArray(x.features) && !!x.elevation);
+  const deployment = expect<DeploymentBaked>(deployJ, "déploiement", (x) => Array.isArray(x.placements));
+  const de = expect<OobFile>(deJ, "ordre de bataille DE", (x) => Array.isArray(x.defs));
+  const su = expect<OobFile>(suJ, "ordre de bataille SU", (x) => Array.isArray(x.defs));
+  const defs = [...de.defs, ...su.defs];
   const e = terrain.elevation;
-  if (elevBuf.byteLength !== e.cols * e.rows * 2) throw new Error("raster d'altitude : taille inattendue");
-  // Petit-boutiste : identique à l'ordre natif de toutes les plateformes visées.
-  const elevationDm = new Int16Array(elevBuf);
+  const elevFile = expect<ElevationFileLike>(elevJ, "altitude", (x) => x.cols === e.cols && x.rows === e.rows);
+  const elevationDm = decodeElevation(elevFile);
   const formations = buildFormationViews(defs, deployment.placements);
   return { scenario, terrain, elevationDm, defs, defsById: new Map(defs.map((d) => [d.id, d])), formations };
 }

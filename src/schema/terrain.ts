@@ -61,6 +61,20 @@ export const NamedPlace = z.strictObject({
 });
 export type NamedPlace = z.infer<typeof NamedPlace>;
 
+/**
+ * Fichier du raster d'altitude (baked/elevation.json) : int16 petit-boutiste encodés en base64, en décimètres.
+ * Du texte plutôt qu'un binaire ou une image : exact, et servi par tout hébergement statique (aperçu publié compris).
+ */
+export const ElevationFile = z.strictObject({
+  format: z.literal("int16le-base64"),
+  unit: z.literal("dm"),
+  cols: z.number().int().positive(),
+  rows: z.number().int().positive(),
+  data: z.string().regex(/^[A-Za-z0-9+/]*={0,2}$/, "base64 invalide"),
+}).refine((f) => Math.floor((f.data.length * 3) / 4) - (f.data.endsWith("==") ? 2 : f.data.endsWith("=") ? 1 : 0) === f.cols * f.rows * 2,
+  "la taille décodée ne correspond pas à cols × rows × 2 octets");
+export type ElevationFile = z.infer<typeof ElevationFile>;
+
 export const TerrainData = z.strictObject({
   origin: z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }),
   bounds: z.strictObject({ minX: z.number(), minY: z.number(), maxX: z.number(), maxY: z.number() }),

@@ -142,3 +142,36 @@ tout le corps du 11 au 20/07 selon Wheatley (commentaires de la page Dupuy sur l
   Au jalon 3, glisser une unité donnera un ordre ; le déplacement de la carte restera sur le fond de carte et au bouton du milieu.
 - **Performance** : impossible de mesurer 60 i/s sans carte graphique. Le test de rendu borne le coût processeur à 8 ms par image
   (mesuré : 3,7 ms au 95e centile).
+
+**Validation du jalon 1 (2026-12-16)** : jalon validé. Gris pour les Allemands et rouge pour les Soviétiques validés.
+167e Division d'infanterie : rattachement gardé en C, à vérifier au jalon 2.
+
+## Jalon 2 — Données et hiérarchie
+
+### Style (demande du 2026-12-16 ; référence « carte de Bergen », pas encore reçue : consignes écrites appliquées)
+- Couleurs plus vives : bois plus verts, eau plus bleue, relief un peu plus marqué.
+- Pions plus grands (46 × 30 px pour une division, 54 × 36 pour un corps ou une armée), cadre noir épais (2,6 px) et légère
+  ombre portée. Taille au-dessus, nom en dessous, **formation mère à la verticale sur le côté droit**. La formation mère est la
+  division pour un élément plus petit, sinon le parent direct (`motherFormation()`).
+- Légende en deux parties : 11 types d'unités et tailles de XXXX à I, plus les couleurs des camps et la position provisoire.
+  Le terrain est dans une section repliée.
+- Nouveaux symboles :
+  - parachutiste : X et voilure ⌣ ;
+  - artillerie automotrice : point et chenille ;
+  - canon d'assaut : chevron et chenille ;
+  - génie ;
+  - QG : hampe ;
+  - antiaérien.
+- Noms de lieux en gras avec halo blanc ; voie ferrée en trait noir hachuré sur fond blanc.
+
+### Aperçu en ligne (demande de l'utilisateur : voir le jeu sans rien installer)
+- **Choix** : artifact privé sur claude.ai, republié à chaque jalon (`docs/APERCU.md`). Il s'ouvre sur ordinateur et sur
+  téléphone, sans compte GitHub ni hébergement.
+- **Alternative écartée pour l'instant** : GitHub Pages, qui demande un dépôt public ou un abonnement payant pour un dépôt privé,
+  et un réglage à faire par l'utilisateur.
+- Conséquences techniques :
+  - Pixi depuis jsDelivr et police depuis Google Fonts en mode « preview » ;
+  - pas de Zod dans le navigateur ;
+  - altitude en base64 (`elevation.json`, format de cuisson `bake-terrain/2`) ;
+  - pas de ressource en `data:`.
+- Ajouts pour le téléphone : légende repliée sur écran étroit, zoom au pincement. Le jeu reste conçu pour souris et clavier (Q13).

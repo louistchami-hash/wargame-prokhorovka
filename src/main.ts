@@ -1,10 +1,8 @@
 /**
  * Point d'entrée du client. Jalon 1 : carte de la bataille, pions des corps et divisions, légende.
  */
-import "@fontsource/roboto-condensed/400.css";
-import "@fontsource/roboto-condensed/700.css";
-import "@fontsource/roboto-condensed/400-italic.css";
-import "@fontsource/roboto-condensed/700-italic.css";
+// Pixi sans eval : nécessaire sous une politique de sécurité stricte (aperçu publié sur claude.ai).
+import "pixi.js/unsafe-eval";
 import "./ui/styles.css";
 import { loadScenarioData } from "./client/scenarioData";
 import { MapView } from "./render/MapView";
@@ -20,6 +18,11 @@ async function main(): Promise<void> {
   loading.textContent = "Chargement de la carte…";
   host.appendChild(loading);
 
+  if (import.meta.env.MODE === "preview" && !(globalThis as { PIXI?: unknown }).PIXI) {
+    throw new Error("la bibliothèque graphique (Pixi) n'a pas pu être chargée depuis cdn.jsdelivr.net. Vérifiez la connexion et rechargez la page.");
+  }
+  // Police embarquée, sauf dans l'aperçu publié (Google Fonts, voir vite.config.ts).
+  if (import.meta.env.MODE !== "preview") await import("./ui/fonts");
   // Les polices doivent être chargées avant de créer les textes Pixi.
   await Promise.all(["400 12px", "700 12px", "italic 400 12px", "italic 700 12px"].map((f) => document.fonts.load(`${f} "Roboto Condensed"`)));
   const data = await loadScenarioData();

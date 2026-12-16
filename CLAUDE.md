@@ -35,7 +35,8 @@ Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimat
 
 ## Méthode
 - Un jalon à la fois. À la fin : critères (partie B.3), tests, `JALONS.md` + `DECISIONS.md`,
-  commit « Jalon N terminé », push, compte rendu court, puis **arrêt et attente de l'OK**.
+  commit « Jalon N terminé », push, **republication de l'aperçu** (`docs/APERCU.md`), compte rendu court
+  avec captures, puis **arrêt et attente de l'OK**. L'utilisateur valide via l'aperçu en ligne (pas d'environnement local).
 - Commits intermédiaires réguliers et push. Faire simple d'abord, signaler toute simplification.
 - Choix important et ambigu → poser la question.
 
@@ -48,4 +49,5 @@ Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimat
 - `npm run fetch-elevation` — télécharge les tuiles d'altitude (dossier `elevation.src/`, ignoré par git)
 - `npm run schemas` — régénère `schemas/*.schema.json` (à relancer après toute modification de `src/schema/`)
 - `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run build:preview` — build de l'aperçu publié sur claude.ai (voir `docs/APERCU.md`) : à republier à chaque fin de jalon
 - TypeScript reste en 6.0.x (typescript-eslint ne gère pas encore 7.x).

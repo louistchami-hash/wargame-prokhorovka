@@ -50,6 +50,8 @@ export class MapView {
   static async create(host: HTMLElement, data: ScenarioData): Promise<MapView> {
     const app = new Application();
     await app.init({
+      // WebGL indisponible : message clair plutôt qu'une page vide.
+      failIfMajorPerformanceCaveat: false,
       resizeTo: host,
       background: "#eef0e4",
       // Anticrénelage matériel (MSAA) : désactivable par ?aa=0 (rendu logiciel, machines modestes).

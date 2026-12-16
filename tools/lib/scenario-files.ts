@@ -35,7 +35,7 @@ export function loadScenarioSources(id: string): ScenarioSources {
 }
 
 /** Version du format cuit : à incrémenter quand bake-terrain change sa sortie. */
-export const BAKE_GENERATOR = "bake-terrain/1";
+export const BAKE_GENERATOR = "bake-terrain/2";
 
 /** Empreinte de tout ce qui détermine la cuisson (hors tuiles d'altitude, identifiées par zoom et emprise). */
 export function bakeSourcesHash(src: ScenarioSources): string {

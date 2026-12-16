@@ -7,7 +7,7 @@ import { basename, dirname, join, relative } from "node:path";
 import { z } from "zod";
 import { LocalProjection } from "../../src/sim/core/geo/projection";
 import {
-  DeploymentBaked, DeploymentGeoJson, EquipmentCatalog, OobFile, ScenarioFile, SourcesFile, TerrainData, TerrainGeoJson, TerrainTypesFile,
+  DeploymentBaked, DeploymentGeoJson, ElevationFile, EquipmentCatalog, OobFile, ScenarioFile, SourcesFile, TerrainData, TerrainGeoJson, TerrainTypesFile,
 } from "../../src/schema";
 import { bakeSourcesHash, loadScenarioSources } from "./scenario-files";
 
@@ -26,6 +26,7 @@ const RULES: Rule[] = [
   { kind: "terrain-types", match: (n) => n === "terrain-types.json", schema: TerrainTypesFile },
   { kind: "baked-terrain", match: (n, p) => n === "terrain.json" && /[\\/]baked[\\/]/.test(p), schema: TerrainData },
   { kind: "baked-deployment", match: (n, p) => n === "deployment.json" && /[\\/]baked[\\/]/.test(p), schema: DeploymentBaked },
+  { kind: "baked-elevation", match: (n, p) => n === "elevation.json" && /[\\/]baked[\\/]/.test(p), schema: ElevationFile },
   { kind: "ai-plan", match: (n) => /^ai-plan\.(de|su)\.json$/.test(n), pendingMilestone: 7 },
 ];
 
@@ -133,9 +134,9 @@ function checkScenarioGeo(dir: string, s: ScenarioFile, byFile: Map<string, File
     scenRep.errors.push(`empreinte des sources incalculable : ${(e as Error).message}`);
   }
   const e = bakedT.data.elevation;
-  const bin = join(dir, s.map.baked, e.file);
-  if (!existsSync(bin)) bakedT.rep.errors.push(`${e.file} absent`);
-  else if (statSync(bin).size !== e.cols * e.rows * 2) bakedT.rep.errors.push(`${e.file} : taille ${statSync(bin).size} octets, ${e.cols * e.rows * 2} attendus`);
+  const elev = get<ElevationFile>(join(s.map.baked, e.file));
+  if (!elev) bakedT.rep.errors.push(`${e.file} absent ou invalide`);
+  else if (elev.data.cols !== e.cols || elev.data.rows !== e.rows) bakedT.rep.errors.push(`${e.file} : dimensions différentes de terrain.json`);
 }
 
 export function validateDataDir(root: string): ValidationReport {

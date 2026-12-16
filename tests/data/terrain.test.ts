@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { TerrainData, type TerrainFeature } from "../../src/schema";
+import { ElevationFile, TerrainData, type TerrainFeature } from "../../src/schema";
+import { decodeElevation } from "../../src/sim/core/elevation";
 import { dist, distPointPolyline, pointInPolygon, polylineLength } from "../../src/sim/core/geom";
 import { bakeVector } from "../../tools/bake-terrain";
 import { loadScenarioSources } from "../../tools/lib/scenario-files";
@@ -77,10 +78,10 @@ describe("cuisson", () => {
     expect(terrain.places).toEqual(v.places);
   });
   it("le raster d'altitude a la bonne taille et des valeurs plausibles", () => {
-    const buf = readFileSync(join(dir, "baked", "elevation.bin"));
     const e = terrain.elevation;
-    expect(buf.length).toBe(e.cols * e.rows * 2);
-    const z = new Int16Array(buf.buffer, buf.byteOffset, e.cols * e.rows);
+    const file = ElevationFile.parse(JSON.parse(readFileSync(join(dir, "baked", e.file), "utf8")));
+    const z = decodeElevation(file);
+    expect(z.length).toBe(e.cols * e.rows);
     let min = Infinity, max = -Infinity;
     for (const v of z) { min = Math.min(min, v); max = Math.max(max, v); }
     expect(min / 10).toBeGreaterThan(100);

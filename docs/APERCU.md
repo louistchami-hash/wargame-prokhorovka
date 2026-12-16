@@ -1,0 +1,25 @@
+# Aperçu jouable en ligne
+
+**Lien** : https://claude.ai/artifact/HTvnwykyUBPGYG7BtfsZUc (artifact privé sur claude.ai, slug `8554b50b-5589-4682-812a-537e673ba451`).
+
+Il s'ouvre dans n'importe quel navigateur, ordinateur ou téléphone, sans rien installer. Il est privé : seul le propriétaire
+du compte le voit, et il peut le partager depuis la page de l'artifact. Il est republié à la fin de chaque jalon, et au cours
+d'un jalon quand une étape mérite d'être vue. L'historique des versions reste consultable sur claude.ai.
+
+## Publication (pour Claude)
+
+1. `npm run build:preview` → `dist-preview/` (chemins relatifs, mode « preview »).
+2. Vérifier sous une politique de sécurité stricte (pas d'`eval`, pas de `fetch` vers `data:`).
+3. Publier **tous** les fichiers de `dist-preview/` avec l'outil de publication d'artifact (`publish_files`, `mode: "replace"`,
+   `slug` ci-dessus, `base_version` = version en ligne).
+
+Contraintes de l'hébergement, et choix qui en découlent :
+- **On ne publie que notre propre code et nos données.** Pixi est chargé depuis `cdn.jsdelivr.net` (même version que
+  `package.json`) et la police depuis Google Fonts, deux hôtes autorisés dans les artifacts. Zod n'est pas utilisé dans le navigateur :
+  les données sont validées avant publication par `npm run validate` et les tests.
+- Pas d'`eval` : Pixi est chargé avec son module `unsafe-eval`, qui le rend compatible avec cette politique.
+- Pas de fichier binaire (`.bin` refusé) : le raster d'altitude est en base64 dans `elevation.json`.
+- Pas de ressource intégrée en `data:` (`assetsInlineLimit: 0`), car `fetch` vers `data:` est interdit.
+
+Si une page reste vide ou affiche « la bibliothèque graphique (Pixi) n'a pas pu être chargée », c'est que `cdn.jsdelivr.net`
+est inaccessible depuis le navigateur (pare-feu, extension de blocage).

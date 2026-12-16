@@ -8,7 +8,7 @@ const nonDeterministicMath = ["sin", "cos", "tan", "asin", "acos", "atan", "atan
   .map((property) => ({ object: "Math", property, message: "Moteur déterministe : utiliser dmath.ts / rng.ts." }));
 
 export default tseslint.config(
-  { ignores: ["dist/", "node_modules/", "coverage/", "data/", "docs/"] },
+  { ignores: ["dist/", "dist-preview/", "node_modules/", "coverage/", "data/", "docs/", "test-results/", "playwright-report/"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

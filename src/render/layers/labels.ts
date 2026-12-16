@@ -28,7 +28,8 @@ const CONF_FR: Record<string, string> = { A: "A (archives)", B: "B (synthèse)",
 function style(size: number, opts: Partial<TextStyleOptions> = {}): TextStyleOptions {
   return {
     fontFamily: FONT, fontSize: size, fill: LABEL.ink,
-    stroke: { color: LABEL.halo, width: Math.max(2.5, size * 0.28), join: "round" },
+    fontWeight: "700",
+    stroke: { color: LABEL.halo, width: Math.max(3, size * 0.32), join: "round" },
     ...opts,
   };
 }
@@ -93,7 +94,7 @@ export class LabelLayer {
     const battle = p.prov.confidence !== "C" || ["Krasny Oktiabr", "Kozlovka", "Bogoroditskoye", "Yudinka"].includes(p.name);
     const text = new Text({
       text: p.name,
-      style: style(town ? 16 : sovkhoz ? 12 : 12, { fontWeight: town || sovkhoz ? "700" : "400", fontStyle: sovkhoz ? "italic" : "normal" }),
+      style: style(town ? 17 : 12.5, { fontStyle: sovkhoz ? "italic" : "normal" }),
     });
     let marker: Graphics | undefined;
     if (!hasArea) {
@@ -124,7 +125,7 @@ export class LabelLayer {
           let ang = Math.atan2(-(b.y - a.y), b.x - a.x);
           if (ang > Math.PI / 2) ang -= Math.PI;
           if (ang < -Math.PI / 2) ang += Math.PI;
-          const text = new Text({ text: line.name ?? "Psel", style: style(13, { fontStyle: "italic", fontWeight: "700", fill: LABEL.water }) });
+          const text = new Text({ text: line.name ?? "Psel", style: style(14, { fontStyle: "italic", fill: LABEL.water }) });
           text.anchor.set(0.5, 1.15);
           this.items.push({
             text, anchor: { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, dx: 0, dy: 0, minScale: 0, priority: 4, rotate: ang,
@@ -146,7 +147,7 @@ export class LabelLayer {
     const anchor = { x: cx / ring.length, y: cy / ring.length };
     const text = new Text({
       text: a.name ?? "",
-      style: style(11, { fontStyle: "italic", fill: kind === "balka" ? 0x6b5427 : 0x3f6b2c }),
+      style: style(11.5, { fontStyle: "italic", fill: kind === "balka" ? 0x5e4720 : 0x2f5e1f }),
     });
     text.anchor.set(0.5, 0.5);
     this.items.push({

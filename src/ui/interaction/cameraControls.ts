@@ -9,24 +9,49 @@ import type { MapView } from "../../render/MapView";
 export function attachCameraControls(view: MapView, el: HTMLElement): void {
   const cam = view.camera;
   let drag: { id: number; x: number; y: number } | null = null;
+  // Écran tactile (consultation de l'aperçu sur téléphone) : pincer pour zoomer.
+  const touches = new Map<number, { x: number; y: number }>();
+  let pinchDist = 0;
+  const local = (e: PointerEvent): { x: number; y: number } => {
+    const r = el.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
   el.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.button !== 1) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (e.pointerType === "touch") {
+      touches.set(e.pointerId, local(e));
+      if (touches.size === 2) {
+        const [a, b] = [...touches.values()];
+        pinchDist = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+        drag = null;
+      }
+    }
+    if (touches.size < 2) drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     el.setPointerCapture(e.pointerId);
     el.classList.add("dragging");
     e.preventDefault();
   });
   el.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" && touches.has(e.pointerId)) {
+      touches.set(e.pointerId, local(e));
+      if (touches.size === 2) {
+        const [a, b] = [...touches.values()];
+        const d = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+        if (pinchDist > 0 && d > 0) cam.zoomAt((a!.x + b!.x) / 2, (a!.y + b!.y) / 2, d / pinchDist, false);
+        pinchDist = d;
+        return;
+      }
+    }
     if (!drag || e.pointerId !== drag.id) return;
     cam.panBy(e.clientX - drag.x, e.clientY - drag.y);
     drag.x = e.clientX;
     drag.y = e.clientY;
   });
   const end = (e: PointerEvent): void => {
-    if (drag && e.pointerId === drag.id) {
-      drag = null;
-      el.classList.remove("dragging");
-    }
+    touches.delete(e.pointerId);
+    if (touches.size < 2) pinchDist = 0;
+    if (drag && e.pointerId === drag.id) drag = null;
+    if (!drag && touches.size === 0) el.classList.remove("dragging");
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);

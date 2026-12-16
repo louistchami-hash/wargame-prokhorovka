@@ -5,8 +5,8 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 | # | Jalon | État |
 |---|---|---|
 | 0 | Socle | ✅ validé (2026-12-14) |
-| 1 | Carte et rendu | 🟦 terminé, en attente de validation |
-| 2 | Données et hiérarchie | ⬜ |
+| 1 | Carte et rendu | ✅ validé (2026-12-16) |
+| 2 | Données et hiérarchie | 🟨 en cours |
 | 3 | Mouvement et front élastique | ⬜ |
 | 4 | Tour simultané | ⬜ |
 | 5 | Combat et territoire | ⬜ |
@@ -16,7 +16,20 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 1 — Carte et rendu (🟦 2026-12-14)
+## Jalon 2 — Données et hiérarchie (🟨 en cours)
+
+- [x] Style « Bergen » (couleurs vives, pions, légende en deux parties) — captures dans `docs/captures/jalon-2/`
+- [x] Aperçu en ligne sur claude.ai (`docs/APERCU.md`)
+- [ ] Catalogue de matériel
+- [ ] Ordre de bataille complet jusqu'au bataillon, avec provenance
+- [ ] Options de scénario
+- [ ] Valeur de combat calculée
+- [ ] Zoom sémantique animé, ouverture d'une seule formation, sélection (clic, Maj, lasso, double-clic)
+- [ ] Panneau d'unité détaillé
+
+---
+
+## Jalon 1 — Carte et rendu (✅ validé le 2026-12-16)
 
 | Critère | État | Vérification |
 |---|---|---|

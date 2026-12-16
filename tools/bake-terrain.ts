@@ -1,11 +1,11 @@
 /**
  * `npm run bake [scénario]` : « cuit » les données géographiques d'un scénario.
  * - terrain.geojson (WGS84) → baked/terrain.json (mètres locaux, schéma TerrainData) ;
- * - tuiles d'altitude → baked/elevation.bin (int16 en décimètres, rangées du nord au sud) ;
+ * - tuiles d'altitude → baked/elevation.json (int16 en décimètres, base64, rangées du nord au sud) ;
  * - deployment.geojson → baked/deployment.json.
  * Sortie déterministe : coordonnées arrondies au centimètre, ordre des objets conservé.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { DeploymentBaked, NamedPlace, Polygon, TerrainData, TerrainFeature, Vec2 } from "../src/schema";
 import { DeploymentBaked as DeploymentBakedSchema, TerrainData as TerrainDataSchema } from "../src/schema";
@@ -92,7 +92,7 @@ export async function bake(id: string, log = console.log): Promise<{ terrain: Te
     origin: map.origin,
     bounds: ext,
     elevation: {
-      file: "elevation.bin", cellSize_m: cell, cols, rows, format: "int16_dm", min_m: Math.round(min * 10) / 10, max_m: Math.round(max * 10) / 10,
+      file: "elevation.json", cellSize_m: cell, cols, rows, format: "int16_dm", min_m: Math.round(min * 10) / 10, max_m: Math.round(max * 10) / 10,
       prov: { confidence: "B", source: ["aws-terrain-tiles"], note: `Tuiles terrarium z${map.elevation.zoom} (SRTM ~30 m, modèle de surface : bâti et arbres compris), rééchantillonnées en bilinéaire à ${cell} m.` },
     },
     types: { areas: src.types.areas, lines: src.types.lines },
@@ -115,7 +115,9 @@ export function writeBaked(src: ScenarioSources, out: Awaited<ReturnType<typeof 
   writeFileSync(join(dir, "deployment.json"), JSON.stringify(out.deployment, null, 1) + "\n");
   const buf = Buffer.alloc(out.elevation.length * 2);
   out.elevation.forEach((v, i) => buf.writeInt16LE(v, i * 2));
-  writeFileSync(join(dir, "elevation.bin"), buf);
+  const e = out.terrain.elevation;
+  writeFileSync(join(dir, "elevation.json"), JSON.stringify({ format: "int16le-base64", unit: "dm", cols: e.cols, rows: e.rows, data: buf.toString("base64") }) + "\n");
+  rmSync(join(dir, "elevation.bin"), { force: true });
   return dir;
 }
 

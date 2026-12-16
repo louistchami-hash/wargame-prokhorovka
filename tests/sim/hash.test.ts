@@ -21,3 +21,12 @@ describe("empreinte d'état", () => {
     expect(stateHash({ turn: 1, seed: 42 })).toMatchSnapshot();
   });
 });
+
+import { base64ToBytes } from "../../src/sim/core/elevation";
+describe("décodage base64 du raster d'altitude", () => {
+  it("correspond à Buffer.from(…, 'base64')", () => {
+    for (const s of ["", "AA==", "AAE=", "AAEC", "/+7dzLuqmYh3", Buffer.from(Array.from({ length: 1001 }, (_, i) => (i * 37) & 255)).toString("base64")]) {
+      expect(Array.from(base64ToBytes(s))).toEqual(Array.from(Buffer.from(s, "base64")));
+    }
+  });
+});
