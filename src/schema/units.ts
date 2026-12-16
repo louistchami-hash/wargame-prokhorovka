@@ -103,11 +103,31 @@ export const LevelDef = z.strictObject({
 });
 export type LevelDef = z.infer<typeof LevelDef>;
 
-/** Fichier oob.<camp>.json : définitions et état initial. */
+/**
+ * Inventaire constaté d'une formation à une date (ex. LSSAH, soir du 11/07, Kursk Data Base) : il est réparti entre les
+ * bataillons subordonnés au prorata de leur organigramme théorique (sim/scenario/buildInitialState.ts).
+ */
+export const Inventory = z.strictObject({
+  unit: UnitId,
+  asOf: z.string(),
+  /** Matériel opérationnel. */
+  equipment: z.record(EquipmentId, z.number().int().nonnegative()),
+  /** Matériel en réparation à la même date (remise en ligne possible, mécanique optionnelle du jalon 8). */
+  inRepair: z.record(EquipmentId, z.number().int().nonnegative()).optional(),
+  prov: Provenance,
+});
+export type Inventory = z.infer<typeof Inventory>;
+
+/** Effectif constaté (rare) : remplace l'effectif théorique réduit par l'usure. */
+export const PersonnelRecord = z.strictObject({ unit: UnitId, present: z.number().int().nonnegative(), prov: Provenance });
+
+/** Fichier oob.<camp>.json : définitions, inventoires constatés, et surcharges éventuelles de l'état initial. */
 export const OobFile = z.strictObject({
   $schema: z.string().optional(),
   side: SideId,
   defs: z.array(UnitDef),
+  inventories: z.array(Inventory).default([]),
+  personnel: z.array(PersonnelRecord).default([]),
   initial: z.array(UnitState),
 });
 export type OobFile = z.infer<typeof OobFile>;

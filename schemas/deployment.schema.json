@@ -32,6 +32,19 @@
                 "type": "string",
                 "const": "hq"
               },
+              "posture": {
+                "type": "string",
+                "enum": [
+                  "attack",
+                  "advance",
+                  "defend",
+                  "holdFirm",
+                  "delay",
+                  "withdraw",
+                  "reserve",
+                  "march"
+                ]
+              },
               "prov": {
                 "type": "object",
                 "properties": {

@@ -1,481 +1,5015 @@
 {
-  "$schema": "../../../schemas/oob.schema.json",
-  "side": "SU",
-  "defs": [
-    {
-      "id": "su.5gta",
-      "name": "5e Armée blindée de la Garde",
-      "shortName": "5 gv. TA",
-      "side": "SU",
-      "designation": "army",
-      "sizeSymbol": "XXXX",
-      "level": 0,
-      "branch": "tank",
-      "motorized": true,
-      "originalParentId": null,
-      "isHQ": false,
-      "commander": {
-        "name": "Pavel Rotmistrov",
-        "rank": "lieutenant-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "su.18tk",
-      "name": "18e Corps blindé",
-      "shortName": "18 tk",
-      "side": "SU",
-      "designation": "tankCorps",
-      "sizeSymbol": "XXX",
-      "level": 2,
-      "branch": "tank",
-      "motorized": true,
-      "originalParentId": "su.5gta",
-      "isHQ": false,
-      "commander": {
-        "name": "B. S. Bakharov",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "su.29tk",
-      "name": "29e Corps blindé",
-      "shortName": "29 tk",
-      "side": "SU",
-      "designation": "tankCorps",
-      "sizeSymbol": "XXX",
-      "level": 2,
-      "branch": "tank",
-      "motorized": true,
-      "originalParentId": "su.5gta",
-      "isHQ": false,
-      "commander": {
-        "name": "I. F. Kirichenko",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "su.5gvmk",
-      "name": "5e Corps mécanisé de la Garde",
-      "shortName": "5 gv. mk",
-      "side": "SU",
-      "designation": "mechCorps",
-      "sizeSymbol": "XXX",
-      "level": 2,
-      "branch": "mechanized",
-      "motorized": true,
-      "originalParentId": "su.5gta",
-      "isHQ": false,
-      "commander": {
-        "name": "B. M. Skvortsov",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ],
-        "note": "En réserve le 12/07 : engagé par l'IA seulement sur déclencheur (décision Q7). Deux brigades mécanisées envoyées au sud (absentes) : détail au jalon 2."
-      }
-    },
-    {
-      "id": "su.2gvtk",
-      "name": "2e Corps blindé de la Garde « Tatsinskaïa »",
-      "shortName": "2 gv. tk",
-      "side": "SU",
-      "designation": "tankCorps",
-      "sizeSymbol": "XXX",
-      "level": 2,
-      "branch": "tank",
-      "motorized": true,
-      "originalParentId": "su.5gta",
-      "isHQ": false,
-      "commander": {
-        "name": "A. S. Burdeiny",
-        "rank": "colonel",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ],
-        "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07 ; sa 26e Brigade blindée de la Garde est absente (décision Q7)."
-      }
-    },
-    {
-      "id": "su.2tk",
-      "name": "2e Corps blindé",
-      "shortName": "2 tk",
-      "side": "SU",
-      "designation": "tankCorps",
-      "sizeSymbol": "XXX",
-      "level": 2,
-      "branch": "tank",
-      "motorized": true,
-      "originalParentId": "su.5gta",
-      "isHQ": false,
-      "commander": {
-        "name": "A. F. Popov",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ],
-        "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07."
-      }
-    },
-    {
-      "id": "su.5gva",
-      "name": "5e Armée de la Garde",
-      "shortName": "5 gv. A",
-      "side": "SU",
-      "designation": "army",
-      "sizeSymbol": "XXXX",
-      "level": 0,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": null,
-      "isHQ": false,
-      "commander": {
-        "name": "A. S. Jadov",
-        "rank": "lieutenant-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "su.33gvsk",
-      "name": "33e Corps de fusiliers de la Garde",
-      "shortName": "33 gv. sk",
-      "side": "SU",
-      "designation": "rifleCorps",
-      "sizeSymbol": "XXX",
-      "level": 1,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.5gva",
-      "isHQ": false,
-      "commander": {
-        "name": "Iossif Popov",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.9gvvdd",
-      "name": "9e Division aéroportée de la Garde",
-      "shortName": "9 gv. vdd",
-      "side": "SU",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "airborne",
-      "motorized": false,
-      "originalParentId": "su.33gvsk",
-      "isHQ": false,
-      "commander": {
-        "name": "A. M. Sazonov",
-        "rank": "colonel",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ],
-        "note": "Combat en infanterie."
-      }
-    },
-    {
-      "id": "su.95gvsd",
-      "name": "95e Division de fusiliers de la Garde",
-      "shortName": "95 gv. sd",
-      "side": "SU",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.33gvsk",
-      "isHQ": false,
-      "commander": {
-        "name": "A. N. Liakhov",
-        "rank": "colonel",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.42gvsd",
-      "name": "42e Division de fusiliers de la Garde",
-      "shortName": "42 gv. sd",
-      "side": "SU",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.5gva",
-      "isHQ": false,
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ],
-        "note": "Indépendante au sein de la 5e Armée de la Garde selon Wikipédia (tranche I12 : ni 32e ni 33e Corps de fusiliers de la Garde). Deux régiments (D §4.2)."
-      }
-    },
-    {
-      "id": "su.6gva",
-      "name": "6e Armée de la Garde",
-      "shortName": "6 gv. A",
-      "side": "SU",
-      "designation": "army",
-      "sizeSymbol": "XXXX",
-      "level": 0,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": null,
-      "isHQ": false,
-      "commander": {
-        "name": "I. M. Tchistiakov",
-        "rank": "lieutenant-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.23gvsk",
-      "name": "23e Corps de fusiliers de la Garde",
-      "shortName": "23 gv. sk",
-      "side": "SU",
-      "designation": "rifleCorps",
-      "sizeSymbol": "XXX",
-      "level": 1,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.6gva",
-      "isHQ": false,
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.52gvsd",
-      "name": "52e Division de fusiliers de la Garde",
-      "shortName": "52 gv. sd",
-      "side": "SU",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.23gvsk",
-      "isHQ": false,
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ],
-        "note": "Très affaiblie (D §4.2)."
-      }
-    },
-    {
-      "id": "su.69a",
-      "name": "69e Armée",
-      "shortName": "69 A",
-      "side": "SU",
-      "designation": "army",
-      "sizeSymbol": "XXXX",
-      "level": 0,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": null,
-      "isHQ": false,
-      "commander": {
-        "name": "V. D. Kriouchenkine",
-        "rank": "lieutenant-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.48sk",
-      "name": "48e Corps de fusiliers",
-      "shortName": "48 sk",
-      "side": "SU",
-      "designation": "rifleCorps",
-      "sizeSymbol": "XXX",
-      "level": 1,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.69a",
-      "isHQ": false,
-      "commander": {
-        "name": "Z. Z. Rogozny",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "wiki-kursk-oob"
-        ]
-      }
-    },
-    {
-      "id": "su.183sd",
-      "name": "183e Division de fusiliers",
-      "shortName": "183 sd",
-      "side": "SU",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "rifle",
-      "motorized": false,
-      "originalParentId": "su.48sk",
-      "isHQ": false,
-      "commander": {
-        "name": "A. S. Kostitsyne",
-        "rank": "major-général",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ]
-      }
+ "$schema": "../../../schemas/oob.schema.json",
+ "side": "SU",
+ "defs": [
+  {
+   "id": "su.5gta",
+   "name": "5e Armée blindée de la Garde",
+   "shortName": "5 gv. TA",
+   "side": "SU",
+   "designation": "army",
+   "sizeSymbol": "XXXX",
+   "level": 0,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": null,
+   "isHQ": false,
+   "commander": {
+    "name": "Pavel Rotmistrov",
+    "rank": "lieutenant-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
     }
-  ],
-  "initial": []
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.5gta.qg",
+   "name": "QG — 5 gv. TA",
+   "shortName": "QG 5 gv. TA",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": true,
+   "hqOf": "su.5gta",
+   "toeRef": "su-army-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk",
+   "name": "18e Corps blindé",
+   "shortName": "18 tk",
+   "side": "SU",
+   "designation": "tankCorps",
+   "sizeSymbol": "XXX",
+   "level": 2,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "commander": {
+    "name": "B. S. Bakharov",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.18tk.qg",
+   "name": "QG — 18 tk",
+   "shortName": "QG 18 tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": true,
+   "hqOf": "su.18tk",
+   "toeRef": "su-tk-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk.181",
+   "name": "181e Brigade blindée",
+   "shortName": "181 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.181.qg",
+   "name": "QG — 181 tbr",
+   "shortName": "QG 181 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.18tk.181",
+   "isHQ": true,
+   "hqOf": "su.18tk.181",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk.181.tb1",
+   "name": "1er bataillon de chars de la 181e Brigade blindée",
+   "shortName": "1/181 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.181",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.181.tb2",
+   "name": "2e bataillon de chars de la 181e Brigade blindée",
+   "shortName": "2/181 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.181",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.181.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 181e Brigade blindée",
+   "shortName": "MSPB/181 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.181",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.18tk.170",
+   "name": "170e Brigade blindée",
+   "shortName": "170 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.170.qg",
+   "name": "QG — 170 tbr",
+   "shortName": "QG 170 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.18tk.170",
+   "isHQ": true,
+   "hqOf": "su.18tk.170",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk.170.tb1",
+   "name": "1er bataillon de chars de la 170e Brigade blindée",
+   "shortName": "1/170 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.170",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.170.tb2",
+   "name": "2e bataillon de chars de la 170e Brigade blindée",
+   "shortName": "2/170 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.170",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.170.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 170e Brigade blindée",
+   "shortName": "MSPB/170 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.170",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.18tk.110",
+   "name": "110e Brigade blindée",
+   "shortName": "110 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.110.qg",
+   "name": "QG — 110 tbr",
+   "shortName": "QG 110 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.18tk.110",
+   "isHQ": true,
+   "hqOf": "su.18tk.110",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk.110.tb1",
+   "name": "1er bataillon de chars de la 110e Brigade blindée",
+   "shortName": "1/110 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.110",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.110.tb2",
+   "name": "2e bataillon de chars de la 110e Brigade blindée",
+   "shortName": "2/110 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk.110",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.18tk.110.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 110e Brigade blindée",
+   "shortName": "MSPB/110 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.110",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr",
+   "name": "32e Brigade de fusiliers motorisés",
+   "shortName": "32 msbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.qg",
+   "name": "QG — 32 msbr",
+   "shortName": "QG 32 msbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": true,
+   "hqOf": "su.18tk.32msbr",
+   "toeRef": "su-msbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.msb1",
+   "name": "1er bataillon de fusiliers motorisés de la 32e Brigade",
+   "shortName": "1/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.msb2",
+   "name": "2e bataillon de fusiliers motorisés de la 32e Brigade",
+   "shortName": "2/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.msb3",
+   "name": "3e bataillon de fusiliers motorisés de la 32e Brigade",
+   "shortName": "3/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.art",
+   "name": "Groupe d'artillerie de la 32e Brigade de fusiliers motorisés",
+   "shortName": "ART/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-art-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.at",
+   "name": "Bataillon antichar de la 32e Brigade de fusiliers motorisés",
+   "shortName": "AT/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-at-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.18tk.32msbr.mor",
+   "name": "Bataillon de mortiers de la 32e Brigade de fusiliers motorisés",
+   "shortName": "MOR/32 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.18tk.32msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-mortar-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.18tk.36gvttp",
+   "name": "36e Régiment de chars lourds de la Garde (Churchill)",
+   "shortName": "36 gv. ttp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "heavyTank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-tank-rgt-heavy",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.292minp",
+   "name": "292e Régiment de mortiers",
+   "shortName": "292 minp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-mortar-rgt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.100iptap",
+   "name": "100e Régiment d'artillerie antichar (76 mm)",
+   "shortName": "100 iptap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-iptap",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "dupuy-181-170-positions"
+    ],
+    "note": "« Groupe de chars : 100e Régiment antichar et 36e Régiment de chars de la Garde » (plan cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.iptap57",
+   "name": "Régiment d'artillerie antichar de 57 mm (numéro inconnu)",
+   "shortName": "iptap 57",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-iptap-57",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "dupuy-181-170-positions"
+    ],
+    "note": "« Un régiment antichar de 57 mm » au deuxième échelon (plan cité par Dupuy) : numéro et dotation inconnus."
+   }
+  },
+  {
+   "id": "su.18tk.1694zenap",
+   "name": "1694e Régiment d'artillerie antiaérienne",
+   "shortName": "1694 zenap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "antiair",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-aa-rgt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "dupuy-181-170-positions"
+    ]
+   }
+  },
+  {
+   "id": "su.18tk.recon",
+   "name": "Détachement de reconnaissance du 18e Corps blindé",
+   "shortName": "razv/18 tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-recon-det",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-181-170-positions"
+    ],
+    "note": "Plan d'attaque en trois échelons (récit du 18e Corps, cité par Dupuy)."
+   }
+  },
+  {
+   "id": "su.18tk.sapper",
+   "name": "Bataillon de sapeurs du 18e Corps blindé",
+   "shortName": "sap/18 tk",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément organique de corps blindé (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.5gta.80gvminp",
+   "name": "80e Régiment de mortiers de la Garde (lance-roquettes BM-13)",
+   "shortName": "80 gv. minp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "toeRef": "su-gv-minp",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "dupuy-181-170-positions"
+    ],
+    "note": "Unité d'armée attachée au 18e Corps blindé le 12."
+   }
+  },
+  {
+   "id": "su.18tk.renforts",
+   "name": "Blindés « en route » du 18e Corps blindé (renfort optionnel)",
+   "shortName": "renf./18 tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.18tk",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "26 T-34, 5 T-70 et 2 Churchill « en route » le 11 à 17:00 (Zamulin, D §4.1) ; heure d'arrivée inconnue : option désactivée par défaut, arrivée vers 12:00 [C] (décision Q7)."
+   }
+  },
+  {
+   "id": "su.29tk",
+   "name": "29e Corps blindé",
+   "shortName": "29 tk",
+   "side": "SU",
+   "designation": "tankCorps",
+   "sizeSymbol": "XXX",
+   "level": 2,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "commander": {
+    "name": "I. F. Kirichenko",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.29tk.qg",
+   "name": "QG — 29 tk",
+   "shortName": "QG 29 tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": true,
+   "hqOf": "su.29tk",
+   "toeRef": "su-tk-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.29tk.32",
+   "name": "32e Brigade blindée",
+   "shortName": "32 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.32.qg",
+   "name": "QG — 32 tbr",
+   "shortName": "QG 32 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.29tk.32",
+   "isHQ": true,
+   "hqOf": "su.29tk.32",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.29tk.32.tb1",
+   "name": "1er bataillon de chars de la 32e Brigade blindée",
+   "shortName": "1/32 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.32",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.32.tb2",
+   "name": "2e bataillon de chars de la 32e Brigade blindée",
+   "shortName": "2/32 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.32",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.32.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 32e Brigade blindée",
+   "shortName": "MSPB/32 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.32",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.29tk.31",
+   "name": "31e Brigade blindée",
+   "shortName": "31 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.31.qg",
+   "name": "QG — 31 tbr",
+   "shortName": "QG 31 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.29tk.31",
+   "isHQ": true,
+   "hqOf": "su.29tk.31",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.29tk.31.tb1",
+   "name": "1er bataillon de chars de la 31e Brigade blindée",
+   "shortName": "1/31 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.31",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.31.tb2",
+   "name": "2e bataillon de chars de la 31e Brigade blindée",
+   "shortName": "2/31 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.31",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.31.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 31e Brigade blindée",
+   "shortName": "MSPB/31 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.31",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.29tk.25",
+   "name": "25e Brigade blindée",
+   "shortName": "25 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.25.qg",
+   "name": "QG — 25 tbr",
+   "shortName": "QG 25 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.29tk.25",
+   "isHQ": true,
+   "hqOf": "su.29tk.25",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.29tk.25.tb1",
+   "name": "1er bataillon de chars de la 25e Brigade blindée",
+   "shortName": "1/25 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.25",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.25.tb2",
+   "name": "2e bataillon de chars de la 25e Brigade blindée",
+   "shortName": "2/25 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.29tk.25",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.29tk.25.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 25e Brigade blindée",
+   "shortName": "MSPB/25 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.25",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr",
+   "name": "53e Brigade de fusiliers motorisés",
+   "shortName": "53 msbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.qg",
+   "name": "QG — 53 msbr",
+   "shortName": "QG 53 msbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": true,
+   "hqOf": "su.29tk.53msbr",
+   "toeRef": "su-msbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.msb1",
+   "name": "1er bataillon de fusiliers motorisés de la 53e Brigade",
+   "shortName": "1/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.msb2",
+   "name": "2e bataillon de fusiliers motorisés de la 53e Brigade",
+   "shortName": "2/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.msb3",
+   "name": "3e bataillon de fusiliers motorisés de la 53e Brigade",
+   "shortName": "3/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.art",
+   "name": "Groupe d'artillerie de la 53e Brigade de fusiliers motorisés",
+   "shortName": "ART/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-art-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.at",
+   "name": "Bataillon antichar de la 53e Brigade de fusiliers motorisés",
+   "shortName": "AT/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-at-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.29tk.53msbr.mor",
+   "name": "Bataillon de mortiers de la 53e Brigade de fusiliers motorisés",
+   "shortName": "MOR/53 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.29tk.53msbr",
+   "isHQ": false,
+   "toeRef": "su-msbr-mortar-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Éléments organiques de brigade (organigramme 1943)."
+   }
+  },
+  {
+   "id": "su.29tk.1446sap",
+   "name": "1446e Régiment d'artillerie automotrice",
+   "shortName": "1446 sap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-sap-mixed",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.271minp",
+   "name": "271e Régiment de mortiers",
+   "shortName": "271 minp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-mortar-rgt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.108iptap",
+   "name": "108e Régiment d'artillerie antichar",
+   "shortName": "108 iptap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-iptap",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.75moto",
+   "name": "75e Bataillon de motocyclistes",
+   "shortName": "75 omtsb",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorcycle",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-moto-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.38ob",
+   "name": "38e Bataillon blindé",
+   "shortName": "38 obb",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-armored-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.363sig",
+   "name": "363e Bataillon de transmissions",
+   "shortName": "363 obs",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "signals",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-signals-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.29tk.193sap",
+   "name": "193e Bataillon de sapeurs",
+   "shortName": "193 osb",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": true,
+   "originalParentId": "su.29tk",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapports de combat du 29e Corps blindé (cités par Dupuy) : 32e Brigade au premier échelon, 31e au second, 25e au sud de la voie ferrée. L'annexe D les donne attaquant en ligne : les deux lectures restent ouvertes (plan d'IA, jalon 7)."
+   }
+  },
+  {
+   "id": "su.2tk",
+   "name": "2e Corps blindé",
+   "shortName": "2 tk",
+   "side": "SU",
+   "designation": "tankCorps",
+   "sizeSymbol": "XXX",
+   "level": 2,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "commander": {
+    "name": "A. F. Popov",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07 ; très usé, surtout en appui (D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.qg",
+   "name": "QG — 2 tk",
+   "shortName": "QG 2 tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2tk",
+   "isHQ": true,
+   "hqOf": "su.2tk",
+   "toeRef": "su-tk-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2tk.169",
+   "name": "169e Brigade blindée",
+   "shortName": "169 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2tk.169.qg",
+   "name": "QG — 169 tbr",
+   "shortName": "QG 169 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2tk.169",
+   "isHQ": true,
+   "hqOf": "su.2tk.169",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2tk.169.tb1",
+   "name": "1er bataillon de chars de la 169e Brigade blindée",
+   "shortName": "1/169 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.169",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.169.tb2",
+   "name": "2e bataillon de chars de la 169e Brigade blindée",
+   "shortName": "2/169 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.169",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.169.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 169e Brigade blindée",
+   "shortName": "MSPB/169 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.169",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.2tk.99",
+   "name": "99e Brigade blindée",
+   "shortName": "99 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-totenkopf-losses"
+    ]
+   }
+  },
+  {
+   "id": "su.2tk.99.qg",
+   "name": "QG — 99 tbr",
+   "shortName": "QG 99 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2tk.99",
+   "isHQ": true,
+   "hqOf": "su.2tk.99",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2tk.99.tb1",
+   "name": "1er bataillon de chars de la 99e Brigade blindée",
+   "shortName": "1/99 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.99",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.99.tb2",
+   "name": "2e bataillon de chars de la 99e Brigade blindée",
+   "shortName": "2/99 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.99",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.99.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 99e Brigade blindée",
+   "shortName": "MSPB/99 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.99",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.2tk.26",
+   "name": "26e Brigade blindée",
+   "shortName": "26 tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2tk.26.qg",
+   "name": "QG — 26 tbr",
+   "shortName": "QG 26 tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2tk.26",
+   "isHQ": true,
+   "hqOf": "su.2tk.26",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2tk.26.tb1",
+   "name": "1er bataillon de chars de la 26e Brigade blindée",
+   "shortName": "1/26 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.26",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.26.tb2",
+   "name": "2e bataillon de chars de la 26e Brigade blindée",
+   "shortName": "2/26 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2tk.26",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2tk.26.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 26e Brigade blindée",
+   "shortName": "MSPB/26 tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.26",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.2tk.58msbr",
+   "name": "58e Brigade de fusiliers motorisés",
+   "shortName": "58 msbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2tk.58msbr.qg",
+   "name": "QG — 58 msbr",
+   "shortName": "QG 58 msbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2tk.58msbr",
+   "isHQ": true,
+   "hqOf": "su.2tk.58msbr",
+   "toeRef": "su-msbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2tk.58msbr.msb1",
+   "name": "1er bataillon de fusiliers motorisés de la 58e Brigade",
+   "shortName": "1/58 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.58msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.2tk.58msbr.msb2",
+   "name": "2e bataillon de fusiliers motorisés de la 58e Brigade",
+   "shortName": "2/58 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.58msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.2tk.58msbr.msb3",
+   "name": "3e bataillon de fusiliers motorisés de la 58e Brigade",
+   "shortName": "3/58 msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2tk.58msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.2gvtk",
+   "name": "2e Corps blindé de la Garde « Tatsinskaïa »",
+   "shortName": "2 gv. tk",
+   "side": "SU",
+   "designation": "tankCorps",
+   "sizeSymbol": "XXX",
+   "level": 2,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "commander": {
+    "name": "A. S. Burdeiny",
+    "rank": "colonel",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Rattaché à la 5e Armée blindée de la Garde le 11/07 ; sa 26e Brigade blindée de la Garde est absente (décision Q7)."
+   }
+  },
+  {
+   "id": "su.2gvtk.qg",
+   "name": "QG — 2 gv. tk",
+   "shortName": "QG 2 gv. tk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2gvtk",
+   "isHQ": true,
+   "hqOf": "su.2gvtk",
+   "toeRef": "su-tk-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2gvtk.4",
+   "name": "4e Brigade blindée de la Garde",
+   "shortName": "4 gv. tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2gvtk.4.qg",
+   "name": "QG — 4 gv. tbr",
+   "shortName": "QG 4 gv. tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4",
+   "isHQ": true,
+   "hqOf": "su.2gvtk.4",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2gvtk.4.tb1",
+   "name": "1er bataillon de chars de la 4e Brigade blindée de la Garde",
+   "shortName": "1/4 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2gvtk.4.tb2",
+   "name": "2e bataillon de chars de la 4e Brigade blindée de la Garde",
+   "shortName": "2/4 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2gvtk.4.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 4e Brigade blindée de la Garde",
+   "shortName": "MSPB/4 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.2gvtk.25",
+   "name": "25e Brigade blindée de la Garde",
+   "shortName": "25 gv. tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2gvtk.25.qg",
+   "name": "QG — 25 gv. tbr",
+   "shortName": "QG 25 gv. tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.25",
+   "isHQ": true,
+   "hqOf": "su.2gvtk.25",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2gvtk.25.tb1",
+   "name": "1er bataillon de chars de la 25e Brigade blindée de la Garde",
+   "shortName": "1/25 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.25",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2gvtk.25.tb2",
+   "name": "2e bataillon de chars de la 25e Brigade blindée de la Garde",
+   "shortName": "2/25 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.25",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.2gvtk.25.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 25e Brigade blindée de la Garde",
+   "shortName": "MSPB/25 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.25",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.2gvtk.4msbr",
+   "name": "4e Brigade de fusiliers motorisés de la Garde",
+   "shortName": "4 gv. msbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.2gvtk.4msbr.qg",
+   "name": "QG — 4 gv. msbr",
+   "shortName": "QG 4 gv. msbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4msbr",
+   "isHQ": true,
+   "hqOf": "su.2gvtk.4msbr",
+   "toeRef": "su-msbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.2gvtk.4msbr.msb1",
+   "name": "1er bataillon de fusiliers motorisés de la 4e Brigade",
+   "shortName": "1/4 gv. msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.2gvtk.4msbr.msb2",
+   "name": "2e bataillon de fusiliers motorisés de la 4e Brigade",
+   "shortName": "2/4 gv. msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.2gvtk.4msbr.msb3",
+   "name": "3e bataillon de fusiliers motorisés de la 4e Brigade",
+   "shortName": "3/4 gv. msbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.2gvtk.4msbr",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers motorisés."
+   }
+  },
+  {
+   "id": "su.5gvmk",
+   "name": "5e Corps mécanisé de la Garde",
+   "shortName": "5 gv. mk",
+   "side": "SU",
+   "designation": "mechCorps",
+   "sizeSymbol": "XXX",
+   "level": 2,
+   "branch": "mechanized",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "commander": {
+    "name": "B. M. Skvortsov",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "En réserve le 12 : engagé par l'IA seulement sur déclencheur (décision Q7). Les 11e et 12e Brigades mécanisées de la Garde sont envoyées au sud avec le détachement Trufanov (D §4.1, Wikipédia) : absentes."
+   }
+  },
+  {
+   "id": "su.5gvmk.qg",
+   "name": "QG — 5 gv. mk",
+   "shortName": "QG 5 gv. mk",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.5gvmk",
+   "isHQ": true,
+   "hqOf": "su.5gvmk",
+   "toeRef": "su-tk-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.5gvmk.10",
+   "name": "10e Brigade mécanisée de la Garde",
+   "shortName": "10 gv. mbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "mechanized",
+   "motorized": true,
+   "originalParentId": "su.5gvmk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-prokhorovka"
+    ],
+    "note": "Attaque Totenkopf le 13 avec la 24e Brigade blindée de la Garde (Wikipédia)."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.qg",
+   "name": "QG — 10 gv. mbr",
+   "shortName": "QG 10 gv. mbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": true,
+   "hqOf": "su.5gvmk.10",
+   "toeRef": "su-msbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.msb1",
+   "name": "1er bataillon de fusiliers motorisés de la 10e Brigade mécanisée de la Garde",
+   "shortName": "1/10 gv. mbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.msb2",
+   "name": "2e bataillon de fusiliers motorisés de la 10e Brigade mécanisée de la Garde",
+   "shortName": "2/10 gv. mbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.msb3",
+   "name": "3e bataillon de fusiliers motorisés de la 10e Brigade mécanisée de la Garde",
+   "shortName": "3/10 gv. mbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": false,
+   "toeRef": "su-motrifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.tp",
+   "name": "Régiment de chars de la 10e Brigade mécanisée de la Garde",
+   "shortName": "tp/10 gv. mbr",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": false,
+   "toeRef": "su-tank-rgt-mech",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un régiment de chars par brigade mécanisée."
+   }
+  },
+  {
+   "id": "su.5gvmk.10.art",
+   "name": "Groupe d'artillerie de la 10e Brigade mécanisée de la Garde",
+   "shortName": "art/10 gv. mbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.10",
+   "isHQ": false,
+   "toeRef": "su-msbr-art-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943."
+   }
+  },
+  {
+   "id": "su.5gvmk.24",
+   "name": "24e Brigade blindée de la Garde",
+   "shortName": "24 gv. tbr",
+   "side": "SU",
+   "designation": "brigade",
+   "sizeSymbol": "X",
+   "level": 3,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gvmk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-prokhorovka"
+    ]
+   }
+  },
+  {
+   "id": "su.5gvmk.24.qg",
+   "name": "QG — 24 gv. tbr",
+   "shortName": "QG 24 gv. tbr",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.24",
+   "isHQ": true,
+   "hqOf": "su.5gvmk.24",
+   "toeRef": "su-tbr-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.5gvmk.24.tb1",
+   "name": "1er bataillon de chars de la 24e Brigade blindée de la Garde",
+   "shortName": "1/24 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.24",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t34",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.5gvmk.24.tb2",
+   "name": "2e bataillon de chars de la 24e Brigade blindée de la Garde",
+   "shortName": "2/24 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.24",
+   "isHQ": false,
+   "toeRef": "su-tank-bn-t70",
+   "prov": {
+    "confidence": "C",
+    "note": "Bataillon de T-34 ou de T-70 : les T-70 sont groupés dans un bataillon (témoignage sur la 31e Brigade, D §4.1)."
+   }
+  },
+  {
+   "id": "su.5gvmk.24.mspb",
+   "name": "Bataillon de fusiliers motorisés de la 24e Brigade blindée de la Garde",
+   "shortName": "MSPB/24 gv. tbr",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "su.5gvmk.24",
+   "isHQ": false,
+   "toeRef": "su-mspb",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : un bataillon de fusiliers motorisés par brigade."
+   }
+  },
+  {
+   "id": "su.5gvmk.1447sap",
+   "name": "1447e Régiment d'artillerie automotrice",
+   "shortName": "1447 sap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "su.5gvmk",
+   "isHQ": false,
+   "toeRef": "su-sap-mixed",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "su.5gta.1529sap",
+   "name": "1529e Régiment d'artillerie automotrice lourde (SU-152)",
+   "shortName": "1529 tsap",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "toeRef": "su-sap-heavy",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "dupuy-29tc-losses"
+    ],
+    "note": "Présence attestée ; dotation estimée (C)."
+   }
+  },
+  {
+   "id": "su.5gta.76gvminp",
+   "name": "76e Régiment de mortiers de la Garde (lance-roquettes BM-13)",
+   "shortName": "76 gv. minp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "su.5gta",
+   "isHQ": false,
+   "toeRef": "su-gv-minp",
+   "prov": {
+    "confidence": "C",
+    "note": "Artillerie d'armée (décision Q8) : régiment de lance-roquettes de la 5e Armée blindée de la Garde, numéro et dotation à vérifier."
+   }
+  },
+  {
+   "id": "su.5gva",
+   "name": "5e Armée de la Garde",
+   "shortName": "5 gv. A",
+   "side": "SU",
+   "designation": "army",
+   "sizeSymbol": "XXXX",
+   "level": 0,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": null,
+   "isHQ": false,
+   "commander": {
+    "name": "A. S. Jadov",
+    "rank": "lieutenant-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.33gvsk",
+   "name": "33e Corps de fusiliers de la Garde",
+   "shortName": "33 gv. sk",
+   "side": "SU",
+   "designation": "rifleCorps",
+   "sizeSymbol": "XXX",
+   "level": 1,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.5gva",
+   "isHQ": false,
+   "commander": {
+    "name": "Iossif Popov",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.9gvvdd",
+   "name": "9e Division aéroportée de la Garde",
+   "shortName": "9 gv. vdd",
+   "side": "SU",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.33gvsk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Combat en infanterie ; doit nettoyer la cote 252.2 derrière les chars (D §4.2)."
+   },
+   "commander": {
+    "name": "A. M. Sazonov",
+    "rank": "colonel",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   }
+  },
+  {
+   "id": "su.9gvvdd.qg",
+   "name": "QG — 9 gv. vdd",
+   "shortName": "QG 9 gv. vdd",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": true,
+   "hqOf": "su.9gvvdd",
+   "toeRef": "su-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r26",
+   "name": "26e Régiment aéroporté de la Garde",
+   "shortName": "26 gv. vdp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r26.qg",
+   "name": "QG — 26 gv. vdp",
+   "shortName": "QG 26 gv. vdp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r26",
+   "isHQ": true,
+   "hqOf": "su.9gvvdd.r26",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r26.b1",
+   "name": "1er bataillon du 26e Régiment aéroporté de la Garde",
+   "shortName": "1/26",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r26",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r26.b2",
+   "name": "2e bataillon du 26e Régiment aéroporté de la Garde",
+   "shortName": "2/26",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r26",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r26.b3",
+   "name": "3e bataillon du 26e Régiment aéroporté de la Garde",
+   "shortName": "3/26",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r26",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r28",
+   "name": "28e Régiment aéroporté de la Garde",
+   "shortName": "28 gv. vdp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r28.qg",
+   "name": "QG — 28 gv. vdp",
+   "shortName": "QG 28 gv. vdp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r28",
+   "isHQ": true,
+   "hqOf": "su.9gvvdd.r28",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r28.b1",
+   "name": "1er bataillon du 28e Régiment aéroporté de la Garde",
+   "shortName": "1/28",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r28",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r28.b2",
+   "name": "2e bataillon du 28e Régiment aéroporté de la Garde",
+   "shortName": "2/28",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r28",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r28.b3",
+   "name": "3e bataillon du 28e Régiment aéroporté de la Garde",
+   "shortName": "3/28",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r28",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r23",
+   "name": "23e Régiment aéroporté de la Garde",
+   "shortName": "23 gv. vdp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r23.qg",
+   "name": "QG — 23 gv. vdp",
+   "shortName": "QG 23 gv. vdp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r23",
+   "isHQ": true,
+   "hqOf": "su.9gvvdd.r23",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r23.b1",
+   "name": "1er bataillon du 23e Régiment aéroporté de la Garde",
+   "shortName": "1/23",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r23",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r23.b2",
+   "name": "2e bataillon du 23e Régiment aéroporté de la Garde",
+   "shortName": "2/23",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r23",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.r23.b3",
+   "name": "3e bataillon du 23e Régiment aéroporté de la Garde",
+   "shortName": "3/23",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "airborne",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd.r23",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.9gvvdd.art1",
+   "name": "1er groupe d'artillerie divisionnaire (76 mm) — 9 gv. vdd",
+   "shortName": "art1/9 gv. vdd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.9gvvdd.art2",
+   "name": "2e groupe d'artillerie divisionnaire (76 mm) — 9 gv. vdd",
+   "shortName": "art2/9 gv. vdd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.9gvvdd.art3",
+   "name": "3e groupe d'artillerie divisionnaire (122 mm) — 9 gv. vdd",
+   "shortName": "art3/9 gv. vdd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-122",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.9gvvdd.at",
+   "name": "Bataillon antichar divisionnaire — 9 gv. vdd",
+   "shortName": "at/9 gv. vdd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "toeRef": "su-at-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.9gvvdd.sap",
+   "name": "Bataillon de sapeurs divisionnaire — 9 gv. vdd",
+   "shortName": "sap/9 gv. vdd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "su.9gvvdd",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.95gvsd",
+   "name": "95e Division de fusiliers de la Garde",
+   "shortName": "95 gv. sd",
+   "side": "SU",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.33gvsk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Fraîche (Dupuy)."
+   },
+   "commander": {
+    "name": "A. N. Liakhov",
+    "rank": "colonel",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   }
+  },
+  {
+   "id": "su.95gvsd.qg",
+   "name": "QG — 95 gv. sd",
+   "shortName": "QG 95 gv. sd",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": true,
+   "hqOf": "su.95gvsd",
+   "toeRef": "su-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.95gvsd.r284",
+   "name": "284e Régiment de fusiliers de la Garde",
+   "shortName": "284 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.95gvsd.r284.qg",
+   "name": "QG — 284 gv. sp",
+   "shortName": "QG 284 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r284",
+   "isHQ": true,
+   "hqOf": "su.95gvsd.r284",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.95gvsd.r284.b1",
+   "name": "1er bataillon du 284e Régiment de fusiliers de la Garde",
+   "shortName": "1/284",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r284",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r284.b2",
+   "name": "2e bataillon du 284e Régiment de fusiliers de la Garde",
+   "shortName": "2/284",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r284",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r284.b3",
+   "name": "3e bataillon du 284e Régiment de fusiliers de la Garde",
+   "shortName": "3/284",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r284",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r287",
+   "name": "287e Régiment de fusiliers de la Garde",
+   "shortName": "287 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.95gvsd.r287.qg",
+   "name": "QG — 287 gv. sp",
+   "shortName": "QG 287 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r287",
+   "isHQ": true,
+   "hqOf": "su.95gvsd.r287",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.95gvsd.r287.b1",
+   "name": "1er bataillon du 287e Régiment de fusiliers de la Garde",
+   "shortName": "1/287",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r287",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r287.b2",
+   "name": "2e bataillon du 287e Régiment de fusiliers de la Garde",
+   "shortName": "2/287",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r287",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r287.b3",
+   "name": "3e bataillon du 287e Régiment de fusiliers de la Garde",
+   "shortName": "3/287",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r287",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r290",
+   "name": "290e Régiment de fusiliers de la Garde",
+   "shortName": "290 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.95gvsd.r290.qg",
+   "name": "QG — 290 gv. sp",
+   "shortName": "QG 290 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r290",
+   "isHQ": true,
+   "hqOf": "su.95gvsd.r290",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.95gvsd.r290.b1",
+   "name": "1er bataillon du 290e Régiment de fusiliers de la Garde",
+   "shortName": "1/290",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r290",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r290.b2",
+   "name": "2e bataillon du 290e Régiment de fusiliers de la Garde",
+   "shortName": "2/290",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r290",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.r290.b3",
+   "name": "3e bataillon du 290e Régiment de fusiliers de la Garde",
+   "shortName": "3/290",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.95gvsd.r290",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.95gvsd.art1",
+   "name": "1er groupe d'artillerie divisionnaire (76 mm) — 95 gv. sd",
+   "shortName": "art1/95 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.95gvsd.art2",
+   "name": "2e groupe d'artillerie divisionnaire (76 mm) — 95 gv. sd",
+   "shortName": "art2/95 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.95gvsd.art3",
+   "name": "3e groupe d'artillerie divisionnaire (122 mm) — 95 gv. sd",
+   "shortName": "art3/95 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-122",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.95gvsd.at",
+   "name": "Bataillon antichar divisionnaire — 95 gv. sd",
+   "shortName": "at/95 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "toeRef": "su-at-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.95gvsd.sap",
+   "name": "Bataillon de sapeurs divisionnaire — 95 gv. sd",
+   "shortName": "sap/95 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "su.95gvsd",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.42gvsd",
+   "name": "42e Division de fusiliers de la Garde",
+   "shortName": "42 gv. sd",
+   "side": "SU",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.5gva",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Indépendante au sein de la 5e Armée de la Garde (Wikipédia, décision I12) ; deux régiments engagés (D §4.2)."
+   }
+  },
+  {
+   "id": "su.42gvsd.qg",
+   "name": "QG — 42 gv. sd",
+   "shortName": "QG 42 gv. sd",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": true,
+   "hqOf": "su.42gvsd",
+   "toeRef": "su-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.42gvsd.r127",
+   "name": "127e Régiment de fusiliers de la Garde",
+   "shortName": "127 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.42gvsd.r127.qg",
+   "name": "QG — 127 gv. sp",
+   "shortName": "QG 127 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r127",
+   "isHQ": true,
+   "hqOf": "su.42gvsd.r127",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.42gvsd.r127.b1",
+   "name": "1er bataillon du 127e Régiment de fusiliers de la Garde",
+   "shortName": "1/127",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r127",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.r127.b2",
+   "name": "2e bataillon du 127e Régiment de fusiliers de la Garde",
+   "shortName": "2/127",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r127",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.r127.b3",
+   "name": "3e bataillon du 127e Régiment de fusiliers de la Garde",
+   "shortName": "3/127",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r127",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.r132",
+   "name": "132e Régiment de fusiliers de la Garde",
+   "shortName": "132 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.42gvsd.r132.qg",
+   "name": "QG — 132 gv. sp",
+   "shortName": "QG 132 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r132",
+   "isHQ": true,
+   "hqOf": "su.42gvsd.r132",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.42gvsd.r132.b1",
+   "name": "1er bataillon du 132e Régiment de fusiliers de la Garde",
+   "shortName": "1/132",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r132",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.r132.b2",
+   "name": "2e bataillon du 132e Régiment de fusiliers de la Garde",
+   "shortName": "2/132",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r132",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.r132.b3",
+   "name": "3e bataillon du 132e Régiment de fusiliers de la Garde",
+   "shortName": "3/132",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.42gvsd.r132",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.42gvsd.art1",
+   "name": "1er groupe d'artillerie divisionnaire (76 mm) — 42 gv. sd",
+   "shortName": "art1/42 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.42gvsd.art2",
+   "name": "2e groupe d'artillerie divisionnaire (76 mm) — 42 gv. sd",
+   "shortName": "art2/42 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.42gvsd.art3",
+   "name": "3e groupe d'artillerie divisionnaire (122 mm) — 42 gv. sd",
+   "shortName": "art3/42 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-122",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.42gvsd.at",
+   "name": "Bataillon antichar divisionnaire — 42 gv. sd",
+   "shortName": "at/42 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "toeRef": "su-at-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.42gvsd.sap",
+   "name": "Bataillon de sapeurs divisionnaire — 42 gv. sd",
+   "shortName": "sap/42 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "su.42gvsd",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.6gva",
+   "name": "6e Armée de la Garde",
+   "shortName": "6 gv. A",
+   "side": "SU",
+   "designation": "army",
+   "sizeSymbol": "XXXX",
+   "level": 0,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": null,
+   "isHQ": false,
+   "commander": {
+    "name": "I. M. Tchistiakov",
+    "rank": "lieutenant-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.23gvsk",
+   "name": "23e Corps de fusiliers de la Garde",
+   "shortName": "23 gv. sk",
+   "side": "SU",
+   "designation": "rifleCorps",
+   "sizeSymbol": "XXX",
+   "level": 1,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.6gva",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.52gvsd",
+   "name": "52e Division de fusiliers de la Garde",
+   "shortName": "52 gv. sd",
+   "side": "SU",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.23gvsk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Très affaiblie (D §4.2) ; « vidée » selon Dupuy."
+   }
+  },
+  {
+   "id": "su.52gvsd.qg",
+   "name": "QG — 52 gv. sd",
+   "shortName": "QG 52 gv. sd",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": true,
+   "hqOf": "su.52gvsd",
+   "toeRef": "su-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.52gvsd.r151",
+   "name": "151e Régiment de fusiliers de la Garde",
+   "shortName": "151 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.52gvsd.r151.qg",
+   "name": "QG — 151 gv. sp",
+   "shortName": "QG 151 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r151",
+   "isHQ": true,
+   "hqOf": "su.52gvsd.r151",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.52gvsd.r151.b1",
+   "name": "1er bataillon du 151e Régiment de fusiliers de la Garde",
+   "shortName": "1/151",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r151",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r151.b2",
+   "name": "2e bataillon du 151e Régiment de fusiliers de la Garde",
+   "shortName": "2/151",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r151",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r151.b3",
+   "name": "3e bataillon du 151e Régiment de fusiliers de la Garde",
+   "shortName": "3/151",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r151",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r153",
+   "name": "153e Régiment de fusiliers de la Garde",
+   "shortName": "153 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.52gvsd.r153.qg",
+   "name": "QG — 153 gv. sp",
+   "shortName": "QG 153 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r153",
+   "isHQ": true,
+   "hqOf": "su.52gvsd.r153",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.52gvsd.r153.b1",
+   "name": "1er bataillon du 153e Régiment de fusiliers de la Garde",
+   "shortName": "1/153",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r153",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r153.b2",
+   "name": "2e bataillon du 153e Régiment de fusiliers de la Garde",
+   "shortName": "2/153",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r153",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r153.b3",
+   "name": "3e bataillon du 153e Régiment de fusiliers de la Garde",
+   "shortName": "3/153",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r153",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r155",
+   "name": "155e Régiment de fusiliers de la Garde",
+   "shortName": "155 gv. sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.52gvsd.r155.qg",
+   "name": "QG — 155 gv. sp",
+   "shortName": "QG 155 gv. sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r155",
+   "isHQ": true,
+   "hqOf": "su.52gvsd.r155",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.52gvsd.r155.b1",
+   "name": "1er bataillon du 155e Régiment de fusiliers de la Garde",
+   "shortName": "1/155",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r155",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r155.b2",
+   "name": "2e bataillon du 155e Régiment de fusiliers de la Garde",
+   "shortName": "2/155",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r155",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.r155.b3",
+   "name": "3e bataillon du 155e Régiment de fusiliers de la Garde",
+   "shortName": "3/155",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.52gvsd.r155",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.52gvsd.art1",
+   "name": "1er groupe d'artillerie divisionnaire (76 mm) — 52 gv. sd",
+   "shortName": "art1/52 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.52gvsd.art2",
+   "name": "2e groupe d'artillerie divisionnaire (76 mm) — 52 gv. sd",
+   "shortName": "art2/52 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.52gvsd.art3",
+   "name": "3e groupe d'artillerie divisionnaire (122 mm) — 52 gv. sd",
+   "shortName": "art3/52 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-122",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.52gvsd.at",
+   "name": "Bataillon antichar divisionnaire — 52 gv. sd",
+   "shortName": "at/52 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "toeRef": "su-at-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.52gvsd.sap",
+   "name": "Bataillon de sapeurs divisionnaire — 52 gv. sd",
+   "shortName": "sap/52 gv. sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "su.52gvsd",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.69a",
+   "name": "69e Armée",
+   "shortName": "69 A",
+   "side": "SU",
+   "designation": "army",
+   "sizeSymbol": "XXXX",
+   "level": 0,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": null,
+   "isHQ": false,
+   "commander": {
+    "name": "V. D. Kriouchenkine",
+    "rank": "lieutenant-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.48sk",
+   "name": "48e Corps de fusiliers",
+   "shortName": "48 sk",
+   "side": "SU",
+   "designation": "rifleCorps",
+   "sizeSymbol": "XXX",
+   "level": 1,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.69a",
+   "isHQ": false,
+   "commander": {
+    "name": "Z. Z. Rogozny",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "su.183sd",
+   "name": "183e Division de fusiliers",
+   "shortName": "183 sd",
+   "side": "SU",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.48sk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   },
+   "commander": {
+    "name": "A. S. Kostitsyne",
+    "rank": "major-général",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "wiki-kursk-oob"
+     ]
+    }
+   }
+  },
+  {
+   "id": "su.183sd.qg",
+   "name": "QG — 183 sd",
+   "shortName": "QG 183 sd",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": true,
+   "hqOf": "su.183sd",
+   "toeRef": "su-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.183sd.r227",
+   "name": "227e Régiment de fusiliers",
+   "shortName": "227 sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.183sd.r227.qg",
+   "name": "QG — 227 sp",
+   "shortName": "QG 227 sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.183sd.r227",
+   "isHQ": true,
+   "hqOf": "su.183sd.r227",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.183sd.r227.b1",
+   "name": "1er bataillon du 227e Régiment de fusiliers",
+   "shortName": "1/227",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r227",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r227.b2",
+   "name": "2e bataillon du 227e Régiment de fusiliers",
+   "shortName": "2/227",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r227",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r227.b3",
+   "name": "3e bataillon du 227e Régiment de fusiliers",
+   "shortName": "3/227",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r227",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r285",
+   "name": "285e Régiment de fusiliers",
+   "shortName": "285 sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.183sd.r285.qg",
+   "name": "QG — 285 sp",
+   "shortName": "QG 285 sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.183sd.r285",
+   "isHQ": true,
+   "hqOf": "su.183sd.r285",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.183sd.r285.b1",
+   "name": "1er bataillon du 285e Régiment de fusiliers",
+   "shortName": "1/285",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r285",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r285.b2",
+   "name": "2e bataillon du 285e Régiment de fusiliers",
+   "shortName": "2/285",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r285",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r285.b3",
+   "name": "3e bataillon du 285e Régiment de fusiliers",
+   "shortName": "3/285",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r285",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r295",
+   "name": "295e Régiment de fusiliers",
+   "shortName": "295 sp",
+   "side": "SU",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro de régiment de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "su.183sd.r295.qg",
+   "name": "QG — 295 sp",
+   "shortName": "QG 295 sp",
+   "side": "SU",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "su.183sd.r295",
+   "isHQ": true,
+   "hqOf": "su.183sd.r295",
+   "toeRef": "su-rifle-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "su.183sd.r295.b1",
+   "name": "1er bataillon du 295e Régiment de fusiliers",
+   "shortName": "1/295",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r295",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r295.b2",
+   "name": "2e bataillon du 295e Régiment de fusiliers",
+   "shortName": "2/295",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r295",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.r295.b3",
+   "name": "3e bataillon du 295e Régiment de fusiliers",
+   "shortName": "3/295",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rifle",
+   "motorized": false,
+   "originalParentId": "su.183sd.r295",
+   "isHQ": false,
+   "toeRef": "su-rifle-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme 1943 : trois bataillons de fusiliers par régiment."
+   }
+  },
+  {
+   "id": "su.183sd.art1",
+   "name": "1er groupe d'artillerie divisionnaire (76 mm) — 183 sd",
+   "shortName": "art1/183 sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.183sd.art2",
+   "name": "2e groupe d'artillerie divisionnaire (76 mm) — 183 sd",
+   "shortName": "art2/183 sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-76",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.183sd.art3",
+   "name": "3e groupe d'artillerie divisionnaire (122 mm) — 183 sd",
+   "shortName": "art3/183 sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "toeRef": "su-art-bn-122",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.183sd.at",
+   "name": "Bataillon antichar divisionnaire — 183 sd",
+   "shortName": "at/183 sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "toeRef": "su-at-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  },
+  {
+   "id": "su.183sd.sap",
+   "name": "Bataillon de sapeurs divisionnaire — 183 sd",
+   "shortName": "sap/183 sd",
+   "side": "SU",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "su.183sd",
+   "isHQ": false,
+   "toeRef": "su-sapper-bn-div",
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme de division de fusiliers 1943."
+   }
+  }
+ ],
+ "inventories": [
+  {
+   "unit": "su.18tk.110",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 22,
+    "t70": 21
+   },
+   "inRepair": {
+    "t34": 2
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "Tableau de Zamulin (D §4.1), à recouper avec ArmchairGeneral quand l'hôte sera ouvert."
+   }
+  },
+  {
+   "unit": "su.18tk.170",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 22,
+    "t70": 17
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "Idem."
+   }
+  },
+  {
+   "unit": "su.18tk.181",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 24,
+    "t70": 20
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "Idem."
+   }
+  },
+  {
+   "unit": "su.18tk.36gvttp",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "churchill": 18
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "Idem ; 2 Churchill « en route » (option de renfort)."
+   }
+  },
+  {
+   "unit": "su.18tk.qg",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {},
+   "inRepair": {
+    "t34": 3
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "Trois T-34 en réparation non attribués aux brigades : rattachés au QG du corps (décision I2)."
+   }
+  },
+  {
+   "unit": "su.18tk.renforts",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 26,
+    "t70": 5,
+    "churchill": 2
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "« En route » le 11/07 à 17:00."
+   }
+  },
+  {
+   "unit": "su.29tk.25",
+   "asOf": "1943-07-11T16:00 MSK",
+   "equipment": {
+    "t34": 31,
+    "t70": 36,
+    "kv1": 1,
+    "su122": 1,
+    "su76": 1
+   },
+   "inRepair": {
+    "t34": 1,
+    "t70": 3
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport de combat n° 73 (16:00, 11/07). KV, SU-122 et SU-76 listés à la 25e Brigade (attribution exacte incertaine, décision I4)."
+   }
+  },
+  {
+   "unit": "su.29tk.31",
+   "asOf": "1943-07-11T16:00 MSK",
+   "equipment": {
+    "t34": 29,
+    "t70": 38
+   },
+   "inRepair": {
+    "t34": 3,
+    "t70": 1
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport de combat n° 73. Témoignage : 39 T-70 le matin (D §4.1)."
+   }
+  },
+  {
+   "unit": "su.29tk.32",
+   "asOf": "1943-07-11T16:00 MSK",
+   "equipment": {
+    "t34": 60
+   },
+   "inRepair": {
+    "t34": 4
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport de combat n° 73."
+   }
+  },
+  {
+   "unit": "su.29tk.1446sap",
+   "asOf": "1943-07-11T16:00 MSK",
+   "equipment": {
+    "su122": 11,
+    "su76": 8
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport de combat n° 73."
+   }
+  },
+  {
+   "unit": "su.29tk.38ob",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "t70": 7,
+    "ba10": 12,
+    "ba64": 10,
+    "truck_su": 12
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90 (08:00, 11/07)."
+   }
+  },
+  {
+   "unit": "su.29tk.363sig",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "t34": 3,
+    "ba64": 10,
+    "truck_su": 74
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90."
+   }
+  },
+  {
+   "unit": "su.29tk.53msbr",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "truck_su": 293,
+    "ba64": 17,
+    "zis3": 12,
+    "at45": 12,
+    "mortar82": 30,
+    "mortar120": 6
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90 ; « 76mm guns » assimilés au ZiS-3."
+   }
+  },
+  {
+   "unit": "su.29tk.271minp",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "mortar120": 36,
+    "truck_su": 69
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90."
+   }
+  },
+  {
+   "unit": "su.29tk.108iptap",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "zis3": 12,
+    "at45": 8,
+    "truck_su": 37
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90."
+   }
+  },
+  {
+   "unit": "su.29tk.75moto",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "ba64": 10,
+    "moto_su": 72,
+    "mortar82": 4,
+    "truck_su": 13
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90."
+   }
+  },
+  {
+   "unit": "su.29tk.193sap",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "truck_su": 31
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90."
+   }
+  },
+  {
+   "unit": "su.29tk.25",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "at45": 4,
+    "aa37_su": 3,
+    "mortar82": 6,
+    "truck_su": 103
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90 (canons, mortiers et véhicules de brigade)."
+   }
+  },
+  {
+   "unit": "su.29tk.31",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "at45": 4,
+    "aa37_su": 2,
+    "mortar82": 6,
+    "truck_su": 103
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90 (canons, mortiers et véhicules de brigade)."
+   }
+  },
+  {
+   "unit": "su.29tk.32",
+   "asOf": "1943-07-11T08:00 MSK",
+   "equipment": {
+    "at45": 4,
+    "aa25_su": 2,
+    "mortar82": 6,
+    "truck_su": 102
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-29tc-losses"
+    ],
+    "note": "Rapport opérationnel n° 90 (canons, mortiers et véhicules de brigade)."
+   }
+  },
+  {
+   "unit": "su.2tk.169",
+   "asOf": "1943-07-12",
+   "equipment": {
+    "t34": 14,
+    "t70": 4
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "18 chars dont 14 T-34 (D §4.1) ; les 4 autres comptés comme T-70 [C]."
+   }
+  },
+  {
+   "unit": "su.2tk.99",
+   "asOf": "1943-07-12",
+   "equipment": {
+    "t34": 6,
+    "t70": 15
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Total du corps : 59 opérationnels le 12 (rapport d'armée, D §4.1, option « 59 » par défaut), répartis au prorata du 11/07 (35 T-34, 46 T-70) après la 169e Brigade."
+   }
+  },
+  {
+   "unit": "su.2tk.26",
+   "asOf": "1943-07-12",
+   "equipment": {
+    "t34": 5,
+    "t70": 15
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Idem."
+   }
+  },
+  {
+   "unit": "su.2gvtk.4",
+   "asOf": "1943-07-12",
+   "equipment": {
+    "t34": 30,
+    "t70": 18,
+    "churchill": 3
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "139 chars (84 T-34, 52 T-70, 3 Churchill) pour tout le corps (D §4.1) ; la 26e Brigade (environ 40 chars, absente) est estimée à 24 T-34 et 16 T-70 ; le reste est réparti à parts égales, Churchill à la 4e Brigade."
+   }
+  },
+  {
+   "unit": "su.2gvtk.25",
+   "asOf": "1943-07-12",
+   "equipment": {
+    "t34": 30,
+    "t70": 18
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "139 chars (84 T-34, 52 T-70, 3 Churchill) pour tout le corps (D §4.1) ; la 26e Brigade (environ 40 chars, absente) est estimée à 24 T-34 et 16 T-70 ; le reste est réparti à parts égales, Churchill à la 4e Brigade."
+   }
+  },
+  {
+   "unit": "su.5gvmk.24",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 40,
+    "t70": 20
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "120 T-34 et 56 T-70 opérationnels pour tout le corps le 11 à 17:00 (D §4.1, [A]) : part des unités présentes estimée au prorata des organigrammes (absentes : 11e et 12e Brigades mécanisées, environ 53 T-34 et 24 T-70)."
+   }
+  },
+  {
+   "unit": "su.5gvmk.10",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "t34": 27,
+    "t70": 12
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d",
+     "zamulin-2011"
+    ],
+    "note": "120 T-34 et 56 T-70 opérationnels pour tout le corps le 11 à 17:00 (D §4.1, [A]) : part des unités présentes estimée au prorata des organigrammes (absentes : 11e et 12e Brigades mécanisées, environ 53 T-34 et 24 T-70)."
+   }
+  },
+  {
+   "unit": "su.5gvmk.1447sap",
+   "asOf": "1943-07-11T17:00 MSK",
+   "equipment": {
+    "su122": 8,
+    "su76": 6
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Dotation du régiment non trouvée : estimée."
+   }
+  }
+ ],
+ "personnel": [],
+ "initial": []
 }

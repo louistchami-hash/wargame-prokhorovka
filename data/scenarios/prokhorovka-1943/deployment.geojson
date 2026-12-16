@@ -1,21 +1,21 @@
 {
  "type": "FeatureCollection",
  "name": "prokhorovka-1943-deploiement",
- "description": "Positions des QG de formation au matin du 12/07/1943 (WGS84). Provisoires (confiance C) jusqu'au placement des bataillons au jalon 2.",
+ "description": "Positions de départ au matin du 12/07/1943 (WGS84) : QG de formation et éléments placés à la main. Les autres bataillons sont disposés autour du QG de leur formation par le moteur (règle de design). Toutes en C.",
  "features": [
   {
    "type": "Feature",
    "properties": {
-    "unit": "de.2sspzk",
+    "unit": "de.2sspzk.qg",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
-      "wikimedia-night-1107",
-      "prompt-partie-d"
+      "wikimedia-night-1107"
      ],
-     "note": "PC du corps non documenté : placé en arrière du dispositif, sur l'axe de ravitaillement."
+     "note": "PC du corps non documenté : placé en arrière du dispositif, sur l'axe de ravitaillement [C]."
     }
    },
    "geometry": {
@@ -29,14 +29,62 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "de.lssah",
+    "unit": "de.2sspzk.werfer.i",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     50.967
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.2sspzk.werfer.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.59,
+     50.975
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
      ],
      "note": "PC de la LSSAH sur la cote 241.6 (D §2, [A]) ; position de la cote estimée [C]."
     }
@@ -52,22 +100,225 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "de.totenkopf",
+    "unit": "de.lssah.pzgr1.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la voie ferrée (D §3.2) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.65,
+     51.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr1.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la voie ferrée vers la ferme Stalinsk ; chasse l'infanterie soviétique de Storozhevoye vers 06:50 (D §3.2) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.668,
+     51.003
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr1.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Lisière nord du bois de Storozhevoye [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.652,
+     50.996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr1.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Vers Storozhevoye [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.66,
+     50.988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr2.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Entre Oktiabrski et la cote 241.6 [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.645,
+     51.01
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr2.i",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Au sud de la Psel, derrière la tête de pont (cartes de la bataille)."
+     "note": "Un bataillon tient la cote 252.2 (Dupuy, « Who all was facing the XVIII Tank Corps ») [B pour la cote, C pour la position exacte]."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     36.548,
+     36.668,
+     51.015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr2.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Autour du sovkhoz Oktiabrski [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.652,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzgr2.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "IIIe bataillon sur SPW, avec le Panzergruppe (D §3.2) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     51.006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzr1.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Derrière la cote 252.2 [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     51.004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzr1.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Face au 29e Corps blindé (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.655,
      51.008
     ]
    }
@@ -75,16 +326,271 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "de.dasreich",
+    "unit": "de.lssah.pzr1.13",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Les Tiger de la LSSAH sont sur la cote 241.6 (Dupuy) [B pour la cote, C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.632,
+     51.001
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.aa1",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Au sud de la voie ferrée, derrière le front Storozhevoye–Vinogradovka (cartes de la bataille)."
+     "note": "Flanc gauche de la division, entre la Psel et Oktiabrski ; percé par le 18e Corps blindé (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.612,
+     51.01
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.stug1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "En réserve au sud du sovkhoz Stalinsk (Wheatley, cité par Dupuy) [B pour le secteur, C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.664,
+     50.994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pzjg1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "PC au sovkhoz Komsomolets d'après la carte de situation allemande (Dupuy) ; compagnies réparties auprès de l'infanterie [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.611,
+     50.986
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.flak1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Près de Komsomolets [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.604,
+     50.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.pi1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "En arrière, près de la voie ferrée [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.624,
+     50.995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.ar1.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Le PC du régiment d'artillerie est à Teterevino, au sud, hors de la carte (Dupuy) : placé au bord sud du dispositif [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.615,
+     50.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.ar1.i",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Positions de batterie estimées au sud-ouest de Komsomolets [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.612,
+     50.975
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.ar1.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     50.982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.ar1.iii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.595,
+     50.97
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.lssah.ar1.iv",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.605,
+     50.968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la voie ferrée, derrière le front Storozhevoye–Vinogradovka (cartes de la bataille) [C]."
     }
    },
    "geometry": {
@@ -98,16 +604,1041 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "de.167id",
+    "unit": "de.dasreich.pzgr3.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud-ouest de Storozhevoye [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     50.978
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr3.i",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "À droite (au sud) de Das Reich (D §3)."
+     "note": "Prêt à suivre l'aile droite de l'attaque de la LSSAH (rapport du matin, Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.65,
+     50.982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr3.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.66,
+     50.974
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr3.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "IIIe bataillon sur SPW, estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.645,
+     50.968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr4.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.632,
+     50.955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr4.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Face à Vinogradovka [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.65,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr4.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.642,
+     50.946
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzgr4.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.632,
+     50.938
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzr2.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "En réserve [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.612,
+     50.966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzr2.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "En réserve derrière le régiment « Deutschland » [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.62,
+     50.97
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzr2.8",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.616,
+     50.962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzr2.t34",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.608,
+     50.97
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.aa2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Flanc sud, au contact de la 167e Division d'infanterie [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.625,
+     50.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.stug2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.632,
+     50.972
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pzjg2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.628,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.flak2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.605,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.pi2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.618,
+     50.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.ar2.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6,
+     50.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.ar2.i",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.61,
+     50.952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.ar2.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     50.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.ar2.iii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.592,
+     50.948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.dasreich.ar2.iv",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.603,
+     50.942
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la Psel, derrière la tête de pont (cartes de la bataille) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.548,
+     51.008
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr5.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Tête de pont nord [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.565,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr5.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Au nord de la Psel, dans la tête de pont (Dupuy, d'après Wheatley) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.575,
+     51.046
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr5.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Casernes à l'ouest de Kliuchi, prises à 07:15 heure de Berlin (Dupuy) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.558,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr5.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.588,
+     51.038
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr6.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la Psel [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.56,
+     51.014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr6.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Au sud de la Psel, vers Bogoroditskoye et Vasilyevka (Dupuy, d'après Wheatley) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.566,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr6.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.556,
+     51.01
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzgr6.iii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.574,
+     51.004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzr3.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Au nord de la Psel avec les deux bataillons de chars (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.57,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzr3.i",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Au nord de la Psel (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.58,
+     51.044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzr3.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Au nord de la Psel (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.588,
+     51.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzr3.9",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Près de la cote 226.6, d'où ils tirent sur le 18e Corps blindé (Dupuy) [B pour le secteur]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.5735,
+     51.0404
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.aa3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Flanc ouest au sud de la Psel ; à 1,5 km au sud de Kliuchi le 10 (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.535,
+     51.004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.stug3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Probablement au nord de la Psel (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.552,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pzjg3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.55,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.flak3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé, près des ponts [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.542,
+     51.025
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.pi3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Près des ponts flottants, posés à l'ouest de Bogoroditskoye le 11 (Dupuy) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.545,
+     51.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.ar3.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.528,
+     51.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.ar3.i",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.535,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.ar3.ii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.522,
+     51.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.ar3.iii",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.52,
+     51.006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.totenkopf.ar3.iv",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.53,
+     51.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "À droite (au sud) de Das Reich (D §3) [C]."
     }
    },
    "geometry": {
@@ -121,16 +1652,343 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.5gta",
+    "unit": "de.167id.gr315.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     50.925
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr315.i",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "PC de l'armée à Skorovka (hors carte) ; pion placé au poste d'observation présumé près de Prokhorovka."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.65,
+     50.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr315.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.645,
+     50.918
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr331.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.625,
+     50.912
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr331.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     50.908
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr331.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.628,
+     50.904
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr339.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.605,
+     50.925
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr339.i",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.612,
+     50.932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.gr339.ii",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     50.932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.ar238i",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.59,
+     50.915
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.ar238iv",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.585,
+     50.908
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.pzjg238",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.615,
+     50.918
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.pi238",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.608,
+     50.912
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "de.167id.fus167",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.66,
+     50.92
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gta.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "PC de l'armée à Skorovka (hors carte) ; pion placé au poste d'observation près de Prokhorovka [C]."
     }
    },
    "geometry": {
@@ -144,22 +2002,299 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.18tk",
+    "unit": "su.18tk.qg",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Entre la Psel et Oktiabrski, troisième échelon et QG du corps (D §4.1) ; d'après les cartes de la bataille."
+     "note": "QG sur la lisière nord de Petrovka (rapport de combat n° 37, cité par Dupuy) [A pour le lieu]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.643,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.181.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Premier échelon, à droite, le long de la Psel vers Vasilyevka et Andreyevka (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.628,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.181.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Premier échelon [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.622,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.181.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Les T-70 attaquent derrière les T-34 [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.632,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.181.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.636,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.170.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Premier échelon, à gauche, vers Oktiabrski (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.66,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.170.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Premier échelon [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.655,
+     51.031
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.170.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.664,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.170.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
      36.668,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.110.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Troisième échelon avec le détachement de reconnaissance et le QG du corps (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.668,
+     51.048
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.110.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.662,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.110.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.674,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.110.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.672,
      51.045
     ]
    }
@@ -167,22 +2302,849 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.29tk",
+    "unit": "su.18tk.32msbr.qg",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Au sud-ouest de Prokhorovka, de part et d'autre de la voie ferrée (cartes de la bataille)."
+     "note": "Deuxième échelon derrière le premier (plan du corps cité par Dupuy) [C pour la position]."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     36.712,
+     36.645,
+     51.038
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.msb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.64,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.msb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.648,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.msb3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.652,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.art",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.651,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.639,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.32msbr.mor",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.645,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.36gvttp",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Deuxième échelon, derrière la 170e Brigade, en couverture du flanc droit (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.664,
+     51.044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.292minp",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.654,
+     51.048
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.100iptap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.65,
+     51.045
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.iptap57",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.657,
+     51.043
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.1694zenap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Positions de tir principales à Beregovoye (rapport de combat n° 38, cité par Dupuy) [B]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6675,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.recon",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Troisième échelon (D §4.1) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.676,
+     51.047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.18tk.sapper",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.648,
+     51.054
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gta.80gvminp",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Appuie le 18e Corps blindé le 12 (rapports de la 5e Armée blindée de la Garde, cités par Dupuy) [B]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.672,
+     51.055
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud-ouest de Prokhorovka [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.716,
+     51.026
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.32.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Premier échelon, au nord de la voie ferrée (Dupuy) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.026
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.32.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     51.024
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.32.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Deux bataillons de T-34 (60 T-34, pas de T-70) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.32.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     51.028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.31.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Second échelon (Dupuy) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.704,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.31.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.31.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Bataillon de T-70 : 39 au lieu de 31 le matin selon un témoignage (D §4.1) [B]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.708,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.31.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.71,
+     51.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.25.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au sud de la voie ferrée, avec la 169e Brigade du 2e Corps blindé (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.702,
+     51.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.25.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     51.01
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.25.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.704,
+     51.006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.25.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.708,
+     51.014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Appuie les brigades du premier échelon (Dupuy) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.msb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.msb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.698,
+     51.016
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.msb3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.024
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.art",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.702,
+     51.016
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.53msbr.mor",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     51.014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.1446sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Trois batteries attaquent avec la 32e Brigade (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
      51.022
     ]
    }
@@ -190,62 +3152,160 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.5gvmk",
+    "unit": "su.29tk.271minp",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "En réserve au nord-est (D §4.1) ; carte de la nuit du 11/07."
+     "note": "Subordonné à la 53e Brigade le 12 (Dupuy) [C pour la position]."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     36.73,
-     51.078
+     36.712,
+     51.03
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.2gvtk",
+    "unit": "su.29tk.108iptap",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Secteur Belenikhino–Vinogradovka, flanc de Das Reich (D §4.1)."
+     "note": "Réserve du commandant de corps, sans pertes le 12 (Dupuy) [B]."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     36.705,
-     50.94
+     36.722,
+     51.03
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.2tk",
+    "unit": "su.29tk.75moto",
     "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Vers Storozhevoye et Iamki (169e Brigade, D §4.1) ; d'après les cartes de la bataille."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.72,
+     51.022
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.38ob",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.718,
+     51.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.363sig",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.714,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.29tk.193sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.724,
+     51.024
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Vers Storozhevoye et Iamki [C]."
     }
    },
    "geometry": {
@@ -259,16 +3319,1022 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.9gvvdd",
+    "unit": "su.2tk.169.qg",
     "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Défend vers Storozhevoye (D §4.1) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     51.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.169.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.68,
+     50.998
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.169.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.688,
+     50.994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.169.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.678,
+     51.004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.99.qg",
+    "role": "hq",
+    "posture": "reserve",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Devant Prokhorovka, autour de la cote 252.2 (D §4.2)."
+     "note": "Engagée contre Totenkopf au nord de la Psel le 12 (Dupuy) [C pour la position]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.585,
+     51.058
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.99.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.58,
+     51.055
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.99.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.59,
+     51.062
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.99.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.592,
+     51.054
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.26.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.706,
+     50.988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.26.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.702,
+     50.986
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.26.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.71,
+     50.984
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.26.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.712,
+     50.99
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.58msbr.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.694,
+     50.994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.58msbr.msb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     50.99
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.58msbr.msb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     50.986
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2tk.58msbr.msb3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.698,
+     50.998
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Secteur Belenikhino–Vinogradovka, flanc de Das Reich (D §4.1) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.705,
+     50.94
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     50.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     50.952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.692,
+     50.956
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     50.948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.25.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.694,
+     50.934
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.25.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.688,
+     50.932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.25.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.698,
+     50.928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.25.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     50.936
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4msbr.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     50.944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4msbr.msb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.678,
+     50.946
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4msbr.msb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.68,
+     50.938
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.2gvtk.4msbr.msb3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.688,
+     50.94
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "En réserve au nord-est (D §4.1) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.73,
+     51.078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.72,
+     51.072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.msb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.714,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.msb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.722,
+     51.064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.msb3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.726,
+     51.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.tp",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.716,
+     51.076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.10.art",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.728,
+     51.074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.24.qg",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.74,
+     51.085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.24.tb1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.736,
+     51.088
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.24.tb2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.744,
+     51.09
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.24.mspb",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Estimé [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.746,
+     51.082
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gvmk.1447sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.734,
+     51.082
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gta.1529sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "« Le 1529e Régiment d'artillerie automotrice est à Prokhorovka » (rapport du 29e Corps du 13/07, cité par Dupuy) [B]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.735,
+     51.035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.5gta.76gvminp",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.745,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Devant Prokhorovka, autour de la cote 252.2 (D §4.2) [C]."
     }
    },
    "geometry": {
@@ -282,16 +4348,415 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.95gvsd",
+    "unit": "su.9gvvdd.r26.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.682,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r26.b1",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Au nord de la Psel, face à la tête de pont de Totenkopf (D §4.2)."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.676,
+     51.028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r26.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     51.026
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r26.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.688,
+     51.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r28.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r28.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.694,
+     51.038
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r28.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.704,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r28.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.708,
+     51.032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r23.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.706,
+     51.018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r23.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r23.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.71,
+     51.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.r23.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.714,
+     51.02
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.art1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.712,
+     51.04
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.art2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.716,
+     51.036
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.art3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.72,
+     51.042
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.9gvvdd.sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.708,
+     51.044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au nord de la Psel, face à la tête de pont de Totenkopf (D §4.2) [C]."
     }
    },
    "geometry": {
@@ -305,39 +4770,415 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.52gvsd",
+    "unit": "su.95gvsd.r284.qg",
     "role": "hq",
+    "posture": "defend",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Au nord de la Psel, à l'est de la tête de pont (D §4.2, carte de la nuit du 11/07)."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
     }
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     36.6,
-     51.061
+     36.555,
+     51.072
     ]
    }
   },
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.42gvsd",
+    "unit": "su.95gvsd.r284.b1",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Derrière les 18e et 29e Corps blindés, dont elle doit consolider les gains (D §4.2)."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.548,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r284.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.56,
+     51.066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r284.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.556,
+     51.078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r287.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.575,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r287.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.57,
+     51.062
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r287.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.58,
+     51.064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r287.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.578,
+     51.074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r290.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.59,
+     51.075
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r290.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.586,
+     51.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r290.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.596,
+     51.072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.r290.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.592,
+     51.08
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.art1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.565,
+     51.082
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.art2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.575,
+     51.084
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.art3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.585,
+     51.086
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.565,
+     51.075
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.95gvsd.sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.555,
+     51.084
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Derrière les 18e et 29e Corps blindés, dont elle doit consolider les gains (D §4.2) [C]."
     }
    },
    "geometry": {
@@ -351,16 +5192,744 @@
   {
    "type": "Feature",
    "properties": {
-    "unit": "su.183sd",
+    "unit": "su.42gvsd.r127.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.68,
+     51.058
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r127.b1",
     "role": "hq",
     "prov": {
      "confidence": "C",
      "source": [
       "carte-utilisateur-1207",
       "wikimedia-night-1107",
-      "prompt-partie-d"
+      "dupuy-xviii-opponents"
      ],
-     "note": "Secteur sud, Storozhevoye–Vinogradovka (D §4.2)."
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.674,
+     51.054
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r127.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r127.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.678,
+     51.064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r132.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.694,
+     51.062
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r132.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.058
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r132.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.r132.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.696,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.art1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.7,
+     51.066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.art2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.705,
+     51.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.art3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.71,
+     51.066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.42gvsd.sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     51.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Au nord de la Psel, à l'est de la tête de pont (D §4.2) [C]."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6,
+     51.061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r151.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     51.056
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r151.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.594,
+     51.052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r151.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.604,
+     51.054
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r151.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.6,
+     51.064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r153.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.612,
+     51.062
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r153.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.608,
+     51.058
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r153.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.618,
+     51.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r153.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.614,
+     51.068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r155.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.604,
+     51.072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r155.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.598,
+     51.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r155.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.61,
+     51.074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.r155.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.606,
+     51.08
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.art1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.616,
+     51.076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.art2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.622,
+     51.072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.art3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.62,
+     51.08
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.61,
+     51.066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.52gvsd.sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.596,
+     51.076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107"
+     ],
+     "note": "Secteur sud, Storozhevoye–Vinogradovka (D §4.2) [C]."
     }
    },
    "geometry": {
@@ -368,6 +5937,405 @@
     "coordinates": [
      36.676,
      50.966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r227.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.672,
+     50.976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r227.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.668,
+     50.98
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r227.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.676,
+     50.982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r227.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.68,
+     50.974
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r285.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.666,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r285.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.66,
+     50.962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r285.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.668,
+     50.952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r285.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.674,
+     50.958
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r295.qg",
+    "role": "hq",
+    "posture": "defend",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.664,
+     50.944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r295.b1",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.658,
+     50.948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r295.b2",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.666,
+     50.938
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.r295.b3",
+    "role": "hq",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.672,
+     50.944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.art1",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.688,
+     50.968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.art2",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.692,
+     50.962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.art3",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.69,
+     50.974
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.at",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.682,
+     50.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "unit": "su.183sd.sap",
+    "role": "hq",
+    "posture": "reserve",
+    "prov": {
+     "confidence": "C",
+     "source": [
+      "carte-utilisateur-1207",
+      "wikimedia-night-1107",
+      "dupuy-xviii-opponents"
+     ],
+     "note": "Position de départ estimée d'après les cartes de la bataille et les récits cités par Dupuy ; à affiner."
+    }
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     36.684,
+     50.972
     ]
    }
   }

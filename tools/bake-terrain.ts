@@ -54,7 +54,9 @@ export function bakeVector(src: ScenarioSources): { features: TerrainFeature[]; 
     }
   }
 
-  const placements = src.deployment.features.map((f) => ({ unit: f.properties.unit, role: f.properties.role, pos: proj(f.geometry.coordinates), prov: f.properties.prov }));
+  const placements = src.deployment.features.map((f) => ({
+    unit: f.properties.unit, role: f.properties.role, pos: proj(f.geometry.coordinates), ...(f.properties.posture ? { posture: f.properties.posture } : {}), prov: f.properties.prov,
+  }));
   return { features, places, placements, sourcesHash: bakeSourcesHash(src) };
 }
 
@@ -127,5 +129,5 @@ if (process.argv[1]?.endsWith("bake-terrain.ts")) {
   const out = await bake(id);
   const dir = writeBaked(loadScenarioSources(id), out);
   const e = out.terrain.elevation;
-  console.log(`Cuisson de ${id} : ${out.terrain.features.length} objets, ${out.terrain.places.length} lieux, ${out.deployment.placements.length} QG ; altitude ${e.cols}×${e.rows} à ${e.cellSize_m} m (${e.min_m}–${e.max_m} m) → ${dir} (${Math.round(performance.now() - t0)} ms)`);
+  console.log(`Cuisson de ${id} : ${out.terrain.features.length} objets, ${out.terrain.places.length} lieux, ${out.deployment.placements.length} positions de départ ; altitude ${e.cols}×${e.rows} à ${e.cellSize_m} m (${e.min_m}–${e.max_m} m) → ${dir} (${Math.round(performance.now() - t0)} ms)`);
 }

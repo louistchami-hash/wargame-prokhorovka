@@ -325,6 +325,137 @@
         "additionalProperties": false
       }
     },
+    "inventories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "inRepair": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "unit",
+          "asOf",
+          "equipment",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "personnel": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "present": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "prov": {
+            "type": "object",
+            "properties": {
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "design"
+                ]
+              },
+              "source": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "unit",
+          "present",
+          "prov"
+        ],
+        "additionalProperties": false
+      }
+    },
     "initial": {
       "type": "array",
       "items": {

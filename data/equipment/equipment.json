@@ -1,0 +1,5458 @@
+{
+ "$schema": "../../schemas/equipment.schema.json",
+ "rangeBands": {
+  "edges_m": [
+   0,
+   500,
+   1000,
+   1500,
+   2000,
+   3000
+  ],
+  "prov": {
+   "confidence": "design",
+   "note": "Tranches de distance du combat direct."
+  }
+ },
+ "types": [
+  {
+   "id": "pz1",
+   "name": "Panzerkampfwagen I (commandement)",
+   "shortName": "Pz I",
+   "nation": "DE",
+   "category": "commandTank",
+   "targetClass": "lightArmor",
+   "crew": 2,
+   "group": "Chars légers",
+   "armor": {
+    "front_mm": {
+     "value": 13,
+     "confidence": "B",
+     "source": [
+      "wiki-pz1"
+     ]
+    },
+    "side_mm": {
+     "value": 13,
+     "confidence": "B",
+     "source": [
+      "wiki-pz1"
+     ]
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.3,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 37,
+     "confidence": "B",
+     "source": [
+      "wiki-pz1"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "B",
+     "source": [
+      "wiki-pz1"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.02,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pz1"
+    ]
+   }
+  },
+  {
+   "id": "pz2",
+   "name": "Panzerkampfwagen II",
+   "shortName": "Pz II",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "lightArmor",
+   "crew": 3,
+   "group": "Chars légers",
+   "armor": {
+    "front_mm": {
+     "value": 30,
+     "confidence": "C",
+     "source": [
+      "wiki-pz2"
+     ],
+     "note": "Blindage frontal 30 mm et latéral 15 mm (versions tardives) : valeurs courantes, l'infobox étant tronquée."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "C",
+     "source": [
+      "wiki-pz2"
+     ],
+     "note": "Blindage frontal 30 mm et latéral 15 mm (versions tardives) : valeurs courantes, l'infobox étant tronquée."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.5,
+     0.2,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 39.5,
+     "confidence": "B",
+     "source": [
+      "wiki-pz2"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-pz2"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pz2"
+    ]
+   }
+  },
+  {
+   "id": "pz3_short",
+   "name": "Panzerkampfwagen III (canon court)",
+   "shortName": "Pz III kurz",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 50,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      40,
+      37,
+      34,
+      32,
+      27
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk40"
+     ],
+     "note": "7,5 cm KwK 37 L/24, obus perforant (tableau de la page KwK 40) ; valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.2,
+     1.0,
+     0.6,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-pz3"
+    ],
+    "note": "Assimilé au Pz III Ausf. N (7,5 cm KwK 37 L/24)."
+   }
+  },
+  {
+   "id": "pz3_long",
+   "name": "Panzerkampfwagen III (5 cm KwK 39 L/60)",
+   "shortName": "Pz III lang",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 50,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      62,
+      50,
+      39,
+      30,
+      22
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk39"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.8,
+     0.5,
+     0.2,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pz3"
+    ]
+   }
+  },
+  {
+   "id": "pz3_cmd",
+   "name": "Panzerbefehlswagen III (char de commandement)",
+   "shortName": "Pz III Bef",
+   "nation": "DE",
+   "category": "commandTank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars de commandement",
+   "armor": {
+    "front_mm": {
+     "value": 50,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      40,
+      37,
+      34,
+      32,
+      27
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk40"
+     ],
+     "note": "7,5 cm KwK 37 L/24, obus perforant (tableau de la page KwK 40) ; valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-pz3"
+    ],
+    "note": "Char de commandement : la plupart armés (D §3.2) ; assimilé au Pz III à canon court."
+   }
+  },
+  {
+   "id": "pz3_obs",
+   "name": "Panzerbeobachtungswagen III (observation d'artillerie)",
+   "shortName": "Pz III Beob",
+   "nation": "DE",
+   "category": "observationTank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars d'observation",
+   "armor": {
+    "front_mm": {
+     "value": 50,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ],
+     "note": "Ausf. J et suivants : 50 mm de face ; flancs 30 mm [C]."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.3,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "B",
+     "source": [
+      "wiki-pz3"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "detectionRange_m": {
+    "value": 4000,
+    "confidence": "design",
+    "note": "Optiques d'observation d'artillerie."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-pz3"
+    ],
+    "note": "Char d'observation d'artillerie : armement réduit (mitrailleuse) ; améliore l'observation des tirs."
+   }
+  },
+  {
+   "id": "pz4_short",
+   "name": "Panzerkampfwagen IV (7,5 cm KwK 37 L/24)",
+   "shortName": "Pz IV kurz",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 80,
+     "confidence": "C",
+     "source": [
+      "wiki-pz4"
+     ],
+     "note": "Valeurs de la version tardive (80/30 mm) ; les versions à canon court avaient souvent moins."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "C",
+     "source": [
+      "wiki-pz4"
+     ],
+     "note": "Valeurs de la version tardive (80/30 mm) ; les versions à canon court avaient souvent moins."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      40,
+      37,
+      34,
+      32,
+      27
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk40"
+     ],
+     "note": "7,5 cm KwK 37 L/24, obus perforant (tableau de la page KwK 40) ; valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.3,
+     1.1,
+     0.7,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 38,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 16,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.05,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pz4"
+    ]
+   }
+  },
+  {
+   "id": "pz4_long",
+   "name": "Panzerkampfwagen IV (7,5 cm KwK 40 L/43-48)",
+   "shortName": "Pz IV lang",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 80,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ],
+     "note": "Caisse 80 mm de face, tourelle 50 mm ; flancs 30 mm."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ],
+     "note": "Caisse 80 mm de face, tourelle 50 mm ; flancs 30 mm."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      101,
+      90,
+      80,
+      69,
+      58
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk40"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée (64 mm) [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.2,
+     1.0,
+     0.7,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 38,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 16,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.05,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pz4"
+    ]
+   }
+  },
+  {
+   "id": "pz4_ammo",
+   "name": "Panzerkampfwagen IV (ravitailleur de munitions)",
+   "shortName": "Pz IV Mun",
+   "nation": "DE",
+   "category": "commandTank",
+   "targetClass": "mediumArmor",
+   "crew": 3,
+   "group": "Chars de commandement",
+   "armor": {
+    "front_mm": {
+     "value": 80,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    }
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 38,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 16,
+     "confidence": "B",
+     "source": [
+      "wiki-pz4"
+     ]
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.05,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-pz4"
+    ],
+    "note": "Version de ravitaillement en munitions : désarmée."
+   }
+  },
+  {
+   "id": "tiger1",
+   "name": "Panzerkampfwagen VI Tiger I",
+   "shortName": "Tiger",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "heavyArmor",
+   "crew": 5,
+   "group": "Chars lourds",
+   "armor": {
+    "front_mm": {
+     "value": 100,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Valeurs courantes (100 mm de face, 80 mm de flanc) ; l'infobox consultée est tronquée."
+    },
+    "side_mm": {
+     "value": 80,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Valeurs courantes (100 mm de face, 80 mm de flanc) ; l'infobox consultée est tronquée."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      121,
+      104,
+      95,
+      87,
+      75
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk36"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes)."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.4,
+     1.2,
+     0.9,
+     0.5,
+     0.2
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_heavy",
+    "road_kmh": {
+     "value": 45.4,
+     "confidence": "B",
+     "source": [
+      "wiki-tiger1"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Tout-terrain : borne basse de l'infobox (« 20 – »)."
+    }
+   },
+   "reliability": {
+    "value": 0.03,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "detectionRange_m": {
+    "value": 3000,
+    "confidence": "design",
+    "note": "Optiques de qualité."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-tiger1"
+    ]
+   }
+  },
+  {
+   "id": "tiger1_cmd",
+   "name": "Panzerbefehlswagen VI Tiger (commandement)",
+   "shortName": "Tiger Bef",
+   "nation": "DE",
+   "category": "commandTank",
+   "targetClass": "heavyArmor",
+   "crew": 5,
+   "group": "Chars de commandement",
+   "armor": {
+    "front_mm": {
+     "value": 100,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Valeurs courantes."
+    },
+    "side_mm": {
+     "value": 80,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Valeurs courantes."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      121,
+      104,
+      95,
+      87,
+      75
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk36"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes)."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.2,
+     1.0,
+     0.7,
+     0.4,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_heavy",
+    "road_kmh": {
+     "value": 45.4,
+     "confidence": "B",
+     "source": [
+      "wiki-tiger1"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-tiger1"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.03,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-tiger1"
+    ],
+    "note": "Version de commandement, armement conservé."
+   }
+  },
+  {
+   "id": "t34_captured",
+   "name": "T-34 capturé (Das Reich)",
+   "shortName": "T-34 (r)",
+   "nation": "DE",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 4,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 45,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "side_mm": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "frontSlope_deg": {
+     "value": 60,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "sideSlope_deg": {
+     "value": 41,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      72,
+      65,
+      57,
+      49,
+      40
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-f34"
+     ],
+     "note": "BR-350A : 69 mm à 500 m et 61 mm à 1000 m (page F-34) ; autres tranches extrapolées [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.1,
+     0.9,
+     0.6,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 53,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "source": [
+      "wiki-t34"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.02,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-t34",
+     "prompt-partie-d"
+    ],
+    "note": "T-34 capturés utilisés par Das Reich (D §3.3)."
+   }
+  },
+  {
+   "id": "stug3",
+   "name": "Sturmgeschütz III (7,5 cm StuK 40 L/48)",
+   "shortName": "StuG III",
+   "nation": "DE",
+   "category": "assaultGun",
+   "targetClass": "mediumArmor",
+   "crew": 4,
+   "group": "Canons d'assaut",
+   "armor": {
+    "front_mm": {
+     "value": 80,
+     "confidence": "B",
+     "source": [
+      "wiki-stug3"
+     ],
+     "note": "Blindage 16–80 mm (infobox) ; flancs 30 mm [C]."
+    },
+    "side_mm": {
+     "value": 30,
+     "confidence": "B",
+     "source": [
+      "wiki-stug3"
+     ],
+     "note": "Blindage 16–80 mm (infobox) ; flancs 30 mm [C]."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      101,
+      90,
+      80,
+      69,
+      58
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-kwk40"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée (64 mm) [C]."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.1,
+     0.9,
+     0.6,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-stug3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-stug3"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.85,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-stug3"
+    ]
+   }
+  },
+  {
+   "id": "marder2",
+   "name": "Marder II (chasseur de chars)",
+   "shortName": "Marder II",
+   "nation": "DE",
+   "category": "tankDestroyer",
+   "targetClass": "lightArmor",
+   "crew": 4,
+   "group": "Chasseurs de chars",
+   "armor": {
+    "front_mm": {
+     "value": 35,
+     "confidence": "B",
+     "source": [
+      "wiki-marder2"
+     ]
+    },
+    "side_mm": {
+     "value": 14.5,
+     "confidence": "B",
+     "source": [
+      "wiki-marder2"
+     ]
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      102,
+      88,
+      72,
+      58,
+      48
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-pak40"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.6,
+     0.5,
+     0.3,
+     0.1,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-marder2"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-marder2"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.9,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-marder2"
+    ]
+   }
+  },
+  {
+   "id": "marder3",
+   "name": "Marder III (chasseur de chars)",
+   "shortName": "Marder III",
+   "nation": "DE",
+   "category": "tankDestroyer",
+   "targetClass": "lightArmor",
+   "crew": 4,
+   "group": "Chasseurs de chars",
+   "armor": {
+    "front_mm": {
+     "value": 50,
+     "confidence": "C",
+     "source": [
+      "wiki-marder3"
+     ],
+     "note": "Blindage 10–50 mm (infobox) : 50 mm de face, 15 mm de flanc estimés."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "C",
+     "source": [
+      "wiki-marder3"
+     ],
+     "note": "Blindage 10–50 mm (infobox) : 50 mm de face, 15 mm de flanc estimés."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      102,
+      88,
+      72,
+      58,
+      48
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-pak40"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.6,
+     0.5,
+     0.3,
+     0.1,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 35,
+     "confidence": "B",
+     "source": [
+      "wiki-marder3"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 18,
+     "confidence": "C",
+     "source": [
+      "wiki-marder3"
+     ],
+     "note": "Vitesse sur route : borne basse de l'infobox ; tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.85,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-marder3"
+    ]
+   }
+  },
+  {
+   "id": "wespe",
+   "name": "Wespe (obusier automoteur de 10,5 cm)",
+   "shortName": "Wespe",
+   "nation": "DE",
+   "category": "spArtillery",
+   "targetClass": "lightArmor",
+   "crew": 5,
+   "group": "Artillerie automotrice",
+   "armor": {
+    "front_mm": {
+     "value": 30,
+     "confidence": "C",
+     "source": [
+      "wiki-wespe"
+     ],
+     "note": "Blindage 5–30 mm (infobox) : répartition estimée."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "C",
+     "source": [
+      "wiki-wespe"
+     ],
+     "note": "Blindage 5–30 mm (infobox) : répartition estimée."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.3,
+     0.2,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 105,
+    "maxRange_m": {
+     "value": 10675,
+     "confidence": "B",
+     "source": [
+      "wiki-lefh18"
+     ],
+     "note": "Portée du le.FH 18 dont il dérive (le.FH 18/2 : proche)."
+    },
+    "hePower": {
+     "value": 1.0,
+     "confidence": "design",
+     "note": "Puissance explosive relative (105 mm = 1)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "B",
+     "source": [
+      "wiki-lefh18"
+     ],
+     "note": "6 à 8 coups/min."
+    }
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-wespe"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-wespe"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.8,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-wespe"
+    ]
+   }
+  },
+  {
+   "id": "hummel",
+   "name": "Hummel (obusier automoteur de 15 cm)",
+   "shortName": "Hummel",
+   "nation": "DE",
+   "category": "spArtillery",
+   "targetClass": "lightArmor",
+   "crew": 6,
+   "group": "Artillerie automotrice",
+   "armor": {
+    "front_mm": {
+     "value": 30,
+     "confidence": "C",
+     "source": [
+      "wiki-hummel"
+     ],
+     "note": "Blindage 10–30 mm (infobox) : répartition estimée."
+    },
+    "side_mm": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-hummel"
+     ],
+     "note": "Blindage 10–30 mm (infobox) : répartition estimée."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.3,
+     0.2,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 150,
+    "maxRange_m": {
+     "value": 13250,
+     "confidence": "B",
+     "source": [
+      "wiki-sfh18"
+     ],
+     "note": "Portée du s.FH 18."
+    },
+    "hePower": {
+     "value": 2.4,
+     "confidence": "design",
+     "note": "Puissance explosive relative (105 mm = 1)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "B",
+     "source": [
+      "wiki-sfh18"
+     ]
+    }
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 42,
+     "confidence": "B",
+     "source": [
+      "wiki-hummel"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "source": [
+      "wiki-hummel"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.02,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.1,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-hummel"
+    ]
+   }
+  },
+  {
+   "id": "grille",
+   "name": "Grille (canon d'infanterie automoteur de 15 cm)",
+   "shortName": "Grille",
+   "nation": "DE",
+   "category": "spArtillery",
+   "targetClass": "lightArmor",
+   "crew": 5,
+   "group": "Artillerie automotrice",
+   "armor": {
+    "front_mm": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Blindage léger, non relevé."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Blindage léger, non relevé."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.3,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 150,
+    "maxRange_m": {
+     "value": 4700,
+     "confidence": "C",
+     "note": "Portée du 15 cm sIG 33, non relevée."
+    },
+    "hePower": {
+     "value": 2.6,
+     "confidence": "design",
+     "note": "Puissance explosive relative (105 mm = 1)."
+    },
+    "rof_perMin": {
+     "value": 3,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 35,
+     "confidence": "B",
+     "source": [
+      "wiki-grille"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 18,
+     "confidence": "C",
+     "source": [
+      "wiki-grille"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.015,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.8,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-grille"
+    ]
+   }
+  },
+  {
+   "id": "lefh18",
+   "name": "Obusier léger de 10,5 cm le.FH 18",
+   "shortName": "le.FH 18",
+   "nation": "DE",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Artillerie tractée",
+   "indirect": {
+    "caliber_mm": 105,
+    "maxRange_m": {
+     "value": 10675,
+     "confidence": "B",
+     "source": [
+      "wiki-lefh18"
+     ]
+    },
+    "hePower": {
+     "value": 1.0,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "B",
+     "source": [
+      "wiki-lefh18"
+     ],
+     "note": "6 à 8 coups/min."
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.5,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-lefh18"
+    ]
+   }
+  },
+  {
+   "id": "sfh18",
+   "name": "Obusier lourd de 15 cm s.FH 18",
+   "shortName": "s.FH 18",
+   "nation": "DE",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 7,
+   "group": "Artillerie tractée",
+   "indirect": {
+    "caliber_mm": 150,
+    "maxRange_m": {
+     "value": 13250,
+     "confidence": "B",
+     "source": [
+      "wiki-sfh18"
+     ]
+    },
+    "hePower": {
+     "value": 2.4,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "B",
+     "source": [
+      "wiki-sfh18"
+     ]
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-sfh18"
+    ]
+   }
+  },
+  {
+   "id": "k18_105",
+   "name": "Canon lourd de 10,5 cm s.K 18",
+   "shortName": "s.K 18",
+   "nation": "DE",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 7,
+   "group": "Artillerie tractée",
+   "indirect": {
+    "caliber_mm": 105,
+    "maxRange_m": {
+     "value": 19000,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 1.0,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées dans les pages consultées."
+   }
+  },
+  {
+   "id": "nbw41",
+   "name": "Lance-roquettes de 15 cm Nebelwerfer 41",
+   "shortName": "NbW 41",
+   "nation": "DE",
+   "category": "rocketArtillery",
+   "targetClass": "gun",
+   "crew": 5,
+   "group": "Lance-roquettes",
+   "indirect": {
+    "caliber_mm": 150,
+    "maxRange_m": {
+     "value": 6900,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 3.0,
+     "confidence": "design",
+     "note": "Salve de six roquettes."
+    },
+    "rof_perMin": {
+     "value": 0.6,
+     "confidence": "design",
+     "note": "Une salve toutes les 90 s environ."
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.4,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées (page Nebelwerfer sans infobox lisible)."
+   }
+  },
+  {
+   "id": "nbw42",
+   "name": "Lance-roquettes de 21 cm Nebelwerfer 42",
+   "shortName": "NbW 42",
+   "nation": "DE",
+   "category": "rocketArtillery",
+   "targetClass": "gun",
+   "crew": 5,
+   "group": "Lance-roquettes",
+   "indirect": {
+    "caliber_mm": 210,
+    "maxRange_m": {
+     "value": 7800,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 4.0,
+     "confidence": "design",
+     "note": "Salve de cinq roquettes."
+    },
+    "rof_perMin": {
+     "value": 0.5,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.4,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "leig18",
+   "name": "Canon d'infanterie léger de 7,5 cm le.IG 18",
+   "shortName": "le.IG 18",
+   "nation": "DE",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 5,
+   "group": "Canons d'infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.5,
+     1.2,
+     0.8,
+     0.4,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 75,
+    "maxRange_m": {
+     "value": 3550,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 0.5,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.35,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "sig33",
+   "name": "Canon d'infanterie lourd de 15 cm s.IG 33",
+   "shortName": "s.IG 33",
+   "nation": "DE",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 7,
+   "group": "Canons d'infanterie",
+   "indirect": {
+    "caliber_mm": 150,
+    "maxRange_m": {
+     "value": 4700,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 2.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 3,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.005,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.5,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "pak36",
+   "name": "Canon antichar de 3,7 cm Pak 36",
+   "shortName": "Pak 36",
+   "nation": "DE",
+   "category": "towedAT",
+   "targetClass": "gun",
+   "crew": 5,
+   "group": "Canons antichars",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      30,
+      24,
+      18,
+      12,
+      6
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-pak36"
+     ],
+     "note": "Obus perforant ordinaire du 3,7 cm : valeurs estimées (la page ne donne que le Pzgr. 40, 64/31/22/20 mm)."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.4,
+     0.3,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pak36"
+    ]
+   }
+  },
+  {
+   "id": "pak38",
+   "name": "Canon antichar de 5 cm Pak 38",
+   "shortName": "Pak 38",
+   "nation": "DE",
+   "category": "towedAT",
+   "targetClass": "gun",
+   "crew": 5,
+   "group": "Canons antichars",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      62,
+      50,
+      39,
+      30,
+      22
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-pak38",
+      "wiki-kwk39"
+     ],
+     "note": "Même munition et même longueur de tube que le 5 cm KwK 39 L/60 (page Pak 38) : valeurs de ce dernier."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.4,
+     0.3,
+     0.15,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pak38"
+    ]
+   }
+  },
+  {
+   "id": "pak40",
+   "name": "Canon antichar de 7,5 cm Pak 40",
+   "shortName": "Pak 40",
+   "nation": "DE",
+   "category": "towedAT",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Canons antichars",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      102,
+      88,
+      72,
+      58,
+      48
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-pak40"
+     ],
+     "note": "Pénétration Pzgr. 39 sur plaque à 30°, ramenée aux tranches de distance (moyenne des bornes). Valeur à 2000 m extrapolée [C]."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.4,
+     0.2,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.35,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-pak40"
+    ],
+    "note": "Les « 75 mm AT » de l'inventaire de la LSSAH sont assimilés au Pak 40 [C]."
+   }
+  },
+  {
+   "id": "flak88",
+   "name": "Canon antiaérien de 8,8 cm Flak 18/36",
+   "shortName": "Flak 88",
+   "nation": "DE",
+   "category": "aaGun",
+   "targetClass": "gun",
+   "crew": 10,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      121,
+      104,
+      95,
+      87,
+      75
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-flak88",
+      "wiki-kwk36"
+     ],
+     "note": "Balistique du 8,8 cm KwK 36, dérivé du Flak 18 : valeurs de ce dernier."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.7,
+     0.5,
+     0.3,
+     0.2
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.8,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-flak88"
+    ]
+   }
+  },
+  {
+   "id": "flak20",
+   "name": "Canon antiaérien de 2 cm Flak 38 (tracté)",
+   "shortName": "Flak 2 cm",
+   "nation": "DE",
+   "category": "aaGun",
+   "targetClass": "gun",
+   "crew": 4,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.5,
+     1.0,
+     0.4,
+     0.1,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "flak20_sp",
+   "name": "Canon antiaérien de 2 cm automoteur (simple ou quadruple)",
+   "shortName": "Flak 2 cm Sf",
+   "nation": "DE",
+   "category": "aaGun",
+   "targetClass": "softVehicle",
+   "crew": 5,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     2.0,
+     1.4,
+     0.6,
+     0.1,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "halftrack",
+    "road_kmh": {
+     "value": 50,
+     "confidence": "C",
+     "note": "Semi-chenillé porteur : estimé."
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Semi-chenillé porteur : estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Regroupe les 2 cm automoteurs simples et quadruples de l'inventaire (24 + 11 à la LSSAH)."
+   }
+  },
+  {
+   "id": "flak37_sp",
+   "name": "Canon antiaérien de 3,7 cm automoteur",
+   "shortName": "Flak 3,7 cm Sf",
+   "nation": "DE",
+   "category": "aaGun",
+   "targetClass": "softVehicle",
+   "crew": 6,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      30,
+      24,
+      18,
+      12,
+      6
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-pak36"
+     ],
+     "note": "Obus perforant ordinaire du 3,7 cm : valeurs estimées (la page ne donne que le Pzgr. 40, 64/31/22/20 mm)."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.8,
+     1.4,
+     0.8,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "halftrack",
+    "road_kmh": {
+     "value": 50,
+     "confidence": "C",
+     "note": "Semi-chenillé porteur : estimé."
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Semi-chenillé porteur : estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "ac_light",
+   "name": "Automitrailleuse légère (Sd.Kfz. 221, 222, 223, 247, 261)",
+   "shortName": "AM légère",
+   "nation": "DE",
+   "category": "armoredCar",
+   "targetClass": "lightArmor",
+   "crew": 3,
+   "group": "Automitrailleuses",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 80,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 30,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.6,
+     0.2,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 14.5,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 8,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "ac_heavy",
+   "name": "Automitrailleuse lourde à huit roues (Sd.Kfz. 231, 232, 263)",
+   "shortName": "AM lourde",
+   "nation": "DE",
+   "category": "armoredCar",
+   "targetClass": "lightArmor",
+   "crew": 4,
+   "group": "Automitrailleuses",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 85,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 35,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.6,
+     0.2,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 14.5,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 8,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "spw_light",
+   "name": "Semi-chenillé léger (Sd.Kfz. 250 et variantes)",
+   "shortName": "Sd.Kfz. 250",
+   "nation": "DE",
+   "category": "halftrack",
+   "targetClass": "lightArmor",
+   "crew": 2,
+   "group": "Semi-chenillés",
+   "mobility": {
+    "class": "halftrack",
+    "road_kmh": {
+     "value": 60,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiPersonnel": {
+    "value": [
+     0.6,
+     0.4,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 14.5,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 8,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "spw_medium",
+   "name": "Semi-chenillé moyen (Sd.Kfz. 251 et variantes)",
+   "shortName": "Sd.Kfz. 251",
+   "nation": "DE",
+   "category": "halftrack",
+   "targetClass": "lightArmor",
+   "crew": 2,
+   "group": "Semi-chenillés",
+   "mobility": {
+    "class": "halftrack",
+    "road_kmh": {
+     "value": 52,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiPersonnel": {
+    "value": [
+     0.6,
+     0.4,
+     0.1,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 14.5,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 8,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "truck_de",
+   "name": "Camion (Opel Blitz et équivalents)",
+   "shortName": "Camion",
+   "nation": "DE",
+   "category": "truck",
+   "targetClass": "softVehicle",
+   "crew": 1,
+   "group": "Véhicules",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 80,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "moto_de",
+   "name": "Motocyclette (avec ou sans side-car)",
+   "shortName": "Moto",
+   "nation": "DE",
+   "category": "truck",
+   "targetClass": "softVehicle",
+   "crew": 2,
+   "group": "Véhicules",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 70,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "inf_squad_de",
+   "name": "Groupe de combat d'infanterie (Gruppe, 10 hommes, 1 mitrailleuse)",
+   "shortName": "Groupe",
+   "nation": "DE",
+   "category": "infantrySquad",
+   "targetClass": "infantry",
+   "crew": 10,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.6,
+     0.2,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      100,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "C",
+     "note": "Armes antichars rapprochées (grenades, charges) : seulement au contact."
+    },
+    "hit": {
+     "value": [
+      0.15,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 1,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-mg34"
+    ],
+    "note": "Groupe type 1943 : dix hommes et une mitrailleuse légère MG 34/42."
+   }
+  },
+  {
+   "id": "hmg_de",
+   "name": "Groupe de mitrailleuse lourde (s.MG 34/42 sur affût)",
+   "shortName": "s.MG",
+   "nation": "DE",
+   "category": "mgTeam",
+   "targetClass": "infantry",
+   "crew": 6,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.6,
+     1.2,
+     0.7,
+     0.3,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-mg34"
+    ],
+    "note": "Portée pratique 3500 m sur affût (page MG 34) ; effectif de six hommes [C]."
+   }
+  },
+  {
+   "id": "mortar81_de",
+   "name": "Mortier de 8 cm GrW 34",
+   "shortName": "GrW 34",
+   "nation": "DE",
+   "category": "mortar",
+   "targetClass": "infantry",
+   "crew": 6,
+   "group": "Mortiers",
+   "indirect": {
+    "caliber_mm": 81,
+    "maxRange_m": {
+     "value": 2400,
+     "confidence": "C",
+     "note": "Portée courante, non relevée."
+    },
+    "hePower": {
+     "value": 0.35,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 12,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.2,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées (page absente)."
+   }
+  },
+  {
+   "id": "engineer_squad_de",
+   "name": "Groupe de pionniers (génie)",
+   "shortName": "Pionniers",
+   "nation": "DE",
+   "category": "infantrySquad",
+   "targetClass": "infantry",
+   "crew": 10,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.5,
+     0.2,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      140,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "C",
+     "note": "Charges et lance-flammes : seulement au contact."
+    },
+    "hit": {
+     "value": [
+      0.2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 1,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Groupe de génie : effectif type de dix hommes."
+   }
+  },
+  {
+   "id": "t34",
+   "name": "T-34 modèle 1942/1943 (76,2 mm F-34)",
+   "shortName": "T-34",
+   "nation": "SU",
+   "category": "tank",
+   "targetClass": "mediumArmor",
+   "crew": 4,
+   "group": "Chars moyens",
+   "armor": {
+    "front_mm": {
+     "value": 45,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ],
+     "note": "Caisse 45 mm à 60° de face, 40 mm à 41° de flanc."
+    },
+    "side_mm": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ],
+     "note": "Caisse 45 mm à 60° de face, 40 mm à 41° de flanc."
+    },
+    "frontSlope_deg": {
+     "value": 60,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "sideSlope_deg": {
+     "value": 41,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      72,
+      65,
+      57,
+      49,
+      40
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-f34"
+     ],
+     "note": "BR-350A : 69 mm à 500 m et 61 mm à 1000 m (page F-34) ; autres tranches extrapolées [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.1,
+     0.9,
+     0.6,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 53,
+     "confidence": "B",
+     "source": [
+      "wiki-t34"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "source": [
+      "wiki-t34"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.02,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "detectionRange_m": {
+    "value": 1800,
+    "confidence": "design",
+    "note": "Vision limitée (tourelle à deux hommes, peu d'épiscopes)."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-t34"
+    ]
+   }
+  },
+  {
+   "id": "t70",
+   "name": "T-70 (char léger, 45 mm)",
+   "shortName": "T-70",
+   "nation": "SU",
+   "category": "tank",
+   "targetClass": "lightArmor",
+   "crew": 2,
+   "group": "Chars légers",
+   "armor": {
+    "front_mm": {
+     "value": 45,
+     "confidence": "C",
+     "source": [
+      "wiki-t70"
+     ],
+     "note": "Blindage 10–50 mm (infobox) : 45 mm de face, 15 mm de flanc estimés."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "C",
+     "source": [
+      "wiki-t70"
+     ],
+     "note": "Blindage 10–50 mm (infobox) : 45 mm de face, 15 mm de flanc estimés."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      46,
+      38,
+      30,
+      23,
+      16
+     ],
+     "confidence": "C",
+     "note": "Canon de 45 mm (char T-70, canon antichar) : ordre de grandeur, non sourcé dans les pages consultées."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 7,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.6,
+     0.3,
+     0.1,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 45,
+     "confidence": "B",
+     "source": [
+      "wiki-t70"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 24,
+     "confidence": "C",
+     "source": [
+      "wiki-t70"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "detectionRange_m": {
+    "value": 1500,
+    "confidence": "design",
+    "note": "Un seul homme en tourelle."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-t70"
+    ]
+   }
+  },
+  {
+   "id": "churchill",
+   "name": "Churchill Mk III/IV (6-pounder, prêt-bail)",
+   "shortName": "Churchill",
+   "nation": "SU",
+   "category": "tank",
+   "targetClass": "heavyArmor",
+   "crew": 5,
+   "group": "Chars lourds",
+   "armor": {
+    "front_mm": {
+     "value": 102,
+     "confidence": "B",
+     "source": [
+      "wiki-churchill"
+     ],
+     "note": "Mk III–IV : 102 mm de face, 76 mm de flanc."
+    },
+    "side_mm": {
+     "value": 76,
+     "confidence": "B",
+     "source": [
+      "wiki-churchill"
+     ],
+     "note": "Mk III–IV : 102 mm de face, 76 mm de flanc."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      88,
+      78,
+      66,
+      55,
+      45
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-6pdr"
+     ],
+     "note": "6-pounder : 81 mm à 500 yd sur plaque à 30° (page Wikipédia) ; autres tranches extrapolées."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.6,
+     0.4,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_heavy",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "B",
+     "source": [
+      "wiki-churchill"
+     ],
+     "note": "13,5 à 16,4 mph."
+    },
+    "offroad_kmh": {
+     "value": 13,
+     "confidence": "C",
+     "source": [
+      "wiki-churchill"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.025,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.2,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-churchill"
+    ],
+    "note": "Versions reçues par l'URSS : Mk III et IV à canon de 6 livres [C]."
+   }
+  },
+  {
+   "id": "kv1",
+   "name": "KV-1 (char lourd)",
+   "shortName": "KV-1",
+   "nation": "SU",
+   "category": "tank",
+   "targetClass": "heavyArmor",
+   "crew": 5,
+   "group": "Chars lourds",
+   "armor": {
+    "front_mm": {
+     "value": 75,
+     "confidence": "C",
+     "note": "Valeurs courantes, non relevées."
+    },
+    "side_mm": {
+     "value": 75,
+     "confidence": "C",
+     "note": "Valeurs courantes, non relevées."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      72,
+      65,
+      57,
+      49,
+      40
+     ],
+     "confidence": "B",
+     "source": [
+      "wiki-f34"
+     ],
+     "note": "BR-350A : 69 mm à 500 m et 61 mm à 1000 m (page F-34) ; autres tranches extrapolées [C]."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.1,
+     0.9,
+     0.6,
+     0.3,
+     0.1
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "tracked_heavy",
+    "road_kmh": {
+     "value": 35,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.03,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.2,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Un exemplaire à la 25e Brigade blindée (D §4.1) ; caractéristiques non relevées (infobox illisible)."
+   }
+  },
+  {
+   "id": "su122",
+   "name": "SU-122 (obusier automoteur de 122 mm)",
+   "shortName": "SU-122",
+   "nation": "SU",
+   "category": "spArtillery",
+   "targetClass": "mediumArmor",
+   "crew": 5,
+   "group": "Artillerie automotrice",
+   "armor": {
+    "front_mm": {
+     "value": 45,
+     "confidence": "B",
+     "source": [
+      "wiki-su122"
+     ],
+     "note": "45 mm (infobox) ; flancs du T-34 [C]."
+    },
+    "side_mm": {
+     "value": 40,
+     "confidence": "B",
+     "source": [
+      "wiki-su122"
+     ],
+     "note": "45 mm (infobox) ; flancs du T-34 [C]."
+    },
+    "frontSlope_deg": {
+     "value": 50,
+     "confidence": "B",
+     "source": [
+      "wiki-su122"
+     ]
+    },
+    "sideSlope_deg": {
+     "value": 20,
+     "confidence": "B",
+     "source": [
+      "wiki-su122"
+     ]
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      30,
+      30,
+      26,
+      22,
+      18
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-m30"
+     ],
+     "note": "Obusier de 122 mm tirant de l'explosif en tir direct : effet antichar par souffle, estimé."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 2,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.4,
+     1.2,
+     0.8,
+     0.4,
+     0.2
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 122,
+    "maxRange_m": {
+     "value": 11800,
+     "confidence": "B",
+     "source": [
+      "wiki-m30"
+     ],
+     "note": "Portée de l'obusier M-30 dont dérive le M-30S."
+    },
+    "hePower": {
+     "value": 1.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 2,
+     "confidence": "C",
+     "note": "Cadence réduite en casemate."
+    }
+   },
+   "mobility": {
+    "class": "tracked_medium",
+    "road_kmh": {
+     "value": 55,
+     "confidence": "B",
+     "source": [
+      "wiki-su122"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "source": [
+      "wiki-su122"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.02,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.0,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-su122"
+    ]
+   }
+  },
+  {
+   "id": "su76",
+   "name": "SU-76 (canon automoteur de 76,2 mm)",
+   "shortName": "SU-76",
+   "nation": "SU",
+   "category": "assaultGun",
+   "targetClass": "lightArmor",
+   "crew": 4,
+   "group": "Canons automoteurs",
+   "armor": {
+    "front_mm": {
+     "value": 35,
+     "confidence": "B",
+     "source": [
+      "wiki-su76"
+     ],
+     "note": "Face 25–35 mm, flancs 10–15 mm (bornes hautes)."
+    },
+    "side_mm": {
+     "value": 15,
+     "confidence": "B",
+     "source": [
+      "wiki-su76"
+     ],
+     "note": "Face 25–35 mm, flancs 10–15 mm (bornes hautes)."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      72,
+      65,
+      57,
+      49,
+      40
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-f34"
+     ],
+     "note": "76,2 mm ZiS-3 : même munition et vitesse initiale proche du F-34 ; valeurs du F-34."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.8,
+     0.5,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 76,
+    "maxRange_m": {
+     "value": 13290,
+     "confidence": "C",
+     "note": "Portée du ZiS-3, non relevée."
+    },
+    "hePower": {
+     "value": 0.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "tracked_light",
+    "road_kmh": {
+     "value": 45,
+     "confidence": "B",
+     "source": [
+      "wiki-su76"
+     ]
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "source": [
+      "wiki-su76"
+     ],
+     "note": "Tout-terrain estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.03,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.75,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-su76"
+    ]
+   }
+  },
+  {
+   "id": "su152",
+   "name": "SU-152 (obusier-canon automoteur de 152 mm)",
+   "shortName": "SU-152",
+   "nation": "SU",
+   "category": "spArtillery",
+   "targetClass": "heavyArmor",
+   "crew": 5,
+   "group": "Artillerie automotrice",
+   "armor": {
+    "front_mm": {
+     "value": 75,
+     "confidence": "C",
+     "note": "Valeurs courantes, non relevées."
+    },
+    "side_mm": {
+     "value": 60,
+     "confidence": "C",
+     "note": "Valeurs courantes, non relevées."
+    }
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      30,
+      30,
+      26,
+      22,
+      18
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-m30"
+     ],
+     "note": "Obusier de 122 mm tirant de l'explosif en tir direct : effet antichar par souffle, estimé."
+    },
+    "hit": {
+     "value": [
+      0.8,
+      0.6,
+      0.4,
+      0.25,
+      0.12
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 2,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.6,
+     1.4,
+     1.0,
+     0.6,
+     0.3
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 152,
+    "maxRange_m": {
+     "value": 13000,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 2.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 1.5,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "tracked_heavy",
+    "road_kmh": {
+     "value": 43,
+     "confidence": "C",
+     "note": "Non relevées."
+    },
+    "offroad_kmh": {
+     "value": 18,
+     "confidence": "C",
+     "note": "Non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.03,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 1.2,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "1529e Régiment d'artillerie automotrice (à Prokhorovka le 13/07, rapport du 29e Corps cité par Dupuy) ; caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "zis3",
+   "name": "Canon divisionnaire de 76,2 mm ZiS-3",
+   "shortName": "ZiS-3",
+   "nation": "SU",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Artillerie tractée",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      72,
+      65,
+      57,
+      49,
+      40
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-f34"
+     ],
+     "note": "76,2 mm ZiS-3 : même munition et vitesse initiale proche du F-34 ; valeurs du F-34."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.8,
+     0.5,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 76,
+    "maxRange_m": {
+     "value": 13290,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 0.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 10,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.35,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "wiki-f34"
+    ],
+    "note": "Caractéristiques non relevées (page sans infobox) ; balistique proche du F-34."
+   }
+  },
+  {
+   "id": "regt76",
+   "name": "Canon régimentaire de 76,2 mm",
+   "shortName": "76 rég.",
+   "nation": "SU",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Canons d'infanterie",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      46,
+      38,
+      30,
+      23,
+      16
+     ],
+     "confidence": "C",
+     "note": "Canon de 45 mm (char T-70, canon antichar) : ordre de grandeur, non sourcé dans les pages consultées."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 7,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.4,
+     1.1,
+     0.7,
+     0.3,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "indirect": {
+    "caliber_mm": 76,
+    "maxRange_m": {
+     "value": 8500,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 0.5,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Modèles 1927 et 1943 regroupés ; non relevés."
+   }
+  },
+  {
+   "id": "m30",
+   "name": "Obusier de 122 mm M-30",
+   "shortName": "M-30",
+   "nation": "SU",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 8,
+   "group": "Artillerie tractée",
+   "indirect": {
+    "caliber_mm": 122,
+    "maxRange_m": {
+     "value": 11800,
+     "confidence": "B",
+     "source": [
+      "wiki-m30"
+     ]
+    },
+    "hePower": {
+     "value": 1.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 5,
+     "confidence": "B",
+     "source": [
+      "wiki-m30"
+     ],
+     "note": "5 à 6 coups/min."
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.5,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-m30"
+    ]
+   }
+  },
+  {
+   "id": "ml20",
+   "name": "Obusier-canon de 152 mm ML-20",
+   "shortName": "ML-20",
+   "nation": "SU",
+   "category": "towedArtillery",
+   "targetClass": "gun",
+   "crew": 9,
+   "group": "Artillerie tractée",
+   "indirect": {
+    "caliber_mm": 152,
+    "maxRange_m": {
+     "value": 17000,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 2.6,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 3,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées (page sans infobox lisible)."
+   }
+  },
+  {
+   "id": "bm13",
+   "name": "Lance-roquettes multiple BM-13 « Katioucha »",
+   "shortName": "BM-13",
+   "nation": "SU",
+   "category": "rocketArtillery",
+   "targetClass": "softVehicle",
+   "crew": 5,
+   "group": "Lance-roquettes",
+   "indirect": {
+    "caliber_mm": 132,
+    "maxRange_m": {
+     "value": 8400,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 6.0,
+     "confidence": "design",
+     "note": "Salve de seize roquettes."
+    },
+    "rof_perMin": {
+     "value": 0.15,
+     "confidence": "design",
+     "note": "Une salve, puis long rechargement."
+    }
+   },
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 60,
+     "confidence": "C",
+     "note": "Camion porteur : estimé."
+    },
+    "offroad_kmh": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Camion porteur : estimé."
+    }
+   },
+   "reliability": {
+    "value": 0.01,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "at45",
+   "name": "Canon antichar de 45 mm (modèles 1937 et 1942)",
+   "shortName": "45 mm",
+   "nation": "SU",
+   "category": "towedAT",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Canons antichars",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      46,
+      38,
+      30,
+      23,
+      16
+     ],
+     "confidence": "C",
+     "note": "Canon de 45 mm (char T-70, canon antichar) : ordre de grandeur, non sourcé dans les pages consultées."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 7,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.4,
+     0.2,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Non relevé dans les pages consultées."
+   }
+  },
+  {
+   "id": "at57",
+   "name": "Canon antichar de 57 mm ZiS-2",
+   "shortName": "ZiS-2",
+   "nation": "SU",
+   "category": "towedAT",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Canons antichars",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      105,
+      92,
+      79,
+      66,
+      54
+     ],
+     "confidence": "C",
+     "note": "57 mm ZiS-2 : ordre de grandeur, non sourcé dans les pages consultées."
+    },
+    "hit": {
+     "value": [
+      0.85,
+      0.65,
+      0.45,
+      0.3,
+      0.15
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 7,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.5,
+     0.4,
+     0.2,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.003,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Un régiment antichar de 57 mm appuie le 18e Corps blindé (plan cité par Dupuy) ; caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "ptrd",
+   "name": "Fusil antichar de 14,5 mm (PTRD/PTRS)",
+   "shortName": "PTR",
+   "nation": "SU",
+   "category": "infantrySquad",
+   "targetClass": "infantry",
+   "crew": 2,
+   "group": "Infanterie",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      8,
+      0,
+      0,
+      0
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-ptrd"
+     ],
+     "note": "Fusil antichar de 14,5 mm : ordre de grandeur."
+    },
+    "hit": {
+     "value": [
+      0.6,
+      0.3,
+      0.1,
+      0.0,
+      0.0
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 6,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.3,
+     0.1,
+     0,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.15,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-ptrd"
+    ],
+    "note": "Équipe de deux hommes (page PTRD-41)."
+   }
+  },
+  {
+   "id": "aa37_su",
+   "name": "Canon antiaérien de 37 mm 61-K",
+   "shortName": "37 mm DCA",
+   "nation": "SU",
+   "category": "aaGun",
+   "targetClass": "gun",
+   "crew": 7,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      30,
+      24,
+      18,
+      12,
+      6
+     ],
+     "confidence": "C",
+     "source": [
+      "wiki-pak36"
+     ],
+     "note": "Obus perforant ordinaire du 3,7 cm : valeurs estimées (la page ne donne que le Pzgr. 40, 64/31/22/20 mm)."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.6,
+     1.2,
+     0.6,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.35,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Non relevé."
+   }
+  },
+  {
+   "id": "aa25_su",
+   "name": "Canon antiaérien de 25 mm 72-K",
+   "shortName": "25 mm DCA",
+   "nation": "SU",
+   "category": "aaGun",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Défense antiaérienne",
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      20,
+      14,
+      9,
+      5,
+      0
+     ],
+     "confidence": "C",
+     "note": "Canon de 2 cm (Pz II, automitrailleuses, Flak 38) : ordre de grandeur, non sourcé."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 20,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     1.5,
+     1.0,
+     0.4,
+     0.1,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.004,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Non relevé."
+   }
+  },
+  {
+   "id": "ba64",
+   "name": "Automitrailleuse légère BA-64",
+   "shortName": "BA-64",
+   "nation": "SU",
+   "category": "armoredCar",
+   "targetClass": "lightArmor",
+   "crew": 2,
+   "group": "Automitrailleuses",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 80,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 30,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.5,
+     0.2,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 9,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "ba10",
+   "name": "Automitrailleuse BA-10 (45 mm)",
+   "shortName": "BA-10",
+   "nation": "SU",
+   "category": "armoredCar",
+   "targetClass": "lightArmor",
+   "crew": 4,
+   "group": "Automitrailleuses",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 55,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 25,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.6,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      46,
+      38,
+      30,
+      23,
+      16
+     ],
+     "confidence": "C",
+     "note": "Canon de 45 mm (char T-70, canon antichar) : ordre de grandeur, non sourcé dans les pages consultées."
+    },
+    "hit": {
+     "value": [
+      0.75,
+      0.5,
+      0.3,
+      0.15,
+      0.05
+     ],
+     "confidence": "design",
+     "note": "Probabilité relative de coup au but par tranche (paramètre de jeu)."
+    },
+    "rof_perMin": {
+     "value": 7,
+     "confidence": "design",
+     "note": "Cadence pratique de tir ajusté."
+    }
+   },
+   "antiPersonnel": {
+    "value": [
+     0.8,
+     0.6,
+     0.3,
+     0.1,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "armor": {
+    "front_mm": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    },
+    "side_mm": {
+     "value": 9,
+     "confidence": "C",
+     "note": "Blindage léger courant, non relevé."
+    }
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "truck_su",
+   "name": "Camion (GAZ-AA, ZiS-5, Studebaker)",
+   "shortName": "Camion",
+   "nation": "SU",
+   "category": "truck",
+   "targetClass": "softVehicle",
+   "crew": 1,
+   "group": "Véhicules",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 70,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 15,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "moto_su",
+   "name": "Motocyclette",
+   "shortName": "Moto",
+   "nation": "SU",
+   "category": "truck",
+   "targetClass": "softVehicle",
+   "crew": 2,
+   "group": "Véhicules",
+   "mobility": {
+    "class": "wheeled",
+    "road_kmh": {
+     "value": 70,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    },
+    "offroad_kmh": {
+     "value": 20,
+     "confidence": "C",
+     "note": "Vitesses courantes, non relevées."
+    }
+   },
+   "reliability": {
+    "value": 0.012,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.7,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Véhicule : caractéristiques courantes, non relevées."
+   }
+  },
+  {
+   "id": "inf_squad_su",
+   "name": "Groupe de fusiliers (otdelenie, 9 hommes, 1 fusil-mitrailleur DP)",
+   "shortName": "Groupe",
+   "nation": "SU",
+   "category": "infantrySquad",
+   "targetClass": "infantry",
+   "crew": 9,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.0,
+     0.55,
+     0.15,
+     0.05,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      100,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "C",
+     "note": "Grenades et bouteilles incendiaires : seulement au contact."
+    },
+    "hit": {
+     "value": [
+      0.12,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 1,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Groupe type 1943 : neuf hommes, un fusil-mitrailleur, part de pistolets-mitrailleurs."
+   }
+  },
+  {
+   "id": "hmg_su",
+   "name": "Groupe de mitrailleuse lourde (Maxim, DShK)",
+   "shortName": "Mitr. lourde",
+   "nation": "SU",
+   "category": "mgTeam",
+   "targetClass": "infantry",
+   "crew": 6,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     1.5,
+     1.1,
+     0.6,
+     0.2,
+     0.05
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Effectif de six hommes ; caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "mortar82",
+   "name": "Mortier de 82 mm BM-37",
+   "shortName": "82 mm",
+   "nation": "SU",
+   "category": "mortar",
+   "targetClass": "infantry",
+   "crew": 5,
+   "group": "Mortiers",
+   "indirect": {
+    "caliber_mm": 82,
+    "maxRange_m": {
+     "value": 3040,
+     "confidence": "B",
+     "source": [
+      "wiki-82bm37"
+     ]
+    },
+    "hePower": {
+     "value": 0.35,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 15,
+     "confidence": "B",
+     "source": [
+      "wiki-82bm37"
+     ],
+     "note": "Cadence maximale 25 à 30 coups/min ; cadence pratique retenue [design]."
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.2,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "wiki-82bm37"
+    ]
+   }
+  },
+  {
+   "id": "mortar120",
+   "name": "Mortier de 120 mm PM-38",
+   "shortName": "120 mm",
+   "nation": "SU",
+   "category": "mortar",
+   "targetClass": "gun",
+   "crew": 6,
+   "group": "Mortiers",
+   "indirect": {
+    "caliber_mm": 120,
+    "maxRange_m": {
+     "value": 5700,
+     "confidence": "C",
+     "note": "Non relevée."
+    },
+    "hePower": {
+     "value": 1.2,
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 8,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "towed",
+    "road_kmh": {
+     "value": 25,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    },
+    "offroad_kmh": {
+     "value": 10,
+     "confidence": "design",
+     "note": "Pièce tractée : vitesse du tracteur ou de l'attelage."
+    }
+   },
+   "reliability": {
+    "value": 0.002,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.25,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Page absente ; caractéristiques non relevées."
+   }
+  },
+  {
+   "id": "engineer_squad_su",
+   "name": "Groupe de sapeurs",
+   "shortName": "Sapeurs",
+   "nation": "SU",
+   "category": "infantrySquad",
+   "targetClass": "infantry",
+   "crew": 9,
+   "group": "Infanterie",
+   "antiPersonnel": {
+    "value": [
+     0.9,
+     0.5,
+     0.15,
+     0,
+     0
+    ],
+    "confidence": "design",
+    "note": "Efficacité contre le personnel et les cibles molles par tranche (indice de jeu, 1 = un groupe d'infanterie à 250 m)."
+   },
+   "antiArmor": {
+    "penetration_mm": {
+     "value": [
+      140,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "C",
+     "note": "Charges et mines : seulement au contact."
+    },
+    "hit": {
+     "value": [
+      0.18,
+      0,
+      0,
+      0,
+      0
+     ],
+     "confidence": "design"
+    },
+    "rof_perMin": {
+     "value": 1,
+     "confidence": "design"
+    }
+   },
+   "mobility": {
+    "class": "foot",
+    "road_kmh": {
+     "value": 5,
+     "confidence": "design",
+     "note": "Marche à pied."
+    },
+    "offroad_kmh": {
+     "value": 4,
+     "confidence": "design",
+     "note": "Marche à pied en terrain libre."
+    }
+   },
+   "reliability": {
+    "value": 0.0,
+    "confidence": "design",
+    "note": "Probabilité de panne par heure de marche (paramètre de jeu)."
+   },
+   "silhouette": {
+    "value": 0.3,
+    "confidence": "design",
+    "note": "Silhouette relative (1 = char moyen) : visibilité et probabilité d'être touché."
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Effectif type de neuf hommes."
+   }
+  }
+ ]
+}

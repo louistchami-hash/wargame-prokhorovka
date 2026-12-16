@@ -1,0 +1,950 @@
+{
+ "$schema": "../../schemas/toe.schema.json",
+ "templates": [
+  {
+   "id": "de-corps-hq",
+   "label": "État-major de corps et unités de corps",
+   "side": "DE",
+   "personnel": 700,
+   "equipment": {
+    "truck_de": 110,
+    "moto_de": 30,
+    "inf_squad_de": 4,
+    "flak20": 4,
+    "ac_light": 2
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-div-hq",
+   "label": "État-major de division SS (escorte, transmissions)",
+   "side": "DE",
+   "personnel": 950,
+   "equipment": {
+    "truck_de": 130,
+    "moto_de": 40,
+    "spw_medium": 4,
+    "ac_light": 4,
+    "inf_squad_de": 6,
+    "hmg_de": 2,
+    "flak20": 4
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-rgt-hq",
+   "label": "État-major de régiment SS et compagnies régimentaires (canons d'infanterie, antichars, DCA, pionniers)",
+   "side": "DE",
+   "personnel": 750,
+   "equipment": {
+    "grille": 6,
+    "leig18": 4,
+    "pak40": 3,
+    "pak38": 3,
+    "flak20_sp": 8,
+    "engineer_squad_de": 9,
+    "inf_squad_de": 3,
+    "hmg_de": 4,
+    "truck_de": 90,
+    "moto_de": 20
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pzgr-bn-mot",
+   "label": "Bataillon de grenadiers blindés SS motorisé",
+   "side": "DE",
+   "personnel": 900,
+   "equipment": {
+    "inf_squad_de": 33,
+    "hmg_de": 12,
+    "mortar81_de": 6,
+    "pak38": 3,
+    "leig18": 2,
+    "truck_de": 80,
+    "moto_de": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pzgr-bn-spw",
+   "label": "Bataillon de grenadiers blindés SS sur semi-chenillés (SPW)",
+   "side": "DE",
+   "personnel": 900,
+   "equipment": {
+    "inf_squad_de": 33,
+    "hmg_de": 12,
+    "mortar81_de": 6,
+    "pak36": 6,
+    "spw_medium": 55,
+    "spw_light": 6,
+    "truck_de": 20
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pz-rgt-hq",
+   "label": "État-major de régiment de chars SS",
+   "side": "DE",
+   "personnel": 220,
+   "equipment": {
+    "pz3_cmd": 3,
+    "pz1": 2,
+    "pz4_ammo": 1,
+    "truck_de": 25,
+    "spw_light": 2
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pz-abt",
+   "label": "Bataillon de chars SS (Panzer-Abteilung)",
+   "side": "DE",
+   "personnel": 650,
+   "equipment": {
+    "pz4_long": 30,
+    "pz4_short": 2,
+    "pz3_long": 25,
+    "pz3_short": 1,
+    "pz3_cmd": 3,
+    "pz3_obs": 2,
+    "pz2": 4,
+    "spw_medium": 4,
+    "truck_de": 60
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-tiger-kp",
+   "label": "Compagnie lourde de chars Tiger",
+   "side": "DE",
+   "personnel": 160,
+   "equipment": {
+    "tiger1": 14,
+    "tiger1_cmd": 1,
+    "truck_de": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-t34-abt",
+   "label": "Unité de T-34 capturés (Das Reich)",
+   "side": "DE",
+   "personnel": 300,
+   "equipment": {
+    "t34_captured": 25,
+    "truck_de": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-stug-abt",
+   "label": "Groupe de canons d'assaut SS",
+   "side": "DE",
+   "personnel": 420,
+   "equipment": {
+    "stug3": 31,
+    "spw_light": 3,
+    "truck_de": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pzjg-abt",
+   "label": "Groupe de chasseurs de chars SS",
+   "side": "DE",
+   "personnel": 500,
+   "equipment": {
+    "marder3": 12,
+    "marder2": 4,
+    "pak40": 9,
+    "pak38": 6,
+    "truck_de": 55
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-aufkl-abt",
+   "label": "Groupe de reconnaissance blindé SS",
+   "side": "DE",
+   "personnel": 950,
+   "equipment": {
+    "ac_light": 18,
+    "ac_heavy": 6,
+    "spw_light": 40,
+    "spw_medium": 8,
+    "inf_squad_de": 18,
+    "hmg_de": 8,
+    "mortar81_de": 4,
+    "pak36": 3,
+    "moto_de": 30,
+    "truck_de": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-pi-bn",
+   "label": "Bataillon de pionniers blindés SS",
+   "side": "DE",
+   "personnel": 900,
+   "equipment": {
+    "engineer_squad_de": 27,
+    "hmg_de": 6,
+    "spw_medium": 10,
+    "pak36": 1,
+    "truck_de": 60
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-art-rgt-hq",
+   "label": "État-major de régiment d'artillerie SS",
+   "side": "DE",
+   "personnel": 300,
+   "equipment": {
+    "pz3_obs": 4,
+    "truck_de": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-art-abt-sp",
+   "label": "Groupe d'artillerie automotrice SS (Wespe, Hummel)",
+   "side": "DE",
+   "personnel": 550,
+   "equipment": {
+    "wespe": 12,
+    "hummel": 6,
+    "pz3_obs": 2,
+    "truck_de": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-art-abt-lefh",
+   "label": "Groupe d'artillerie légère SS (10,5 cm tractés)",
+   "side": "DE",
+   "personnel": 500,
+   "equipment": {
+    "lefh18": 12,
+    "truck_de": 50
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-art-abt-sfh",
+   "label": "Groupe d'artillerie lourde SS (15 cm et 10,5 cm canons)",
+   "side": "DE",
+   "personnel": 600,
+   "equipment": {
+    "sfh18": 12,
+    "k18_105": 4,
+    "truck_de": 60
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-werfer-abt",
+   "label": "Groupe de lance-roquettes SS",
+   "side": "DE",
+   "personnel": 450,
+   "equipment": {
+    "nbw41": 6,
+    "nbw42": 6,
+    "truck_de": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-ss-flak-abt",
+   "label": "Groupe de DCA SS",
+   "side": "DE",
+   "personnel": 750,
+   "equipment": {
+    "flak88": 12,
+    "flak20": 18,
+    "flak20_sp": 18,
+    "flak37_sp": 9,
+    "truck_de": 70
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-werfer-abt",
+   "label": "Groupe de lance-roquettes (Heer)",
+   "side": "DE",
+   "personnel": 450,
+   "equipment": {
+    "nbw41": 18,
+    "truck_de": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-div-hq",
+   "label": "État-major de division d'infanterie",
+   "side": "DE",
+   "personnel": 600,
+   "equipment": {
+    "truck_de": 40,
+    "moto_de": 15,
+    "inf_squad_de": 6
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-rgt-hq",
+   "label": "État-major de régiment de grenadiers et compagnies régimentaires",
+   "side": "DE",
+   "personnel": 450,
+   "equipment": {
+    "leig18": 6,
+    "sig33": 2,
+    "pak38": 3,
+    "inf_squad_de": 3,
+    "truck_de": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-bn",
+   "label": "Bataillon de grenadiers (infanterie hippomobile)",
+   "side": "DE",
+   "personnel": 700,
+   "equipment": {
+    "inf_squad_de": 27,
+    "hmg_de": 8,
+    "mortar81_de": 6,
+    "truck_de": 4
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-art-abt-lefh",
+   "label": "Groupe d'artillerie légère hippomobile",
+   "side": "DE",
+   "personnel": 450,
+   "equipment": {
+    "lefh18": 12,
+    "truck_de": 6
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-art-abt-sfh",
+   "label": "Groupe d'artillerie lourde hippomobile",
+   "side": "DE",
+   "personnel": 500,
+   "equipment": {
+    "sfh18": 9,
+    "truck_de": 8
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-pzjg-abt",
+   "label": "Groupe antichar de division d'infanterie",
+   "side": "DE",
+   "personnel": 400,
+   "equipment": {
+    "pak40": 9,
+    "pak38": 6,
+    "flak20": 6,
+    "truck_de": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-pi-bn",
+   "label": "Bataillon de pionniers de division d'infanterie",
+   "side": "DE",
+   "personnel": 500,
+   "equipment": {
+    "engineer_squad_de": 18,
+    "hmg_de": 3,
+    "truck_de": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "de-inf-fus-bn",
+   "label": "Bataillon de fusiliers (reconnaissance) de division d'infanterie",
+   "side": "DE",
+   "personnel": 600,
+   "equipment": {
+    "inf_squad_de": 20,
+    "hmg_de": 6,
+    "mortar81_de": 4,
+    "pak38": 2,
+    "moto_de": 20,
+    "truck_de": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-army-hq",
+   "label": "État-major d'armée (poste de commandement avancé)",
+   "side": "SU",
+   "personnel": 400,
+   "equipment": {
+    "truck_su": 40,
+    "ba64": 4,
+    "inf_squad_su": 6
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tk-hq",
+   "label": "État-major de corps blindé ou mécanisé",
+   "side": "SU",
+   "personnel": 350,
+   "equipment": {
+    "truck_su": 50,
+    "ba64": 4,
+    "inf_squad_su": 4
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tbr-hq",
+   "label": "État-major de brigade blindée et éléments de brigade (antichar, DCA, mortiers, reconnaissance)",
+   "side": "SU",
+   "personnel": 300,
+   "equipment": {
+    "at45": 4,
+    "aa37_su": 3,
+    "mortar82": 6,
+    "ba64": 2,
+    "truck_su": 100
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tank-bn-t34",
+   "label": "Bataillon de chars T-34",
+   "side": "SU",
+   "personnel": 150,
+   "equipment": {
+    "t34": 32,
+    "truck_su": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tank-bn-t70",
+   "label": "Bataillon de chars T-70",
+   "side": "SU",
+   "personnel": 110,
+   "equipment": {
+    "t70": 21,
+    "truck_su": 8
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-mspb",
+   "label": "Bataillon de fusiliers motorisés de brigade blindée",
+   "side": "SU",
+   "personnel": 420,
+   "equipment": {
+    "inf_squad_su": 27,
+    "hmg_su": 6,
+    "ptrd": 18,
+    "mortar82": 6,
+    "truck_su": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-msbr-hq",
+   "label": "État-major de brigade de fusiliers motorisés (reconnaissance, transmissions)",
+   "side": "SU",
+   "personnel": 450,
+   "equipment": {
+    "ba64": 17,
+    "truck_su": 80,
+    "inf_squad_su": 6
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-motrifle-bn",
+   "label": "Bataillon de fusiliers motorisés",
+   "side": "SU",
+   "personnel": 650,
+   "equipment": {
+    "inf_squad_su": 36,
+    "hmg_su": 9,
+    "ptrd": 18,
+    "mortar82": 9,
+    "at45": 2,
+    "truck_su": 60
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-msbr-art-bn",
+   "label": "Groupe d'artillerie de brigade (76 mm)",
+   "side": "SU",
+   "personnel": 250,
+   "equipment": {
+    "zis3": 12,
+    "truck_su": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-msbr-at-bn",
+   "label": "Bataillon antichar de brigade (45 mm)",
+   "side": "SU",
+   "personnel": 220,
+   "equipment": {
+    "at45": 12,
+    "ptrd": 12,
+    "truck_su": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-msbr-mortar-bn",
+   "label": "Bataillon de mortiers de brigade",
+   "side": "SU",
+   "personnel": 220,
+   "equipment": {
+    "mortar120": 6,
+    "mortar82": 9,
+    "truck_su": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tank-rgt-heavy",
+   "label": "Régiment de chars lourds de la Garde (Churchill)",
+   "side": "SU",
+   "personnel": 215,
+   "equipment": {
+    "churchill": 21,
+    "truck_su": 20
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-tank-rgt-mech",
+   "label": "Régiment de chars de brigade mécanisée",
+   "side": "SU",
+   "personnel": 260,
+   "equipment": {
+    "t34": 32,
+    "t70": 7,
+    "truck_su": 20
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-sap-mixed",
+   "label": "Régiment d'artillerie automotrice mixte (SU-122, SU-76)",
+   "side": "SU",
+   "personnel": 300,
+   "equipment": {
+    "su122": 12,
+    "su76": 9,
+    "truck_su": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-sap-heavy",
+   "label": "Régiment d'artillerie automotrice lourde (SU-152)",
+   "side": "SU",
+   "personnel": 240,
+   "equipment": {
+    "su152": 12,
+    "truck_su": 25
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-mortar-rgt",
+   "label": "Régiment de mortiers de 120 mm",
+   "side": "SU",
+   "personnel": 600,
+   "equipment": {
+    "mortar120": 36,
+    "truck_su": 69
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-iptap",
+   "label": "Régiment d'artillerie antichar (76 mm et 45 mm)",
+   "side": "SU",
+   "personnel": 400,
+   "equipment": {
+    "zis3": 12,
+    "at45": 8,
+    "truck_su": 37
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-iptap-57",
+   "label": "Régiment d'artillerie antichar de 57 mm",
+   "side": "SU",
+   "personnel": 400,
+   "equipment": {
+    "at57": 20,
+    "truck_su": 35
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-gv-minp",
+   "label": "Régiment de mortiers de la Garde (lance-roquettes BM-13)",
+   "side": "SU",
+   "personnel": 600,
+   "equipment": {
+    "bm13": 24,
+    "truck_su": 60
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-aa-rgt",
+   "label": "Régiment d'artillerie antiaérienne",
+   "side": "SU",
+   "personnel": 400,
+   "equipment": {
+    "aa37_su": 16,
+    "truck_su": 30
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-moto-bn",
+   "label": "Bataillon de motocyclistes",
+   "side": "SU",
+   "personnel": 350,
+   "equipment": {
+    "ba64": 10,
+    "moto_su": 72,
+    "mortar82": 4,
+    "inf_squad_su": 12,
+    "truck_su": 13
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-armored-bn",
+   "label": "Bataillon blindé de reconnaissance",
+   "side": "SU",
+   "personnel": 150,
+   "equipment": {
+    "t70": 7,
+    "ba10": 12,
+    "ba64": 10,
+    "truck_su": 12
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-signals-bn",
+   "label": "Bataillon de transmissions de corps",
+   "side": "SU",
+   "personnel": 250,
+   "equipment": {
+    "t34": 3,
+    "ba64": 10,
+    "truck_su": 74
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-sapper-bn",
+   "label": "Bataillon de sapeurs",
+   "side": "SU",
+   "personnel": 400,
+   "equipment": {
+    "engineer_squad_su": 27,
+    "truck_su": 31
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-recon-det",
+   "label": "Détachement de reconnaissance de corps",
+   "side": "SU",
+   "personnel": 200,
+   "equipment": {
+    "ba64": 8,
+    "moto_su": 30,
+    "inf_squad_su": 6,
+    "truck_su": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-div-hq",
+   "label": "État-major de division de fusiliers (reconnaissance, transmissions)",
+   "side": "SU",
+   "personnel": 700,
+   "equipment": {
+    "inf_squad_su": 9,
+    "truck_su": 40
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-rifle-rgt-hq",
+   "label": "État-major de régiment de fusiliers et compagnies régimentaires (canons, antichars, mortiers lourds, pistolets-mitrailleurs)",
+   "side": "SU",
+   "personnel": 600,
+   "equipment": {
+    "regt76": 4,
+    "at45": 6,
+    "mortar120": 6,
+    "inf_squad_su": 9,
+    "ptrd": 9,
+    "truck_su": 15
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-rifle-bn",
+   "label": "Bataillon de fusiliers",
+   "side": "SU",
+   "personnel": 680,
+   "equipment": {
+    "inf_squad_su": 36,
+    "hmg_su": 12,
+    "ptrd": 16,
+    "mortar82": 9,
+    "at45": 2
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-art-bn-76",
+   "label": "Groupe d'artillerie divisionnaire (76 mm)",
+   "side": "SU",
+   "personnel": 300,
+   "equipment": {
+    "zis3": 12,
+    "truck_su": 10
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-art-bn-122",
+   "label": "Groupe d'artillerie divisionnaire (122 mm)",
+   "side": "SU",
+   "personnel": 350,
+   "equipment": {
+    "m30": 12,
+    "truck_su": 15
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-at-bn-div",
+   "label": "Bataillon antichar divisionnaire (45 mm)",
+   "side": "SU",
+   "personnel": 250,
+   "equipment": {
+    "at45": 12,
+    "truck_su": 12
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  },
+  {
+   "id": "su-sapper-bn-div",
+   "label": "Bataillon de sapeurs divisionnaire",
+   "side": "SU",
+   "personnel": 350,
+   "equipment": {
+    "engineer_squad_su": 24,
+    "truck_su": 8
+   },
+   "prov": {
+    "confidence": "C",
+    "note": "Organigramme théorique simplifié (ordres de grandeur 1943), non sourcé : sert de clé de répartition et à compléter ce que les inventaires ne disent pas."
+   }
+  }
+ ]
+}

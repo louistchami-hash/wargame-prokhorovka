@@ -22,6 +22,8 @@ export const OobPatch = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("setEquipment"), unit: UnitId, equipment: EquipmentId, operational: z.number().int().nonnegative() }),
   z.strictObject({ op: z.literal("removeUnit"), unit: UnitId }),
   z.strictObject({ op: z.literal("addUnit"), unit: UnitId, def: UnitDef, state: UnitState.partial().optional() }),
+  /** Remplace une ligne d'inventoire constaté (choix entre sources divergentes). */
+  z.strictObject({ op: z.literal("setInventory"), unit: UnitId, equipment: EquipmentId, value: z.number().int().nonnegative() }),
 ]);
 export type OobPatch = z.infer<typeof OobPatch>;
 
@@ -147,6 +149,9 @@ export const SideConfig = z.strictObject({
   withdrawals: z.array(z.strictObject({ unit: UnitId, at: Condition, prov: Provenance })),
   /** Fichier du plan d'IA (ai-plan.de.json, ai-plan.su.json). */
   aiPlan: z.string(),
+  /** État moral et physique de départ (0..100), par défaut pour le camp puis par division. */
+  conditionDefault: z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance }).optional(),
+  conditionByDivision: z.record(UnitId, z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance })).optional(),
   /** Usure des effectifs par défaut du camp (décision Q9) ; surchargée par division. */
   attritionDefault: sourced(z.number().min(0).max(1)).optional(),
   attritionByDivision: z.record(UnitId, sourced(z.number().min(0).max(1))).optional(),

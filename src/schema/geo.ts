@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { Provenance, SideId, UnitId, Vec2 } from "./common";
 import { CrossingType, LinearTypeEffects, NamedPlace, TerrainTypeEffects } from "./terrain";
+import { Posture } from "./units";
 
 /** Position GeoJSON [longitude, latitude]. */
 const Position = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
@@ -82,7 +83,7 @@ export const DeploymentGeoJson = z.strictObject({
   description: z.string().optional(),
   features: z.array(z.strictObject({
     type: z.literal("Feature"),
-    properties: z.strictObject({ unit: UnitId, role: z.literal("hq"), prov: Provenance }),
+    properties: z.strictObject({ unit: UnitId, role: z.literal("hq"), posture: Posture.optional(), prov: Provenance }),
     geometry: PointGeom,
   })),
 }).superRefine((fc, ctx) => {
@@ -97,7 +98,7 @@ export type DeploymentGeoJson = z.infer<typeof DeploymentGeoJson>;
 
 /** Déploiement cuit, en mètres locaux. */
 export const DeploymentBaked = z.strictObject({
-  placements: z.array(z.strictObject({ unit: UnitId, role: z.literal("hq"), pos: Vec2, prov: Provenance })),
+  placements: z.array(z.strictObject({ unit: UnitId, role: z.literal("hq"), pos: Vec2, posture: Posture.optional(), prov: Provenance })),
   meta: z.strictObject({ sourcesHash: z.string(), generator: z.string() }),
 });
 export type DeploymentBaked = z.infer<typeof DeploymentBaked>;

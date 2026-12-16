@@ -1,135 +1,2391 @@
 {
-  "$schema": "../../../schemas/oob.schema.json",
-  "side": "DE",
-  "defs": [
-    {
-      "id": "de.2sspzk",
-      "name": "IIe Corps blindé SS (II. SS-Panzerkorps)",
-      "shortName": "II. SS-PzK",
-      "side": "DE",
-      "designation": "corps",
-      "sizeSymbol": "XXX",
-      "level": 1,
-      "branch": "panzer",
-      "motorized": true,
-      "originalParentId": null,
-      "isHQ": false,
-      "commander": {
-        "name": "Paul Hausser",
-        "rank": "SS-Obergruppenführer",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d",
-            "wiki-kursk-oob"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "de.lssah",
-      "name": "1re Division de grenadiers blindés SS « Leibstandarte SS Adolf Hitler »",
-      "shortName": "LSSAH",
-      "side": "DE",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "panzergrenadier",
-      "motorized": true,
-      "originalParentId": "de.2sspzk",
-      "isHQ": false,
-      "commander": {
-        "name": "Theodor Wisch",
-        "rank": "SS-Brigadeführer",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "de.dasreich",
-      "name": "2e Division de grenadiers blindés SS « Das Reich »",
-      "shortName": "Das Reich",
-      "side": "DE",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "panzergrenadier",
-      "motorized": true,
-      "originalParentId": "de.2sspzk",
-      "isHQ": false,
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "de.totenkopf",
-      "name": "3e Division de grenadiers blindés SS « Totenkopf »",
-      "shortName": "Totenkopf",
-      "side": "DE",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "panzergrenadier",
-      "motorized": true,
-      "originalParentId": "de.2sspzk",
-      "isHQ": false,
-      "commander": {
-        "name": "Hermann Priess",
-        "rank": "SS-Brigadeführer",
-        "prov": {
-          "confidence": "B",
-          "source": [
-            "prompt-partie-d"
-          ]
-        }
-      },
-      "prov": {
-        "confidence": "B",
-        "source": [
-          "prompt-partie-d"
-        ]
-      }
-    },
-    {
-      "id": "de.167id",
-      "name": "167e Division d'infanterie (éléments)",
-      "shortName": "167. ID",
-      "side": "DE",
-      "designation": "division",
-      "sizeSymbol": "XX",
-      "level": 2,
-      "branch": "infantry",
-      "motorized": false,
-      "originalParentId": "de.2sspzk",
-      "isHQ": false,
-      "prov": {
-        "confidence": "C",
-        "source": [
-          "prompt-partie-d",
-          "wiki-kursk-oob"
-        ],
-        "note": "Éléments à droite de Das Reich, dont elle reprend une partie du secteur le 12/07 (D §3). Rattachée au XLVIIIe Corps blindé au 5/07 (Wikipédia) : rattachement au IIe Corps blindé SS le 12/07 à vérifier au jalon 2."
-      }
+ "$schema": "../../../schemas/oob.schema.json",
+ "side": "DE",
+ "defs": [
+  {
+   "id": "de.2sspzk",
+   "name": "IIe Corps blindé SS (II. SS-Panzerkorps)",
+   "shortName": "II. SS-PzK",
+   "side": "DE",
+   "designation": "corps",
+   "sizeSymbol": "XXX",
+   "level": 1,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": null,
+   "isHQ": false,
+   "commander": {
+    "name": "Paul Hausser",
+    "rank": "SS-Obergruppenführer",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d",
+      "wiki-kursk-oob"
+     ]
     }
-  ],
-  "initial": []
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ]
+   }
+  },
+  {
+   "id": "de.2sspzk.qg",
+   "name": "QG — II. SS-PzK",
+   "shortName": "QG II. SS-PzK",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.2sspzk",
+   "isHQ": true,
+   "hqOf": "de.2sspzk",
+   "toeRef": "de-corps-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.2sspzk.werfer",
+   "name": "Régiment de lance-roquettes du corps (désignation à vérifier)",
+   "shortName": "Werfer-Rgt",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.2sspzk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Artillerie de corps hors division (décision Q8) : aucun chiffre trouvé dans les sources consultées. Un régiment de Nebelwerfer à deux groupes, modélisé en C."
+   }
+  },
+  {
+   "id": "de.2sspzk.werfer.i",
+   "name": "Ier groupe du régiment de lance-roquettes",
+   "shortName": "I./Werfer",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.2sspzk.werfer",
+   "isHQ": false,
+   "toeRef": "de-werfer-abt",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.2sspzk.werfer.ii",
+   "name": "IIe groupe du régiment de lance-roquettes",
+   "shortName": "II./Werfer",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.2sspzk.werfer",
+   "isHQ": false,
+   "toeRef": "de-werfer-abt",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.lssah",
+   "name": "1re Division de grenadiers blindés SS « Leibstandarte SS Adolf Hitler »",
+   "shortName": "LSSAH",
+   "side": "DE",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.2sspzk",
+   "isHQ": false,
+   "commander": {
+    "name": "Theodor Wisch",
+    "rank": "SS-Brigadeführer",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Au centre du dispositif, entre la Psel et la voie ferrée (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.qg",
+   "name": "QG — LSSAH",
+   "shortName": "QG LSSAH",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": true,
+   "hqOf": "de.lssah",
+   "toeRef": "de-ss-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr1",
+   "name": "1e Régiment de grenadiers blindés SS",
+   "shortName": "SS-PzGR 1",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr1.qg",
+   "name": "QG — SS-PzGR 1",
+   "shortName": "QG SS-PzGR 1",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr1",
+   "isHQ": true,
+   "hqOf": "de.lssah.pzgr1",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr1.i",
+   "name": "Ier bataillon du 1e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 1",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr1",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr1.ii",
+   "name": "IIe bataillon du 1e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 1",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr1",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr1.iii",
+   "name": "IIIe bataillon du 1e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 1",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr1",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr2",
+   "name": "2e Régiment de grenadiers blindés SS",
+   "shortName": "SS-PzGR 2",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr2.qg",
+   "name": "QG — SS-PzGR 2",
+   "shortName": "QG SS-PzGR 2",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr2",
+   "isHQ": true,
+   "hqOf": "de.lssah.pzgr2",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr2.i",
+   "name": "Ier bataillon du 2e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr2",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr2.ii",
+   "name": "IIe bataillon du 2e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr2",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzgr2.iii",
+   "name": "IIIe bataillon du 2e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzgr2",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-spw",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Bataillon sur semi-chenillés (SPW) [B]."
+   }
+  },
+  {
+   "id": "de.lssah.pzr1",
+   "name": "1er Régiment de chars SS",
+   "shortName": "SS-Pz.Rgt 1",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Un seul bataillon de chars présent (II. Abteilung), le I. étant en Allemagne ; compagnie lourde de Tiger (D §3.2)."
+   }
+  },
+  {
+   "id": "de.lssah.pzr1.qg",
+   "name": "QG — SS-Pz.Rgt 1",
+   "shortName": "QG SS-Pz.Rgt 1",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzr1",
+   "isHQ": true,
+   "hqOf": "de.lssah.pzr1",
+   "toeRef": "de-ss-pz-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.lssah.pzr1.ii",
+   "name": "IIe bataillon du 1er Régiment de chars SS (II./SS-Pz.Rgt 1)",
+   "shortName": "II./SS-Pz.Rgt 1",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzr1",
+   "isHQ": false,
+   "toeRef": "de-ss-pz-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-lssah-pzrgt-org"
+    ],
+    "note": "Organisation débattue : trois ou quatre compagnies moyennes, ou un bataillon de remplacement en plus (Dupuy). Modélisé avec quatre compagnies (D §3.2) [C]."
+   },
+   "companies": [
+    {
+     "id": "stab",
+     "name": "État-major du bataillon",
+     "equipment": {
+      "pz4_long": 2
+     },
+     "prov": {
+      "confidence": "C",
+      "source": [
+       "prompt-partie-d"
+      ],
+      "note": "Répartition des 47 Pz IV entre quatre compagnies et l'état-major (décision I7)."
+     }
+    },
+    {
+     "id": "5",
+     "name": "5e compagnie",
+     "equipment": {
+      "pz4_long": 13
+     },
+     "prov": {
+      "confidence": "C",
+      "source": [
+       "prompt-partie-d"
+      ],
+      "note": "Décision I7."
+     }
+    },
+    {
+     "id": "6",
+     "name": "6e compagnie (Rudolf von Ribbentrop)",
+     "equipment": {
+      "pz4_long": 7
+     },
+     "prov": {
+      "confidence": "A",
+      "source": [
+       "prompt-partie-d",
+       "whn-ribbentrop"
+      ],
+      "note": "7 Pz IV le matin du 12 (D §3.2)."
+     }
+    },
+    {
+     "id": "7",
+     "name": "7e compagnie",
+     "equipment": {
+      "pz4_long": 13
+     },
+     "prov": {
+      "confidence": "C",
+      "source": [
+       "prompt-partie-d"
+      ],
+      "note": "Décision I7."
+     }
+    },
+    {
+     "id": "8",
+     "name": "8e compagnie",
+     "equipment": {
+      "pz4_long": 12
+     },
+     "prov": {
+      "confidence": "C",
+      "source": [
+       "prompt-partie-d"
+      ],
+      "note": "Existence débattue (Dupuy) ; décision I7."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de.lssah.pzr1.13",
+   "name": "13e compagnie (lourde) du 1er Régiment de chars SS — Tiger",
+   "shortName": "13.(s)/SS-Pz.Rgt 1",
+   "side": "DE",
+   "designation": "company",
+   "sizeSymbol": "I",
+   "level": 4,
+   "branch": "heavyTank",
+   "motorized": true,
+   "originalParentId": "de.lssah.pzr1",
+   "isHQ": false,
+   "toeRef": "de-ss-tiger-kp",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-xviii-opponents"
+    ]
+   }
+  },
+  {
+   "id": "de.lssah.aa1",
+   "name": "1er Groupe de reconnaissance blindé SS",
+   "shortName": "SS-Pz.AA 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "toeRef": "de-ss-aufkl-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.stug1",
+   "name": "1er Groupe de canons d'assaut SS",
+   "shortName": "SS-StuG.Abt 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "assaultGun",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "toeRef": "de-ss-stug-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.pzjg1",
+   "name": "1er Groupe de chasseurs de chars SS",
+   "shortName": "SS-Pz.Jg.Abt 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "toeRef": "de-ss-pzjg-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.flak1",
+   "name": "1er Groupe de DCA SS",
+   "shortName": "SS-Flak-Abt 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antiair",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "toeRef": "de-ss-flak-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.pi1",
+   "name": "1er Bataillon de pionniers blindés SS",
+   "shortName": "SS-Pz.Pi.Btl 1",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "toeRef": "de-ss-pi-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.ar1",
+   "name": "1er Régiment d'artillerie blindée SS",
+   "shortName": "SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.lssah",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.lssah.ar1.qg",
+   "name": "QG — SS-Pz.AR 1",
+   "shortName": "QG SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.lssah.ar1",
+   "isHQ": true,
+   "hqOf": "de.lssah.ar1",
+   "toeRef": "de-ss-art-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.lssah.ar1.i",
+   "name": "Groupe automoteur (I.) du 1er Régiment d'artillerie SS",
+   "shortName": "I./SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "de.lssah.ar1",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sp",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.lssah.ar1.ii",
+   "name": "Groupe léger (II.) du 1er Régiment d'artillerie SS",
+   "shortName": "II./SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.lssah.ar1",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-lefh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.lssah.ar1.iii",
+   "name": "Groupe lourd (III.) du 1er Régiment d'artillerie SS",
+   "shortName": "III./SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.lssah.ar1",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sfh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.lssah.ar1.iv",
+   "name": "Groupe lance-roquettes (IV.) du 1er Régiment d'artillerie SS",
+   "shortName": "IV./SS-Pz.AR 1",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.lssah.ar1",
+   "isHQ": false,
+   "toeRef": "de-ss-werfer-abt",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.dasreich",
+   "name": "2e Division de grenadiers blindés SS « Das Reich »",
+   "shortName": "Das Reich",
+   "side": "DE",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.2sspzk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "À droite (au sud) de la LSSAH ; avance peu le 12 (D §3.3)."
+   }
+  },
+  {
+   "id": "de.dasreich.qg",
+   "name": "QG — Das Reich",
+   "shortName": "QG Das Reich",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": true,
+   "hqOf": "de.dasreich",
+   "toeRef": "de-ss-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr3",
+   "name": "3e Régiment de grenadiers blindés SS « Deutschland »",
+   "shortName": "SS-PzGR 3",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr3.qg",
+   "name": "QG — SS-PzGR 3",
+   "shortName": "QG SS-PzGR 3",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr3",
+   "isHQ": true,
+   "hqOf": "de.dasreich.pzgr3",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr3.i",
+   "name": "Ier bataillon du 3e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr3",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr3.ii",
+   "name": "IIe bataillon du 3e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr3",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr3.iii",
+   "name": "IIIe bataillon du 3e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr3",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-spw",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Bataillon sur semi-chenillés (SPW) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr4",
+   "name": "4e Régiment de grenadiers blindés SS « Der Führer »",
+   "shortName": "SS-PzGR 4",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr4.qg",
+   "name": "QG — SS-PzGR 4",
+   "shortName": "QG SS-PzGR 4",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr4",
+   "isHQ": true,
+   "hqOf": "de.dasreich.pzgr4",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr4.i",
+   "name": "Ier bataillon du 4e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 4",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr4",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr4.ii",
+   "name": "IIe bataillon du 4e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 4",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr4",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzgr4.iii",
+   "name": "IIIe bataillon du 4e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 4",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzgr4",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.dasreich.pzr2",
+   "name": "2e Régiment de chars SS",
+   "shortName": "SS-Pz.Rgt 2",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Un bataillon de chars allemands, une compagnie de Tiger et une unité de T-34 capturés (D §3.3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pzr2.qg",
+   "name": "QG — SS-Pz.Rgt 2",
+   "shortName": "QG SS-Pz.Rgt 2",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzr2",
+   "isHQ": true,
+   "hqOf": "de.dasreich.pzr2",
+   "toeRef": "de-ss-pz-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.dasreich.pzr2.ii",
+   "name": "Bataillon de chars allemands du 2e Régiment de chars SS",
+   "shortName": "II./SS-Pz.Rgt 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzr2",
+   "isHQ": false,
+   "toeRef": "de-ss-pz-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "de.dasreich.pzr2.8",
+   "name": "Compagnie lourde (Tiger) du 2e Régiment de chars SS",
+   "shortName": "8.(s)/SS-Pz.Rgt 2",
+   "side": "DE",
+   "designation": "company",
+   "sizeSymbol": "I",
+   "level": 4,
+   "branch": "heavyTank",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzr2",
+   "isHQ": false,
+   "toeRef": "de-ss-tiger-kp",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Un seul Tiger opérationnel le 11 au soir (D §3.3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pzr2.t34",
+   "name": "Unité de T-34 capturés du 2e Régiment de chars SS",
+   "shortName": "T-34/SS-Pz.Rgt 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "tank",
+   "motorized": true,
+   "originalParentId": "de.dasreich.pzr2",
+   "isHQ": false,
+   "toeRef": "de-ss-t34-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Autorisée dès mai 1943 (D §3.3)."
+   }
+  },
+  {
+   "id": "de.dasreich.aa2",
+   "name": "2e Groupe de reconnaissance blindé SS",
+   "shortName": "SS-Pz.AA 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "toeRef": "de-ss-aufkl-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.stug2",
+   "name": "2e Groupe de canons d'assaut SS",
+   "shortName": "SS-StuG.Abt 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "assaultGun",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "toeRef": "de-ss-stug-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pzjg2",
+   "name": "2e Groupe de chasseurs de chars SS",
+   "shortName": "SS-Pz.Jg.Abt 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "toeRef": "de-ss-pzjg-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.flak2",
+   "name": "2e Groupe de DCA SS",
+   "shortName": "SS-Flak-Abt 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antiair",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "toeRef": "de-ss-flak-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.pi2",
+   "name": "2e Bataillon de pionniers blindés SS",
+   "shortName": "SS-Pz.Pi.Btl 2",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "toeRef": "de-ss-pi-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2",
+   "name": "2e Régiment d'artillerie blindée SS",
+   "shortName": "SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.dasreich",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2.qg",
+   "name": "QG — SS-Pz.AR 2",
+   "shortName": "QG SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.dasreich.ar2",
+   "isHQ": true,
+   "hqOf": "de.dasreich.ar2",
+   "toeRef": "de-ss-art-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2.i",
+   "name": "Groupe automoteur (I.) du 2e Régiment d'artillerie SS",
+   "shortName": "I./SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "de.dasreich.ar2",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sp",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2.ii",
+   "name": "Groupe léger (II.) du 2e Régiment d'artillerie SS",
+   "shortName": "II./SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.dasreich.ar2",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-lefh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2.iii",
+   "name": "Groupe lourd (III.) du 2e Régiment d'artillerie SS",
+   "shortName": "III./SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.dasreich.ar2",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sfh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.dasreich.ar2.iv",
+   "name": "Groupe lance-roquettes (IV.) du 2e Régiment d'artillerie SS",
+   "shortName": "IV./SS-Pz.AR 2",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.dasreich.ar2",
+   "isHQ": false,
+   "toeRef": "de-ss-werfer-abt",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.totenkopf",
+   "name": "3e Division de grenadiers blindés SS « Totenkopf »",
+   "shortName": "Totenkopf",
+   "side": "DE",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.2sspzk",
+   "isHQ": false,
+   "commander": {
+    "name": "Hermann Priess",
+    "rank": "SS-Brigadeführer",
+    "prov": {
+     "confidence": "B",
+     "source": [
+      "prompt-partie-d"
+     ]
+    }
+   },
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "À gauche, tête de pont au nord de la Psel (D §3.4)."
+   }
+  },
+  {
+   "id": "de.totenkopf.qg",
+   "name": "QG — Totenkopf",
+   "shortName": "QG Totenkopf",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": true,
+   "hqOf": "de.totenkopf",
+   "toeRef": "de-ss-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr5",
+   "name": "5e Régiment de grenadiers blindés SS « Thule »",
+   "shortName": "SS-PzGR 5",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr5.qg",
+   "name": "QG — SS-PzGR 5",
+   "shortName": "QG SS-PzGR 5",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr5",
+   "isHQ": true,
+   "hqOf": "de.totenkopf.pzgr5",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr5.i",
+   "name": "Ier bataillon du 5e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 5",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr5",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr5.ii",
+   "name": "IIe bataillon du 5e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 5",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr5",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr5.iii",
+   "name": "IIIe bataillon du 5e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 5",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr5",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-spw",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Bataillon sur semi-chenillés (SPW) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr6",
+   "name": "6e Régiment de grenadiers blindés SS « Theodor Eicke »",
+   "shortName": "SS-PzGR 6",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzergrenadier",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr6.qg",
+   "name": "QG — SS-PzGR 6",
+   "shortName": "QG SS-PzGR 6",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr6",
+   "isHQ": true,
+   "hqOf": "de.totenkopf.pzgr6",
+   "toeRef": "de-ss-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr6.i",
+   "name": "Ier bataillon du 6e Régiment de grenadiers blindés SS",
+   "shortName": "I./SS-PzGR 6",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr6",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr6.ii",
+   "name": "IIe bataillon du 6e Régiment de grenadiers blindés SS",
+   "shortName": "II./SS-PzGR 6",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr6",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzgr6.iii",
+   "name": "IIIe bataillon du 6e Régiment de grenadiers blindés SS",
+   "shortName": "III./SS-PzGR 6",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "motorRifle",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzgr6",
+   "isHQ": false,
+   "toeRef": "de-ss-pzgr-bn-mot",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Trois bataillons par régiment (Dupuy) [B]."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzr3",
+   "name": "3e Régiment de chars SS",
+   "shortName": "SS-Pz.Rgt 3",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Deux bataillons (I. et II.), chacun de deux compagnies moyennes et une légère, et une compagnie de Tiger (D §3.4)."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzr3.qg",
+   "name": "QG — SS-Pz.Rgt 3",
+   "shortName": "QG SS-Pz.Rgt 3",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzr3",
+   "isHQ": true,
+   "hqOf": "de.totenkopf.pzr3",
+   "toeRef": "de-ss-pz-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzr3.i",
+   "name": "Ier bataillon du 3e Régiment de chars SS",
+   "shortName": "I./SS-Pz.Rgt 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzr3",
+   "isHQ": false,
+   "toeRef": "de-ss-pz-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "de.totenkopf.pzr3.ii",
+   "name": "IIe bataillon du 3e Régiment de chars SS",
+   "shortName": "II./SS-Pz.Rgt 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "panzer",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzr3",
+   "isHQ": false,
+   "toeRef": "de-ss-pz-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ]
+   }
+  },
+  {
+   "id": "de.totenkopf.pzr3.9",
+   "name": "Compagnie lourde (Tiger) du 3e Régiment de chars SS",
+   "shortName": "s.Kp/SS-Pz.Rgt 3",
+   "side": "DE",
+   "designation": "company",
+   "sizeSymbol": "I",
+   "level": 4,
+   "branch": "heavyTank",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.pzr3",
+   "isHQ": false,
+   "toeRef": "de-ss-tiger-kp",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-tank-losses-1213"
+    ]
+   }
+  },
+  {
+   "id": "de.totenkopf.aa3",
+   "name": "3e Groupe de reconnaissance blindé SS",
+   "shortName": "SS-Pz.AA 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "toeRef": "de-ss-aufkl-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.stug3",
+   "name": "3e Groupe de canons d'assaut SS",
+   "shortName": "SS-StuG.Abt 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "assaultGun",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "toeRef": "de-ss-stug-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.pzjg3",
+   "name": "3e Groupe de chasseurs de chars SS",
+   "shortName": "SS-Pz.Jg.Abt 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "toeRef": "de-ss-pzjg-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.flak3",
+   "name": "3e Groupe de DCA SS",
+   "shortName": "SS-Flak-Abt 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antiair",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "toeRef": "de-ss-flak-abt",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.pi3",
+   "name": "3e Bataillon de pionniers blindés SS",
+   "shortName": "SS-Pz.Pi.Btl 3",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "toeRef": "de-ss-pi-bn",
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3",
+   "name": "3e Régiment d'artillerie blindée SS",
+   "shortName": "SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.totenkopf",
+   "isHQ": false,
+   "prov": {
+    "confidence": "B",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Unité organique de la division (D §3)."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3.qg",
+   "name": "QG — SS-Pz.AR 3",
+   "shortName": "QG SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.ar3",
+   "isHQ": true,
+   "hqOf": "de.totenkopf.ar3",
+   "toeRef": "de-ss-art-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3.i",
+   "name": "Groupe automoteur (I.) du 3e Régiment d'artillerie SS",
+   "shortName": "I./SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "spArtillery",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.ar3",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sp",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3.ii",
+   "name": "Groupe léger (II.) du 3e Régiment d'artillerie SS",
+   "shortName": "II./SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.ar3",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-lefh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3.iii",
+   "name": "Groupe lourd (III.) du 3e Régiment d'artillerie SS",
+   "shortName": "III./SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.ar3",
+   "isHQ": false,
+   "toeRef": "de-ss-art-abt-sfh",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.totenkopf.ar3.iv",
+   "name": "Groupe lance-roquettes (IV.) du 3e Régiment d'artillerie SS",
+   "shortName": "IV./SS-Pz.AR 3",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "rocketArtillery",
+   "motorized": true,
+   "originalParentId": "de.totenkopf.ar3",
+   "isHQ": false,
+   "toeRef": "de-ss-werfer-abt",
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Répartition de l'artillerie en quatre groupes estimée d'après l'inventaire (automoteurs, 10,5 cm, 15 cm, lance-roquettes)."
+   }
+  },
+  {
+   "id": "de.167id",
+   "name": "167e Division d'infanterie (éléments)",
+   "shortName": "167. ID",
+   "side": "DE",
+   "designation": "division",
+   "sizeSymbol": "XX",
+   "level": 2,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.2sspzk",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d",
+     "wiki-kursk-oob"
+    ],
+    "note": "Éléments à droite de Das Reich, dont elle reprend une partie du secteur le 12/07 (D §3). Rattachée au XLVIIIe Corps blindé au 5/07 (Wikipédia) : rattachement au IIe Corps blindé SS gardé en C (décision du 16/12)."
+   }
+  },
+  {
+   "id": "de.167id.qg",
+   "name": "QG — 167. ID",
+   "shortName": "QG 167. ID",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": true,
+   "hqOf": "de.167id",
+   "toeRef": "de-inf-div-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.167id.gr315",
+   "name": "315e Régiment de grenadiers",
+   "shortName": "GR 315",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+   }
+  },
+  {
+   "id": "de.167id.gr315.qg",
+   "name": "QG — GR 315",
+   "shortName": "QG GR 315",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "de.167id.gr315",
+   "isHQ": true,
+   "hqOf": "de.167id.gr315",
+   "toeRef": "de-inf-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.167id.gr315.i",
+   "name": "Ier bataillon du 315e Régiment de grenadiers",
+   "shortName": "I./GR 315",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr315",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.gr315.ii",
+   "name": "IIe bataillon du 315e Régiment de grenadiers",
+   "shortName": "II./GR 315",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr315",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.gr331",
+   "name": "331e Régiment de grenadiers",
+   "shortName": "GR 331",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+   }
+  },
+  {
+   "id": "de.167id.gr331.qg",
+   "name": "QG — GR 331",
+   "shortName": "QG GR 331",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "de.167id.gr331",
+   "isHQ": true,
+   "hqOf": "de.167id.gr331",
+   "toeRef": "de-inf-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.167id.gr331.i",
+   "name": "Ier bataillon du 331e Régiment de grenadiers",
+   "shortName": "I./GR 331",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr331",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.gr331.ii",
+   "name": "IIe bataillon du 331e Régiment de grenadiers",
+   "shortName": "II./GR 331",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr331",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.gr339",
+   "name": "339e Régiment de grenadiers",
+   "shortName": "GR 339",
+   "side": "DE",
+   "designation": "regiment",
+   "sizeSymbol": "III",
+   "level": 3,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "prov": {
+    "confidence": "C",
+    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+   }
+  },
+  {
+   "id": "de.167id.gr339.qg",
+   "name": "QG — GR 339",
+   "shortName": "QG GR 339",
+   "side": "DE",
+   "designation": "detachment",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "hq",
+   "motorized": false,
+   "originalParentId": "de.167id.gr339",
+   "isHQ": true,
+   "hqOf": "de.167id.gr339",
+   "toeRef": "de-inf-rgt-hq",
+   "prov": {
+    "confidence": "C",
+    "note": "Élément de QG modélisé comme un bataillon (principe 1 de la conception) : état-major, escorte, transmissions et unités d'appui directes."
+   }
+  },
+  {
+   "id": "de.167id.gr339.i",
+   "name": "Ier bataillon du 339e Régiment de grenadiers",
+   "shortName": "I./GR 339",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr339",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.gr339.ii",
+   "name": "IIe bataillon du 339e Régiment de grenadiers",
+   "shortName": "II./GR 339",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "infantry",
+   "motorized": false,
+   "originalParentId": "de.167id.gr339",
+   "isHQ": false,
+   "toeRef": "de-inf-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Voir le régiment."
+   }
+  },
+  {
+   "id": "de.167id.ar238i",
+   "name": "Groupe léger du régiment d'artillerie divisionnaire",
+   "shortName": "I./AR 238",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "toeRef": "de-inf-art-abt-lefh",
+   "prov": {
+    "confidence": "C",
+    "note": "Numérotation des unités divisionnaires de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "de.167id.ar238iv",
+   "name": "Groupe lourd du régiment d'artillerie divisionnaire",
+   "shortName": "IV./AR 238",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "artillery",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "toeRef": "de-inf-art-abt-sfh",
+   "prov": {
+    "confidence": "C",
+    "note": "Numérotation des unités divisionnaires de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "de.167id.pzjg238",
+   "name": "Groupe antichar divisionnaire",
+   "shortName": "Pz.Jg.Abt 238",
+   "side": "DE",
+   "designation": "abteilung",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "antitank",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "toeRef": "de-inf-pzjg-abt",
+   "prov": {
+    "confidence": "C",
+    "note": "Numérotation des unités divisionnaires de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "de.167id.pi238",
+   "name": "Bataillon de pionniers divisionnaire",
+   "shortName": "Pi.Btl 238",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "engineer",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "toeRef": "de-inf-pi-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Numérotation des unités divisionnaires de mémoire, à vérifier."
+   }
+  },
+  {
+   "id": "de.167id.fus167",
+   "name": "Bataillon de fusiliers divisionnaire",
+   "shortName": "Füs.Btl 167",
+   "side": "DE",
+   "designation": "battalion",
+   "sizeSymbol": "II",
+   "level": 4,
+   "branch": "recon",
+   "motorized": false,
+   "originalParentId": "de.167id",
+   "isHQ": false,
+   "toeRef": "de-inf-fus-bn",
+   "prov": {
+    "confidence": "C",
+    "note": "Numérotation des unités divisionnaires de mémoire, à vérifier."
+   }
+  }
+ ],
+ "inventories": [
+  {
+   "unit": "de.lssah",
+   "asOf": "1943-07-11T soir",
+   "equipment": {
+    "pz1": 2,
+    "pz2": 4,
+    "pz3_short": 1,
+    "pz3_long": 4,
+    "pz3_obs": 8,
+    "pz3_cmd": 7,
+    "pz4_long": 47,
+    "pz4_ammo": 1,
+    "tiger1": 4,
+    "stug3": 10,
+    "marder3": 10,
+    "marder2": 1,
+    "hummel": 5,
+    "wespe": 12,
+    "grille": 12,
+    "hmg_de": 136,
+    "pak38": 35,
+    "pak40": 16,
+    "pak36": 10,
+    "mortar81_de": 67,
+    "leig18": 15,
+    "lefh18": 15,
+    "sfh18": 12,
+    "k18_105": 4,
+    "nbw41": 6,
+    "nbw42": 6,
+    "flak20": 26,
+    "flak20_sp": 35,
+    "flak37_sp": 10,
+    "flak88": 10,
+    "ac_light": 27,
+    "ac_heavy": 5,
+    "spw_light": 79,
+    "spw_medium": 61
+   },
+   "inRepair": {
+    "pz3_long": 8,
+    "pz4_long": 31,
+    "tiger1": 9
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-lssah-1107"
+    ],
+    "note": "Kursk Data Base (inventaire du soir du 11/07, hors armes légères). Regroupements : « 50mm AT » = Pak 38, « 75mm AT » = Pak 40, « 37mm AT » sur semi-chenillés = Pak 36 ; 2 cm automoteurs simples (24) et quadruples (11) réunis ; automitrailleuses légères = Sd.Kfz. 221, 222, 223, 247, 261 ; lourdes = 231, 232 ; semi-chenillés légers et moyens additionnés par type. Les 8 porte-mortiers et 4 porte-canons d'infanterie sont comptés comme semi-chenillés seulement."
+   }
+  },
+  {
+   "unit": "de.dasreich",
+   "asOf": "1943-07-11T soir",
+   "equipment": {
+    "pz3_short": 1,
+    "pz3_long": 34,
+    "pz4_long": 17,
+    "tiger1": 1,
+    "t34_captured": 8
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-dasreich-0607"
+    ],
+    "note": "Total de 61 chars (rapports de la 4e Armée blindée, D §3.1) réparti au prorata de l'inventaire du 5/07 à 19:40 (Pz III kurz 1, Pz III lang 52, Pz IV lang 27, Pz VI 11, T-34 16), en gardant 8 T-34 et 1 Tiger opérationnel (décision I6)."
+   }
+  },
+  {
+   "unit": "de.dasreich",
+   "asOf": "1943-07-11T soir",
+   "equipment": {
+    "stug3": 27
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-stug-prokhorovka"
+    ],
+    "note": "27 StuG III opérationnels le 11 au soir (Dupuy)."
+   }
+  },
+  {
+   "unit": "de.dasreich",
+   "asOf": "1943-07-11T soir",
+   "equipment": {
+    "pz3_cmd": 7
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "prompt-partie-d"
+    ],
+    "note": "Chars de commandement : 95 (total Wikipédia) − 61 chars − 27 StuG = 7 (D §3.1, décision I6)."
+   }
+  },
+  {
+   "unit": "de.dasreich",
+   "asOf": "1943-07-04",
+   "equipment": {
+    "marder2": 2,
+    "marder3": 8,
+    "pz3_obs": 9
+   },
+   "prov": {
+    "confidence": "C",
+    "source": [
+     "dupuy-dasreich-0607"
+    ],
+    "note": "Inventaire du 4/07 (Kursk Data Base) faute de chiffre au 11/07 : Marder II 2, Marder III 8 (canon de 76,2 mm), Pz III d'observation 9."
+   }
+  },
+  {
+   "unit": "de.totenkopf",
+   "asOf": "1943-07-11T soir",
+   "equipment": {
+    "pz3_long": 54,
+    "pz3_obs": 5,
+    "pz3_cmd": 7,
+    "pz4_short": 4,
+    "pz4_long": 26,
+    "tiger1": 10,
+    "tiger1_cmd": 1,
+    "stug3": 21,
+    "marder2": 11
+   },
+   "prov": {
+    "confidence": "A",
+    "source": [
+     "prompt-partie-d",
+     "dupuy-totenkopf-losses"
+    ],
+    "note": "Kursk Data Base, soir du 11/07. Tiger : 9 ou 10 selon les rapports, 11 dans le rapport du 12 (option de scénario)."
+   }
+  }
+ ],
+ "personnel": [],
+ "initial": []
 }

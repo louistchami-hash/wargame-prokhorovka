@@ -793,6 +793,139 @@
           "aiPlan": {
             "type": "string"
           },
+          "conditionDefault": {
+            "type": "object",
+            "properties": {
+              "morale": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fatigue": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "experience": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "cohesion": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "prov": {
+                "type": "object",
+                "properties": {
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "morale",
+              "fatigue",
+              "experience",
+              "cohesion",
+              "prov"
+            ],
+            "additionalProperties": false
+          },
+          "conditionByDivision": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "morale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "fatigue": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "experience": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "cohesion": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "prov": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "design"
+                      ]
+                    },
+                    "source": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "morale",
+                "fatigue",
+                "experience",
+                "cohesion",
+                "prov"
+              ],
+              "additionalProperties": false
+            }
+          },
           "attritionDefault": {
             "type": "object",
             "properties": {
@@ -1620,6 +1753,35 @@
                           "op",
                           "unit",
                           "def"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "const": "setInventory"
+                          },
+                          "unit": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                          },
+                          "equipment": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9_]*$"
+                          },
+                          "value": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "op",
+                          "unit",
+                          "equipment",
+                          "value"
                         ],
                         "additionalProperties": false
                       }

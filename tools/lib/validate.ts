@@ -7,7 +7,7 @@ import { basename, dirname, join, relative } from "node:path";
 import { z } from "zod";
 import { LocalProjection } from "../../src/sim/core/geo/projection";
 import {
-  DeploymentBaked, DeploymentGeoJson, ElevationFile, EquipmentCatalog, OobFile, ScenarioFile, SourcesFile, TerrainData, TerrainGeoJson, TerrainTypesFile,
+  DeploymentBaked, DeploymentGeoJson, ElevationFile, EquipmentCatalog, ToeFile, OobFile, ScenarioFile, SourcesFile, TerrainData, TerrainGeoJson, TerrainTypesFile,
 } from "../../src/schema";
 import { bakeSourcesHash, loadScenarioSources } from "./scenario-files";
 
@@ -24,6 +24,7 @@ const RULES: Rule[] = [
   { kind: "terrain", match: (n) => n === "terrain.geojson", schema: TerrainGeoJson },
   { kind: "deployment", match: (n) => n === "deployment.geojson", schema: DeploymentGeoJson },
   { kind: "terrain-types", match: (n) => n === "terrain-types.json", schema: TerrainTypesFile },
+  { kind: "toe", match: (n, p) => /^toe-.*\.json$/.test(n) && /[\\/]toe[\\/]/.test(p), schema: ToeFile },
   { kind: "baked-terrain", match: (n, p) => n === "terrain.json" && /[\\/]baked[\\/]/.test(p), schema: TerrainData },
   { kind: "baked-deployment", match: (n, p) => n === "deployment.json" && /[\\/]baked[\\/]/.test(p), schema: DeploymentBaked },
   { kind: "baked-elevation", match: (n, p) => n === "elevation.json" && /[\\/]baked[\\/]/.test(p), schema: ElevationFile },
@@ -88,6 +89,17 @@ function checkScenarioGeo(dir: string, s: ScenarioFile, byFile: Map<string, File
     }
   }
 
+  // Catalogue de matériel et organigrammes (partagés)
+  const catalog = parsed.get(join(dataRoot, "equipment", "equipment.json"))?.data as EquipmentCatalog | undefined;
+  const equipIds = new Set((catalog?.types ?? []).map((t) => t.id));
+  const toes = new Map<string, { equipment: Record<string, number> }>();
+  for (const d of parsed.values()) if (d.kind === "toe") for (const t of (d.data as ToeFile).templates) toes.set(t.id, t);
+  if (!catalog) scenRep.errors.push("catalogue de matériel illisible (data/equipment/equipment.json)");
+  for (const [p, d] of parsed) {
+    if (d.kind !== "toe") continue;
+    for (const t of (d.data as ToeFile).templates) for (const e of Object.keys(t.equipment)) if (catalog && !equipIds.has(e)) byFile.get(p)?.errors.push(`${t.id} : matériel inconnu « ${e} »`);
+  }
+
   // Ordre de bataille : unicité, parents, niveaux, camp
   const defs = new Map<string, { side: string; level: number; parent: string | null; file: FileReport }>();
   for (const side of ["de", "su"]) {
@@ -100,6 +112,50 @@ function checkScenarioGeo(dir: string, s: ScenarioFile, byFile: Map<string, File
       defs.set(d.id, { side: d.side, level: d.level, parent: d.originalParentId, file: oob.rep });
     }
   }
+  // Organigrammes, inventaires
+  const inventoryKeys = new Set<string>();
+  const children = new Map<string, string[]>();
+  for (const [id, d] of defs) if (d.parent) children.set(d.parent, [...(children.get(d.parent) ?? []), id]);
+  const ancestors = (id: string): string[] => { const out: string[] = []; let p = defs.get(id)?.parent ?? null; while (p) { out.push(p); p = defs.get(p)?.parent ?? null; } return out; };
+  for (const side of ["de", "su"]) {
+    const oob = get<OobFile>(`oob.${side}.json`);
+    if (!oob) continue;
+    for (const d of oob.data.defs) {
+      if (d.toeRef && !toes.has(d.toeRef)) oob.rep.errors.push(`${d.id} : organigramme inconnu « ${d.toeRef} »`);
+      if (d.level >= s.scale.maneuverLevel && !children.has(d.id) && !d.toeRef) oob.rep.errors.push(`${d.id} : élément manœuvrable sans organigramme (toeRef)`);
+    }
+    const covered = new Map<string, string>();  // "unité|matériel" → inventaire
+    for (const inv of oob.data.inventories) {
+      if (!defs.has(inv.unit)) { oob.rep.errors.push(`inventaire : unité inconnue ${inv.unit}`); continue; }
+      for (const e of Object.keys(inv.inRepair ?? {})) if (catalog && !equipIds.has(e)) oob.rep.errors.push(`inventaire de ${inv.unit} : matériel inconnu « ${e} »`);
+      for (const e of Object.keys(inv.equipment)) {
+        if (catalog && !equipIds.has(e)) oob.rep.errors.push(`inventaire de ${inv.unit} : matériel inconnu « ${e} »`);
+        const k = `${inv.unit}|${e}`;
+        if (covered.has(k)) oob.rep.errors.push(`inventaire de ${inv.unit} : « ${e} » figure deux fois`);
+        covered.set(k, inv.unit);
+        inventoryKeys.add(k);
+      }
+    }
+    // Un même matériel ne peut pas être inventorié à la fois pour une formation et pour l'un de ses descendants.
+    for (const k of covered.keys()) {
+      const [u, e] = k.split("|") as [string, string];
+      for (const a of ancestors(u)) if (covered.has(`${a}|${e}`)) oob.rep.errors.push(`inventaires imbriqués pour « ${e} » : ${a} et ${u}`);
+    }
+  }
+  // Options, usure, état de départ, renforts
+  for (const o of s.options) for (const c of o.choices) for (const p of c.patches) {
+    if (p.op === "setInventory" && !inventoryKeys.has(`${p.unit}|${p.equipment}`)) scenRep.errors.push(`option ${o.id}/${c.id} : aucun inventaire de « ${p.equipment} » pour ${p.unit}`);
+    if ((p.op === "removeUnit" || p.op === "setEquipment") && !defs.has(p.unit)) scenRep.errors.push(`option ${o.id}/${c.id} : unité inconnue ${p.unit}`);
+  }
+  for (const [side, cfg] of Object.entries(s.sides)) {
+    for (const k of [...Object.keys(cfg.attritionByDivision ?? {}), ...Object.keys(cfg.conditionByDivision ?? {})]) {
+      const d = defs.get(k);
+      if (!d) scenRep.errors.push(`${side} : division inconnue « ${k} » (usure ou état de départ)`);
+      else if (d.level !== 2) scenRep.errors.push(`${side} : « ${k} » n'est pas au niveau division`);
+    }
+    for (const r of cfg.reinforcements) if (!defs.has(r.unit)) scenRep.errors.push(`${side} : renfort inconnu ${r.unit}`);
+  }
+
   for (const [id, d] of defs) {
     if (d.parent === null) continue;
     const p = defs.get(d.parent);

@@ -28,9 +28,14 @@ export const EquipmentType = z.strictObject({
   targetClass: TargetClass,
   /** Équipage ; pour un groupe d'infanterie, son effectif. */
   crew: z.number().int().nonnegative(),
+  /** Libellé de regroupement dans le panneau d'unité (ex. « Chars moyens »). */
+  group: z.string().optional(),
+  /** Blindage nominal ; l'inclinaison (degrés depuis la verticale) sert au calcul de l'épaisseur effective (jalon 5). */
   armor: z.strictObject({
     front_mm: SourcedNumber, side_mm: SourcedNumber, rear_mm: SourcedNumber.optional(), top_mm: SourcedNumber.optional(),
+    frontSlope_deg: SourcedNumber.optional(), sideSlope_deg: SourcedNumber.optional(),
   }).optional(),
+  /** Pénétration (mm, plaque à 30° de la verticale) et probabilité relative de coup au but, par tranche de distance. */
   antiArmor: z.strictObject({ penetration_mm: SourcedNumbers, hit: SourcedNumbers, rof_perMin: SourcedNumber }).optional(),
   antiPersonnel: SourcedNumbers.optional(),
   indirect: z.strictObject({
@@ -79,3 +84,26 @@ export const EquipmentCatalog = z.strictObject({
   });
 });
 export type EquipmentCatalog = z.infer<typeof EquipmentCatalog>;
+
+/** Organigrammes théoriques (data/toe/*.json) : dotation de référence d'un bataillon type, avant usure. */
+export const ToeTemplate = z.strictObject({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  label: z.string(),
+  side: SideId,
+  personnel: z.number().int().nonnegative(),
+  equipment: z.record(EquipmentId, z.number().int().nonnegative()),
+  prov: Provenance,
+});
+export type ToeTemplate = z.infer<typeof ToeTemplate>;
+
+export const ToeFile = z.strictObject({
+  $schema: z.string().optional(),
+  templates: z.array(ToeTemplate),
+}).superRefine((f, ctx) => {
+  const seen = new Set<string>();
+  f.templates.forEach((t, i) => {
+    if (seen.has(t.id)) ctx.addIssue({ code: "custom", path: ["templates", i, "id"], message: `organigramme en double : ${t.id}` });
+    seen.add(t.id);
+  });
+});
+export type ToeFile = z.infer<typeof ToeFile>;

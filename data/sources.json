@@ -1,0 +1,284 @@
+{
+  "$schema": "../schemas/sources.schema.json",
+  "sources": [
+    {
+      "id": "wiki-6pdr",
+      "kind": "web",
+      "title": "Ordnance QF 6-pounder — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ordnance_QF_6-pounder",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-82bm37",
+      "kind": "web",
+      "title": "82-BM-37 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/82-BM-37",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-churchill",
+      "kind": "web",
+      "title": "Churchill tank — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Churchill_tank",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-f34",
+      "kind": "web",
+      "title": "76 mm tank gun M1940 F-34 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/76_mm_tank_gun_M1940_F-34",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-flak88",
+      "kind": "web",
+      "title": "8.8 cm Flak 18/36/37/41 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-grille",
+      "kind": "web",
+      "title": "Grille (artillery) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Grille_(artillery)",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-hummel",
+      "kind": "web",
+      "title": "Hummel (vehicle) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hummel_(vehicle)",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-kwk36",
+      "kind": "web",
+      "title": "8.8 cm KwK 36 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/8.8_cm_KwK_36",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-kwk39",
+      "kind": "web",
+      "title": "5 cm KwK 39 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/5_cm_KwK_39",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-kwk40",
+      "kind": "web",
+      "title": "7.5 cm KwK 40 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/7.5_cm_KwK_40",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-lefh18",
+      "kind": "web",
+      "title": "10.5 cm leFH 18 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/10.5_cm_leFH_18",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-m30",
+      "kind": "web",
+      "title": "122 mm howitzer M1938 (M-30) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/122_mm_howitzer_M1938_(M-30)",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-marder2",
+      "kind": "web",
+      "title": "Marder II — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marder_II",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-marder3",
+      "kind": "web",
+      "title": "Marder III — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marder_III",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-mg34",
+      "kind": "web",
+      "title": "MG 34 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MG_34",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pak36",
+      "kind": "web",
+      "title": "3.7 cm Pak 36 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/3.7_cm_Pak_36",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pak38",
+      "kind": "web",
+      "title": "5 cm Pak 38 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/5_cm_Pak_38",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pak40",
+      "kind": "web",
+      "title": "7.5 cm Pak 40 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/7.5_cm_Pak_40",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-ptrd",
+      "kind": "web",
+      "title": "PTRD-41 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/PTRD-41",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pz1",
+      "kind": "web",
+      "title": "Panzer I — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_I",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pz2",
+      "kind": "web",
+      "title": "Panzer II — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_II",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pz3",
+      "kind": "web",
+      "title": "Panzer III — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_III",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-pz4",
+      "kind": "web",
+      "title": "Panzer IV — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_IV",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-sfh18",
+      "kind": "web",
+      "title": "15 cm sFH 18 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/15_cm_sFH_18",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-stug3",
+      "kind": "web",
+      "title": "Sturmgeschütz III — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sturmgeschütz_III",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-su122",
+      "kind": "web",
+      "title": "SU-122 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SU-122",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-su76",
+      "kind": "web",
+      "title": "SU-76 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SU-76",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-t34",
+      "kind": "web",
+      "title": "T-34 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/T-34",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-t70",
+      "kind": "web",
+      "title": "T-70 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/T-70",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-tiger1",
+      "kind": "web",
+      "title": "Tiger I — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tiger_I",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "wiki-wespe",
+      "kind": "web",
+      "title": "Wespe — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wespe",
+      "publisher": "Wikipedia",
+      "status": "consulted",
+      "consulted": "2026-12-16"
+    }
+  ]
+}
