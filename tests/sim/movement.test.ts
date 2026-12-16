@@ -54,13 +54,13 @@ describe("fronts et liens au QG", () => {
     let n = 0;
     for (const [id, s] of Object.entries(a.states)) {
       const d = a.defsById.get(id)!;
-      if (!holdsFront(d)) { expect(s.front).toBeUndefined(); continue; }
+      if (!holdsFront(d) || s.posture === "reserve") { expect(s.front).toBeUndefined(); continue; }
       const r = frontageRange(d, s.posture, a.scenario.scale.levels);
       expect(s.front!.width_km * 1000).toBeGreaterThanOrEqual(Math.min(r.min, r.opt) - 1e-6);
       expect(s.front!.width_km * 1000).toBeLessThanOrEqual(r.max + 1e-6);
       n++;
     }
-    expect(n).toBeGreaterThan(150);
+    expect(n).toBeGreaterThan(60);
   });
 
   it("qualité du lien : 1 dans le rayon, nulle à deux rayons", () => {

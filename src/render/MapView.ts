@@ -6,8 +6,12 @@ import { Application, Container, Graphics } from "pixi.js";
 import type { ScenarioData } from "../client/scenarioData";
 import { Camera } from "./camera";
 import type { UnitState, Vec2 } from "../schema";
+import type { UnitView } from "../sim/scenario/unitViews";
 import { CounterLayer, installCounterFont } from "./layers/counters";
 import { EnvelopeLayer } from "./layers/envelopes";
+import { FrontLayer } from "./layers/fronts";
+import { LinkLayer } from "./layers/links";
+import { computePlanned, drawHandles, OrderLayer, type Handle, type OrderLike, type OrderPreview, type TaskLike } from "./layers/orders";
 import { LabelLayer, type HoverInfo } from "./layers/labels";
 import { buildReliefSprite } from "./layers/relief";
 import { TerrainVectorLayer } from "./layers/terrainVector";
@@ -25,7 +29,22 @@ export class MapView {
   private readonly labels: LabelLayer;
   readonly counters: CounterLayer;
   readonly envelopes: EnvelopeLayer;
+  private readonly fronts: FrontLayer;
+  private readonly links: LinkLayer;
+  private readonly orders = new OrderLayer();
+  private readonly handleG = new Graphics();
   private readonly lasso = new Graphics();
+  private views: ReadonlyMap<string, UnitView>;
+  private tasks: Readonly<Record<string, TaskLike>> = {};
+  private orderList: readonly OrderLike[] = [];
+  private selected: ReadonlySet<string> = new Set();
+  private preview: OrderPreview | null = null;
+  private handles: Handle[] = [];
+  private blinkOn = true;
+  private blinkClock = 0;
+  /** Liens et ordres sont dessinés en mètres : redessinés seulement si ceci change. */
+  private worldOverlayKey = "";
+  private overlayVersion = 0;
   private states: Readonly<Record<string, UnitState>>;
   private stateVersion = 0;
   private lastVersion = -1;
@@ -46,11 +65,16 @@ export class MapView {
     this.world.addChild(this.vector.container);
     this.envelopes = new EnvelopeLayer(data.views);
     this.world.addChild(this.envelopes.container);
+    this.fronts = new FrontLayer(data.defsById, data.catalog);
+    this.world.addChild(this.fronts.g);
+    this.links = new LinkLayer(data.defsById);
+    this.world.addChild(this.links.g, this.orders.g);
     this.states = data.states;
+    this.views = data.views;
     this.labels = new LabelLayer(data.terrain);
     installCounterFont();
     this.counters = new CounterLayer(app.renderer, data.views, data.defsById);
-    this.overlay.addChild(this.labels.container, this.counters.container, this.lasso);
+    this.overlay.addChild(this.labels.container, this.counters.container, this.handleG, this.lasso);
     app.stage.addChild(this.world, this.overlay);
     this.resize();
     this.camera.fit();
@@ -85,6 +109,8 @@ export class MapView {
   }
 
   setSelection(ids: ReadonlySet<string>): void {
+    this.selected = ids;
+    this.overlayVersion++;
     this.counters.setSelection(ids);
     this.needsRender = true;
   }
@@ -100,11 +126,49 @@ export class MapView {
     this.needsRender = true;
   }
 
-  /** Nouvel état des éléments (bac à sable) : positions, fronts. */
-  setStates(states: Readonly<Record<string, UnitState>>): void {
+  /** Nouvel état des éléments (bac à sable) : positions, fronts, liens ; les pions glissent vers leur nouvelle place. */
+  setLive(states: Readonly<Record<string, UnitState>>, views: ReadonlyMap<string, UnitView>): void {
     this.states = states;
+    this.views = views;
     this.stateVersion++;
+    this.counters.setViews(views);
+    this.envelopes.setViews(views);
     this.needsRender = true;
+  }
+
+  /** Tâches en cours et ordres donnés (affichage des ordres planifiés). */
+  setTasks(tasks: Readonly<Record<string, TaskLike>>, orders: readonly OrderLike[]): void {
+    this.tasks = tasks;
+    this.orderList = orders;
+    this.overlayVersion++;
+    this.needsRender = true;
+  }
+
+  /** Aperçu d'un ordre en cours de geste (null : aucun). */
+  setPreview(p: OrderPreview | null): void {
+    this.preview = p;
+    this.overlayVersion++;
+    this.needsRender = true;
+  }
+
+  /** Poignées d'étirement à afficher. */
+  setHandles(h: Handle[]): void {
+    this.handles = h;
+    this.needsRender = true;
+  }
+
+  /** Poignée sous le point écran. */
+  hitHandle(x: number, y: number): Handle | null {
+    for (const h of this.handles) {
+      const p = this.camera.worldToScreen(h.pos.x, h.pos.y);
+      if (Math.hypot(p.x - x, p.y - y) <= 9) return h;
+    }
+    return null;
+  }
+
+  /** Position monde affichée d'un pion (ou de la vue si le pion n'est pas affiché). */
+  worldPosOf(id: string): Vec2 | null {
+    return this.counters.displayedWorld(id) ?? this.views.get(id)?.pos ?? null;
   }
 
   /** Le point écran est-il dans la zone d'opération de la formation ? */
@@ -135,9 +199,35 @@ export class MapView {
       for (const f of this.onViewChange) f(this.camera);
     }
     if (this.envelopes.update(this.counters.visibleIds, this.states, this.camera.scale, this.stateVersion)) this.needsRender = true;
+    if (this.fronts.update(this.states, this.camera.scale, this.stateVersion)) this.needsRender = true;
+    // Clignotement des liens rompus.
+    if (this.links.blinking) {
+      this.blinkClock += dtMs;
+      if (this.blinkClock > 450) { this.blinkClock = 0; this.blinkOn = !this.blinkOn; this.needsRender = true; }
+    }
     const fadeEnded = this.wasAnimating && !animating;
     this.wasAnimating = animating;
-    if (changed || animating || fadeEnded || this.needsRender) this.counters.layout(this.camera);
+    if (changed || animating || fadeEnded || this.needsRender) {
+      this.counters.layout(this.camera);
+      const cam = this.camera;
+      const toScreen = (p: Vec2): { x: number; y: number } => cam.worldToScreen(p.x, p.y);
+      // Liens et ordres en mètres : redessinés si l'état, la coupe, l'aperçu, le clignotement ou l'échelle (par paliers) changent.
+      const b = 1.25 ** Math.round(Math.log(cam.scale) / Math.log(1.25));
+      const key = `${this.stateVersion}|${b}|${this.counters.cutVersion}|${this.overlayVersion}|${this.blinkOn}|${animating ? this.renders : 0}`;
+      if (key !== this.worldOverlayKey) {
+        this.worldOverlayKey = key;
+        const R = (p: Vec2): { x: number; y: number } => ({ x: p.x, y: -p.y });
+        const posR = (id: string): { x: number; y: number } | null => {
+          const p = this.counters.displayedWorld(id);
+          return p ? R(p) : null;
+        };
+        this.links.draw(this.counters.visibleIds, this.views, this.states, posR, this.blinkOn, 1 / b);
+        const planned = computePlanned(this.counters.visibleIds, this.views, this.tasks, this.orderList, this.selected, (id) => this.counters.displayedWorld(id));
+        this.orders.draw(planned, this.preview, R, 1 / b);
+      }
+      this.handleG.clear();
+      drawHandles(this.handleG, this.handles, toScreen);
+    }
     // Les étiquettes évitent les pions affichés.
     if (changed || fadeEnded || this.needsLabels) {
       this.needsLabels = false;

@@ -52,11 +52,32 @@ export function moveTask(
   if (!r) return null;
   const path = r.path.slice(1);
   const facing = extra.facing ?? (dist(s.pos, d) > 1 ? bearingDeg(s.pos, d) : (s.facing ?? 0));
-  const posture = extra.posture ?? (s.posture === "march" ? "defend" : s.posture);
+  // Après un mouvement ordonné, un élément de combat se met en défense (un menu de posture viendra avec les ordres du jalon 4).
+  const posture = extra.posture ?? (s.posture === "march" || (s.posture === "reserve" && holdsFront(ctx.defsById.get(id)!)) ? "defend" : s.posture);
   return {
     orderId, kind: extra.kind ?? "move", dest: path.length ? path[path.length - 1]! : d, path, facing, posture, eta_min: r.minutes,
     ...(extra.line ? { line: extra.line } : {}),
   };
+}
+
+/**
+ * Position actuelle d'une unité : la sienne pour un élément ; pour une formation, celle de son QG, sinon le barycentre de
+ * ses éléments (la hiérarchie du contexte est fixe, les positions viennent de l'état).
+ */
+export function unitPos(ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string): Vec2 | null {
+  const v = ctx.views.get(id);
+  if (!v) return null;
+  if (v.isLeaf) return units[id]?.pos ?? null;
+  const hq = v.leaves.find((l) => ctx.defsById.get(l)!.hqOf === id);
+  if (hq && units[hq]?.pos) return units[hq]!.pos!;
+  let x = 0;
+  let y = 0;
+  let n = 0;
+  for (const l of v.leaves) {
+    const p = units[l]?.pos;
+    if (p) { x += p.x; y += p.y; n++; }
+  }
+  return n ? { x: x / n, y: y / n } : null;
 }
 
 /** Mouvement d'une unité ou d'une formation vers `dest` : les éléments gardent leur place relative. */
@@ -64,7 +85,7 @@ export function planMove(ctx: SimContext, units: Readonly<Record<string, UnitSta
   const v = ctx.views.get(target);
   const out = new Map<string, Task>();
   if (!v) return out;
-  const center = v.isLeaf ? units[target]?.pos ?? v.pos : v.pos;
+  const center = unitPos(ctx, units, target) ?? v.pos;
   const facing = bearingDeg(center, dest);
   for (const id of v.leaves) {
     const p = units[id]?.pos;
@@ -165,7 +186,7 @@ export function planHold(
     const k = anc.indexOf(target);
     return k >= 0 && k + 1 < anc.length ? anc[k + 1]! : id;
   };
-  const groupPos = (g: string): Vec2 => ctx.views.get(g)?.pos ?? units[g]!.pos!;
+  const groupPos = (g: string): Vec2 => unitPos(ctx, units, g) ?? units[g]!.pos!;
   front.sort((a, b) => (along(groupPos(groupOf(a))) - along(groupPos(groupOf(b)))) || (along(units[a]!.pos!) - along(units[b]!.pos!)) || byId(a, b));
 
   // Largeurs : au prorata de la valeur de combat, bornées par les largeurs possibles en défense.

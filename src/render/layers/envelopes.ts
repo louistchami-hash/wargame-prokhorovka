@@ -20,8 +20,14 @@ export class EnvelopeLayer {
   private cache = new Map<string, Envelope>();
   private cacheKey = "";
 
-  constructor(private readonly views: ReadonlyMap<string, UnitView>) {
+  constructor(private views: ReadonlyMap<string, UnitView>) {
     this.container.addChild(this.fills, this.edges);
+  }
+
+  setViews(views: ReadonlyMap<string, UnitView>): void {
+    this.views = views;
+    this.key = "";
+    this.cache.clear();
   }
 
   private bufferFor(scale: number): number {
@@ -69,10 +75,9 @@ export class EnvelopeLayer {
       const v = this.views.get(id);
       if (!v) continue;
       if (!v.isLeaf) main.push(id);
-      for (const a of v.ancestors) {
-        const av = this.views.get(a)!;
-        if (av.def.level >= 2 && !visible.has(a)) context.add(a);
-      }
+      // Contexte : la formation parente ouverte (division au niveau des régiments, régiment au niveau des bataillons).
+      const parent = v.ancestors[v.ancestors.length - 1];
+      if (parent && this.views.get(parent)!.def.level >= 2 && !visible.has(parent)) context.add(parent);
     }
     const f = this.fills;
     const g = this.edges;

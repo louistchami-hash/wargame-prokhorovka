@@ -16,6 +16,9 @@ export const FRONT_BRANCHES = new Set<UnitDef["branch"]>([
 
 export const holdsFront = (def: Pick<UnitDef, "branch" | "isHQ">): boolean => !def.isHQ && FRONT_BRANCHES.has(def.branch);
 
+/** Postures sans front tenu : une unité en réserve ou en marche ne tient pas de ligne. */
+export const NO_FRONT_POSTURES = new Set<Posture>(["reserve", "march"]);
+
 export interface FrontRange { min: number; opt: number; max: number }
 
 /** Largeurs (m) que peut tenir un élément selon son arme, son niveau et sa posture. */
@@ -46,7 +49,7 @@ export function frontDensity(s: UnitState, catalog: ReadonlyMap<string, Equipmen
 
 /**
  * Fronts de départ : chaque élément de combat fait face à l'élément ennemi le plus proche, sur sa largeur optimale
- * (selon sa posture). Les autres éléments n'ont qu'un cap.
+ * (selon sa posture). Les éléments en réserve et les autres éléments n'ont qu'un cap.
  */
 export function deployInitialFronts(states: Record<string, UnitState>, defsById: ReadonlyMap<string, UnitDef>, levels: readonly LevelDef[]): void {
   const ids = Object.keys(states).sort();
@@ -71,7 +74,7 @@ export function deployInitialFronts(states: Record<string, UnitState>, defsById:
       }
     }
     s.facing = best ? bearingDeg(s.pos, best) : 0;
-    if (holdsFront(d)) {
+    if (holdsFront(d) && !NO_FRONT_POSTURES.has(s.posture)) {
       const w = frontageRange(d, s.posture, levels).opt;
       s.front = { line: straightFront(s.pos, s.facing, w), width_km: w / 1000 };
     }

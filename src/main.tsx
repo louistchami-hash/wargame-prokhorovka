@@ -1,5 +1,6 @@
 /**
- * Point d'entrée du client. Jalon 2 : carte, ordre de bataille complet en zoom sémantique, sélection, panneau d'unité.
+ * Point d'entrée du client. Jalon 3 : carte, ordre de bataille en zoom sémantique, sélection, panneau d'unité, ordres de
+ * mouvement et lignes à tenir, fronts, liens au QG, bac à sable.
  */
 // Pixi sans eval : nécessaire sous une politique de sécurité stricte (aperçu publié sur claude.ai).
 import "pixi.js/unsafe-eval";
@@ -12,8 +13,11 @@ import { attachCameraControls } from "./ui/interaction/cameraControls";
 import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
 import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
+import { createContext } from "./sim/game/context";
+import { advance, game, handlesFor, initGame, issue, liveViews } from "./ui/game";
 import { EchelonBar } from "./ui/panels/EchelonBar";
-import { UnitPanel } from "./ui/panels/UnitPanel";
+import { SandboxBar } from "./ui/panels/SandboxBar";
+import { UnitPanel, type PanelActions } from "./ui/panels/UnitPanel";
 import { ancestorsOf, echelonLock, effectiveOpened, selection } from "./ui/state";
 
 async function main(): Promise<void> {
@@ -34,6 +38,7 @@ async function main(): Promise<void> {
   const data = await loadScenarioData();
   const view = await MapView.create(host, data);
   loading.remove();
+  initGame(createContext({ scenario: data.scenario, terrain: data.terrain, defsById: data.defsById, views: data.views, catalog: data.catalog }), data.states, data.defs);
 
   attachCameraControls(view, view.app.canvas);
   attachMapGestures(view, view.app.canvas, data.views);
@@ -49,22 +54,39 @@ async function main(): Promise<void> {
   ancestorsOf.get = (id) => data.views.get(id)?.ancestors ?? [];
   effect(() => view.setOpened(effectiveOpened.value));
   effect(() => view.setLockedLevel(echelonLock.value));
+  // Partie (bac à sable) → carte : positions, fronts, liens, ordres planifiés, poignées.
+  effect(() => {
+    const g = game.value;
+    if (!g) return;
+    view.setLive(g.units, liveViews.value);
+    view.setTasks(g.tasks, g.orders);
+  });
+  effect(() => view.setHandles(handlesFor(selection.value, game.value, liveViews.value)));
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if ((e.key === "n" || e.key === "N") && tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") advance(10);
+  });
+
   const barHost = document.createElement("div");
   host.appendChild(barHost);
-  render(<EchelonBar />, barHost);
+  render(<><EchelonBar /><SandboxBar /></>, barHost);
   const panelHost = document.createElement("div");
   panelHost.className = "panel-host";
   host.appendChild(panelHost);
-  const actions = {
+  const actions: PanelActions = {
     show: (id: string): void => {
-      const v = data.views.get(id);
+      const v = liveViews.value.get(id);
       if (v) view.camera.centerOn(v.pos.x, v.pos.y, v.def.level >= 4 ? 0.3 : v.def.level === 3 ? 0.2 : 0);
     },
   };
-  render(<UnitPanel data={data} actions={actions} />, panelHost);
+  const LivePanel = () => {
+    const g = game.value;
+    return <UnitPanel data={{ ...data, states: g?.units ?? data.states, views: liveViews.value }} tasks={g?.tasks ?? {}} actions={actions} />;
+  };
+  render(<LivePanel />, panelHost);
 
   // Repère pour les tests de fumée et le débogage.
-  Object.assign(window, { __map: view, __data: data });
+  Object.assign(window, { __map: view, __data: data, __game: { game, issue, advance, liveViews } });
 }
 
 main().catch((err: unknown) => {

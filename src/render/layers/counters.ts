@@ -37,6 +37,8 @@ interface Node {
   alphaFrom: number;
   alphaTo: number;
   leaving: boolean;
+  /** Durée de l'animation en cours (ms). */
+  dur: number;
   nameWidth: number;
   motherWidth: number;
 }
@@ -61,10 +63,12 @@ export class CounterLayer {
   /** Échelon verrouillé (null : il suit le zoom). */
   private lockedLevel: number | null = null;
   tierLabel = "";
+  /** Incrémenté à chaque nouvelle coupe (pions affichés). */
+  cutVersion = 0;
 
   constructor(
     private readonly renderer: Renderer,
-    private readonly views: ReadonlyMap<string, UnitView>,
+    private views: ReadonlyMap<string, UnitView>,
     private readonly defsById: ReadonlyMap<string, UnitDef>,
   ) {
     this.container.sortableChildren = true;
@@ -73,6 +77,31 @@ export class CounterLayer {
   setOpened(ids: ReadonlySet<string>): void {
     this.opened = ids;
     this.dirtyCut = true;
+  }
+
+  /** Nouvelles positions (bac à sable) : les pions affichés glissent de leur place actuelle à la nouvelle. */
+  setViews(views: ReadonlyMap<string, UnitView>, animMs = 700): void {
+    this.views = views;
+    for (const id of this.visible) {
+      const n = this.nodes.get(id);
+      const v = views.get(id);
+      if (!n || !v || n.leaving) continue;
+      const k = ease(n.t);
+      n.from = { x: n.from.x + (n.to.x - n.from.x) * k, y: n.from.y + (n.to.y - n.from.y) * k };
+      n.to = v.pos;
+      n.alphaFrom = n.alphaTo;
+      n.t = 0;
+      n.dur = animMs;
+    }
+    this.dirtyCut = true;
+  }
+
+  /** Position monde actuellement affichée d'un pion (pendant une animation). */
+  displayedWorld(id: string): Vec2 | null {
+    const n = this.nodes.get(id);
+    if (!n || !this.visible.has(id)) return null;
+    const k = ease(n.t);
+    return { x: n.from.x + (n.to.x - n.from.x) * k, y: n.from.y + (n.to.y - n.from.y) * k };
   }
 
   setLockedLevel(level: number | null): void {
@@ -144,7 +173,7 @@ export class CounterLayer {
     root.zIndex = this.zIndex(id);
     root.visible = false;
     this.container.addChild(root);
-    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth };
+    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth, dur: ANIM_MS };
     this.nodes.set(id, n);
     return n;
   }
@@ -163,7 +192,7 @@ export class CounterLayer {
     let animating = false;
     for (const n of this.nodes.values()) {
       if (n.t >= 1) continue;
-      n.t = Math.min(1, n.t + dtMs / ANIM_MS);
+      n.t = Math.min(1, n.t + dtMs / n.dur);
       animating = true;
       if (n.t >= 1 && n.leaving) n.root.visible = false;
     }
@@ -171,6 +200,7 @@ export class CounterLayer {
   }
 
   private recut(instant: boolean): void {
+    this.cutVersion++;
     const next = new Set(visibleUnits(this.views, this.level, this.opened));
     const prev = this.visible;
     for (const id of next) {
@@ -183,6 +213,7 @@ export class CounterLayer {
       n.alphaFrom = instant ? 1 : 0;
       n.alphaTo = 1;
       n.t = instant ? 1 : 0;
+      n.dur = ANIM_MS;
       n.leaving = false;
       n.root.visible = true;
     }
@@ -197,6 +228,7 @@ export class CounterLayer {
       n.alphaFrom = 1;
       n.alphaTo = 0;
       n.t = 0;
+      n.dur = ANIM_MS;
       n.leaving = true;
     }
     this.visible = next;

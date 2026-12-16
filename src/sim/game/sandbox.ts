@@ -7,7 +7,7 @@ import type { Order, Posture, UnitState, Vec2 } from "../../schema";
 import { bearingDeg, dist, polylineLength } from "../core/geom";
 import { updateCommandLinks } from "../systems/command";
 import { cellOf, type CostGrid } from "../systems/costGrid";
-import { frontageRange, holdsFront, straightFront } from "../systems/front";
+import { frontageRange, holdsFront, NO_FRONT_POSTURES, straightFront } from "../systems/front";
 import type { SimContext } from "./context";
 import { DEFAULT_RESERVE_FRACTION, planHold, planMove, type Task } from "./plan";
 
@@ -87,7 +87,7 @@ function arrive(ctx: SimContext, id: string, s: UnitState, t: Task): UnitState {
   const out: UnitState = { ...s, posture, facing: t.facing };
   if (t.line && t.line.length >= 2) {
     out.front = { line: t.line.map((p) => ({ x: p.x, y: p.y })), width_km: polylineLength(t.line) / 1000 };
-  } else if (holdsFront(d)) {
+  } else if (holdsFront(d) && !NO_FRONT_POSTURES.has(posture)) {
     const w = frontageRange(d, posture, ctx.scenario.scale.levels).opt;
     out.front = { line: straightFront(s.pos!, t.facing, w), width_km: w / 1000 };
   } else delete out.front;

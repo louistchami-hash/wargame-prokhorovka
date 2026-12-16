@@ -7,6 +7,8 @@ import { useMemo } from "preact/hooks";
 import { COUNTER_INK, SIDE_FILL } from "../../render/palette";
 import { counterSvg } from "../../render/symbols/nato";
 import type { Provenance, UnitDef } from "../../schema";
+import { densityLevel } from "../../render/layers/fronts";
+import { effectiveValue } from "../../sim/systems/front";
 import { opened, selectOnly, selection, toggleOpened } from "../state";
 import {
   attritionFor, CONFIDENCE_FR, conditionProvFor, DESIGNATION_FR, fmt, inventoriesFor, POSTURE_FR, SIDE_FR, summarize,
@@ -17,6 +19,8 @@ export interface PanelActions {
   /** Centre la carte sur l'unité. */
   show(id: string): void;
 }
+
+const frontValue = (s: NonNullable<PanelData["states"][string]>, data: PanelData): number => effectiveValue(s, data.catalog);
 
 const MINI = { w: 26, h: 17, border: 1.8, ink: COUNTER_INK, shadow: { dx: 1.2, dy: 1.2, alpha: 0.3 } };
 const BIG = { w: 44, h: 29, border: 2.4, ink: COUNTER_INK, shadow: { dx: 2, dy: 2, alpha: 0.3 } };
@@ -155,7 +159,42 @@ function UnitRow({ id, data, onShow }: { id: string; data: PanelData; onShow: (i
   );
 }
 
-function SingleUnit({ id, data, actions }: { id: string; data: PanelData; actions: PanelActions }) {
+/** Tâche en cours d'un élément, telle que le panneau l'affiche. */
+export interface TaskInfo { kind: "move" | "hold"; eta_min: number; dest: { x: number; y: number } }
+
+const LEVEL_FR = (d: number): string => (d >= 0.67 ? "solide" : d >= 0.34 ? "moyenne" : "mince");
+
+function FrontAndCommand({ id, data, tasks }: { id: string; data: PanelData; tasks: Readonly<Record<string, TaskInfo>> }) {
+  const v = data.views.get(id)!;
+  const leaves = v.leaves;
+  const fronts = leaves.map((l) => data.states[l]).filter((x) => !!x?.front);
+  const width = fronts.reduce((a, x) => a + x!.front!.width_km, 0);
+  const value = fronts.reduce((a, x) => a + frontValue(x!, data), 0);
+  const density = width > 0 ? value / width : 0;
+  const moving = leaves.filter((l) => tasks[l]);
+  const eta = moving.reduce((a, l) => Math.max(a, tasks[l]!.eta_min), 0);
+  const src = v.isLeaf ? id : leaves.find((l) => data.defsById.get(l)!.hqOf === id);
+  const link = src ? data.states[src]?.command : undefined;
+  return (
+    <>
+      <div>
+        Front tenu : {width > 0 ? <><b>{fmt(width, 1)} km</b> · densité {fmt(density, 1)} / km ({LEVEL_FR(densityLevel(density))})</> : <span class="up-muted">aucun</span>}
+        {!v.isLeaf && fronts.length > 0 && <span class="up-muted"> · {fronts.length} éléments en ligne</span>}
+      </div>
+      {moving.length > 0 && (
+        <div>En mouvement : <b>{moving.length}</b> élément{moving.length > 1 ? "s" : ""}, arrivée estimée dans {fmt(eta)} min</div>
+      )}
+      {link && (
+        <div>
+          Lien au QG : <b class={link.linkQuality >= 0.999 ? "" : link.linkQuality >= 0.5 ? "warn" : "bad"}>{link.linkQuality >= 0.999 ? "bon" : link.linkQuality >= 0.5 ? "dégradé" : link.linkQuality >= 0.2 ? "faible" : "rompu"}</b>
+          {" "}<span class="up-muted">({fmt(link.distanceToHQ_m / 1000, 1)} km du QG)</span>
+        </div>
+      )}
+    </>
+  );
+}
+
+function SingleUnit({ id, data, actions, tasks }: { id: string; data: PanelData; actions: PanelActions; tasks: Readonly<Record<string, TaskInfo>> }) {
   const s = summarize(id, data);
   const v = s.view;
   const d = v.def;
@@ -234,7 +273,7 @@ function SingleUnit({ id, data, actions }: { id: string; data: PanelData; action
           {state
             ? <div>Posture : <b>{POSTURE_FR[state.posture]}</b></div>
             : <div>Postures : {s.postures.map((x, i) => <span key={x.posture}>{i > 0 ? ", " : ""}{POSTURE_FR[x.posture]} ({x.n})</span>)}</div>}
-          <div class="up-muted">Front : — (jalon 3)</div>
+          <FrontAndCommand id={id} data={data} tasks={tasks} />
         </div>
       </Section>
 
@@ -302,14 +341,14 @@ function MultiSelection({ ids, data, actions }: { ids: readonly string[]; data: 
   );
 }
 
-export function UnitPanel({ data, actions }: { data: PanelData; actions: PanelActions }) {
+export function UnitPanel({ data, actions, tasks }: { data: PanelData; actions: PanelActions; tasks: Readonly<Record<string, TaskInfo>> }) {
   const ids = selection.value;
   if (ids.length === 0) return null;
   return (
     <aside class="panel unit-panel" aria-label="Panneau d'unité">
       <button type="button" class="up-close" title="Fermer (Échap)" aria-label="Fermer le panneau" onClick={() => selectOnly([])}>×</button>
       {ids.length === 1
-        ? <SingleUnit key={ids[0]} id={ids[0]!} data={data} actions={actions} />
+        ? <SingleUnit key={ids[0]} id={ids[0]!} data={data} actions={actions} tasks={tasks} />
         : <MultiSelection ids={ids} data={data} actions={actions} />}
     </aside>
   );

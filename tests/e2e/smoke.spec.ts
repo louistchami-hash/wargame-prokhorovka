@@ -217,6 +217,86 @@ test("zones d'opération : une enveloppe par formation affichée", async ({ page
   expect(inside).toBe(true);
 });
 
+type GameLike = { game: { value: { minute: number; orders: { kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { pos: { x: number; y: number }; front?: { line: { x: number; y: number }[] } }> } } };
+const gameState = (page: Page) => page.evaluate(() => {
+  const g = (window as unknown as { __game: GameLike }).__game.game.value;
+  return { minute: g.minute, orders: g.orders.map((o) => ({ kind: o.kind, target: o.target })), tasks: Object.keys(g.tasks), units: g.units };
+});
+
+test("glisser un pion : chemin prévisualisé, ordre de mouvement, avance de 10 min", async ({ page }) => {
+  await page.click('.eb-seg button:has-text("Bataillon")');
+  await zoomTo(page, 0.25, "su.29tk.32");
+  const id = (await page.evaluate(() => [...(window as unknown as { __map: MapLike }).__map.counters.visibleIds].find((x) => x.startsWith("su.29tk.32.tb"))))!;
+  const p = await counterAt(page, id);
+  const before = (await gameState(page)).units[id]!.pos;
+  await page.mouse.move(p.x, p.y);
+  await page.mouse.down();
+  await page.mouse.move(p.x - 100, p.y + 120, { steps: 6 });
+  await page.mouse.move(p.x - 200, p.y + 150, { steps: 6 });
+  await page.waitForTimeout(300);
+  const previewing = await page.evaluate(() => (window as unknown as { __map: { preview: { paths: unknown[] } | null } }).__map.preview?.paths.length ?? 0);
+  expect(previewing).toBe(1);
+  await page.mouse.up();
+  let g = await gameState(page);
+  expect(g.orders).toEqual([{ kind: "move", target: id }]);
+  expect(g.tasks).toContain(id);
+  await page.click(".sb-step");
+  await expect(page.locator(".sb-clock")).toHaveText("05:10");
+  g = await gameState(page);
+  expect(g.minute).toBe(10);
+  const after = g.units[id]!.pos;
+  expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeGreaterThan(200);
+  await page.keyboard.press("n");
+  await expect(page.locator(".sb-clock")).toHaveText("05:20");
+  await page.click('button:has-text("Recommencer")');
+  await expect(page.locator(".sb-clock")).toHaveText("05:00");
+  await page.evaluate(() => localStorage.clear());
+});
+
+test("clic droit glissé : ligne à tenir répartie entre les éléments, avec réserve", async ({ page }) => {
+  await page.click('.eb-seg button:has-text("Régiment")');
+  await zoomTo(page, 0.12, "su.29tk.31");
+  const p = await counterAt(page, "su.29tk.31");
+  await page.mouse.click(p.x, p.y);
+  await page.mouse.move(p.x - 200, p.y + 150);
+  await page.mouse.down({ button: "right" });
+  await page.mouse.move(p.x - 50, p.y + 200, { steps: 8 });
+  await page.mouse.move(p.x + 120, p.y + 240, { steps: 8 });
+  await page.mouse.up({ button: "right" });
+  const g = await gameState(page);
+  expect(g.orders).toEqual([{ kind: "hold", target: "su.29tk.31" }]);
+  expect(g.tasks.length).toBeGreaterThan(2);
+  await expect(page.locator(".sb-notice")).toContainText("Ligne à tenir");
+  // Poignées d'étirement de la ligne de la formation sélectionnée.
+  const handles = await page.evaluate(() => (window as unknown as { __map: { handles: unknown[] } }).__map.handles.length);
+  expect(handles).toBe(2);
+  await page.evaluate(() => localStorage.clear());
+});
+
+test("poignée d'étirement : le front d'un bataillon s'allonge", async ({ page }) => {
+  await page.click('.eb-seg button:has-text("Bataillon")');
+  const id = await page.evaluate(() => {
+    const g = (window as unknown as { __game: GameLike }).__game.game.value;
+    return Object.keys(g.units).sort().find((k) => k.startsWith("de.lssah") && g.units[k]!.front)!;
+  });
+  await zoomTo(page, 0.3, id);
+  const c = await counterAt(page, id);
+  await page.mouse.click(c.x, c.y);
+  const h = await page.evaluate(() => {
+    const m = (window as unknown as { __map: { handles: { pos: { x: number; y: number } }[]; camera: { worldToScreen(x: number, y: number): { x: number; y: number } } } }).__map;
+    const p = m.handles[1]!.pos;
+    return m.camera.worldToScreen(p.x, p.y);
+  });
+  const box = (await page.locator("#app canvas").boundingBox())!;
+  await page.mouse.move(box.x + h.x, box.y + h.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + h.x + 60, box.y + h.y + 20, { steps: 6 });
+  await page.mouse.up();
+  const g = await gameState(page);
+  expect(g.orders).toEqual([{ kind: "hold", target: id }]);
+  await page.evaluate(() => localStorage.clear());
+});
+
 test("performance : coût processeur du rendu par image pendant le pan et le zoom", async ({ page }) => {
   const r = await page.evaluate(async () => {
     const m = (window as unknown as { __map: MapLike }).__map;

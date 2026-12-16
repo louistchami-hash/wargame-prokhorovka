@@ -121,3 +121,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #eef0e4; fon
 .eb-seg button.on { background: #3b4a5c; color: #fff; }
 .eb-hover { display: inline-flex; align-items: center; gap: 4px; color: #333; cursor: pointer; }
 @media (max-width: 1150px) { .echelon-bar { top: auto; bottom: 100px; left: 10px; transform: none; } }
+
+/* Bac à sable */
+.sandbox-bar { top: 46px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12px; z-index: 6; white-space: nowrap; }
+.sb-title { font-weight: 700; color: #444; }
+.sb-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; padding: 0 4px; }
+.sandbox-bar button, .sandbox-bar select { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #999; border-radius: 3px; background: #f6f6f2; cursor: pointer; }
+.sandbox-bar button:disabled { opacity: 0.5; cursor: default; }
+.sandbox-bar .sb-step { background: #3b4a5c; color: #fff; border-color: #2b3644; font-weight: 700; }
+.sandbox-bar .sb-step:hover { background: #2b3644; }
+.sb-sep { width: 1px; height: 18px; background: #ccc; }
+.sb-notice { color: var(--ui-muted); max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+#app.ordering canvas, .ordering { cursor: crosshair; }
+.up-figs b.warn { color: #b06a00; }
+.up-figs b.bad { color: #b3261e; }
+@media (max-width: 1150px) { .sandbox-bar { top: auto; bottom: 134px; left: 10px; transform: none; } }

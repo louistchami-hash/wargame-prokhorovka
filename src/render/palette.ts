@@ -102,3 +102,22 @@ export const ENVELOPE = {
   bufferPx: 26,
   bufferMin_m: 220,
 };
+
+/** Bandes de front (C §6.1) : épaisseur et opacité selon la densité, couleur de « mince » (pâle) à « solide » (foncée). */
+export const FRONT_STYLE: Record<"DE" | "SU", { thin: number; solid: number }> = {
+  DE: { thin: 0xb9bec4, solid: 0x2c3136 },
+  SU: { thin: 0xf2a79e, solid: 0x8e1d15 },
+};
+export const FRONT = {
+  /** Densités (valeur de combat effective par km) qui donnent une bande mince et une bande pleine (échelle logarithmique). */
+  densityThin: 0.7,
+  densitySolid: 60,
+  minPx: 3,
+  maxPx: 9,
+  minAlpha: 0.45,
+  maxAlpha: 0.92,
+};
+/** Liens au QG selon leur qualité (C §5.3) : couleur, puis pointillés, puis clignotement. */
+export const LINK = { good: 0x4a4f55, goodSU: 0x8e3a32, warn: 0xd98a00, bad: 0xc0281c, px: 1.2 };
+/** Ordres planifiés et aperçus. */
+export const ORDER_STYLE = { path: 0x1d4f91, hold: 0x1d4f91, preview: 0x0b63ce, reserve: 0x6a3d9a, handle: 0xffffff, handleEdge: 0x0b63ce };
