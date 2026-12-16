@@ -1,15 +1,15 @@
 /**
  * Bac à sable du jalon 3 (CONCEPTION §5, note sur les jalons 3 et 4) : état des éléments, tâches en cours et avance du
  * temps par pas d'une minute. Le jalon 4 branchera ce même code sur le tour simultané (WEGO).
+ * Ordres : déplacer, défendre une zone, attaquer le long d'un axe, mettre en réserve (C §7 révisé le 2026-12-16).
  * Pur et déterministe : chaque fonction renvoie un nouvel état, itérations triées par identifiant.
  */
-import type { Order, Posture, UnitState, Vec2 } from "../../schema";
-import { bearingDeg, dist, polylineLength } from "../core/geom";
+import type { Echelons, Order, Posture, UnitState, Vec2 } from "../../schema";
+import { bearingDeg, dist } from "../core/geom";
 import { updateCommandLinks } from "../systems/command";
 import { cellOf, type CostGrid } from "../systems/costGrid";
-import { frontageRange, holdsFront, NO_FRONT_POSTURES, straightFront } from "../systems/front";
 import type { SimContext } from "./context";
-import { DEFAULT_RESERVE_FRACTION, planHold, planMove, type Task } from "./plan";
+import { DEFAULT_ECHELONS, planAttack, planDefend, planMove, type Task } from "./plan";
 
 export interface SandboxState {
   /** Minutes depuis le début de la partie (05:00, heure de Moscou). */
@@ -29,14 +29,29 @@ export function createSandbox(ctx: SimContext, units: Readonly<Record<string, Un
 
 export type OrderRequest =
   | { kind: "move"; target: string; dest: Vec2 }
-  | { kind: "hold"; target: string; line: Vec2[]; reserveFraction?: number };
+  | { kind: "defend"; target: string; zone: Vec2[]; crossBarriers?: boolean; echelons?: Echelons }
+  | { kind: "attack"; target: string; axis: Vec2[]; echelons?: Echelons }
+  | { kind: "reserve"; target: string };
+
+/** Parts des échelons du camp (doctrine du scénario, design), sinon valeurs par défaut. */
+export function sideEchelons(ctx: SimContext, side: string, kind: "defend" | "attack"): Echelons {
+  return ctx.doctrine?.[side]?.[kind] ?? DEFAULT_ECHELONS;
+}
+
+/** Tâches d'un ordre (aperçu ou exécution). */
+export function planOrder(ctx: SimContext, st: SandboxState, req: OrderRequest, orderId: string): Map<string, Task> {
+  const side = ctx.defsById.get(req.target)!.side;
+  switch (req.kind) {
+    case "move": return planMove(ctx, st.units, req.target, req.dest, orderId);
+    case "defend": return planDefend(ctx, st.units, req.target, req.zone, orderId, req.echelons ?? sideEchelons(ctx, side, "defend"), req.crossBarriers).tasks;
+    case "attack": return planAttack(ctx, st.units, req.target, req.axis, orderId, req.echelons ?? sideEchelons(ctx, side, "attack")).tasks;
+    case "reserve": return new Map();
+  }
+}
 
 /** Aperçu des tâches d'un ordre, sans l'appliquer. */
 export function previewOrder(ctx: SimContext, st: SandboxState, req: OrderRequest): Map<string, Task> {
-  const id = `apercu`;
-  return req.kind === "move"
-    ? planMove(ctx, st.units, req.target, req.dest, id)
-    : planHold(ctx, st.units, req.target, req.line, id, req.reserveFraction ?? DEFAULT_RESERVE_FRACTION).tasks;
+  return planOrder(ctx, st, req, "apercu");
 }
 
 /**
@@ -47,18 +62,33 @@ export function issueOrder(ctx: SimContext, st: SandboxState, req: OrderRequest)
   const orderId = `o${st.nextOrder}`;
   const def = ctx.defsById.get(req.target)!;
   const base = { id: orderId, side: def.side, target: req.target, issuedAt: st.minute };
+  const units = { ...st.units };
+  const next: Record<string, Task> = { ...st.tasks };
   let order: Order;
-  let tasks: Map<string, Task>;
+  let tasks = new Map<string, Task>();
   if (req.kind === "move") {
     order = { ...base, kind: "move", dest: req.dest, route: "fastest" };
-    tasks = planMove(ctx, st.units, req.target, req.dest, orderId);
-  } else {
-    const plan = planHold(ctx, st.units, req.target, req.line, orderId, req.reserveFraction ?? DEFAULT_RESERVE_FRACTION);
-    order = { ...base, kind: "hold", line: req.line, reserveFraction: req.reserveFraction ?? DEFAULT_RESERVE_FRACTION, assignments: Object.fromEntries(plan.assignments) };
+    tasks = planOrder(ctx, st, req, orderId);
+  } else if (req.kind === "defend") {
+    const ech = req.echelons ?? sideEchelons(ctx, def.side, "defend");
+    const plan = planDefend(ctx, st.units, req.target, req.zone, orderId, ech, req.crossBarriers);
+    order = { ...base, kind: "defend", zone: plan.footprint[0] ?? req.zone, echelons: ech, assignments: Object.fromEntries(plan.assignments), ...(req.crossBarriers ? { crossBarriers: true } : {}) };
     tasks = plan.tasks;
+  } else if (req.kind === "attack") {
+    order = { ...base, kind: "attack", axis: req.axis, intensity: "normal", echelons: req.echelons ?? sideEchelons(ctx, def.side, "attack") };
+    tasks = planOrder(ctx, st, req, orderId);
+  } else {
+    // Mise en réserve : les éléments s'arrêtent, quittent leur zone et passent en réserve.
+    order = { ...base, kind: "posture", posture: "reserve", localCounterattack: true };
+    for (const id of ctx.views.get(req.target)?.leaves ?? []) {
+      if (!units[id]) continue;
+      delete next[id];
+      const u: UnitState = { ...units[id]!, posture: "reserve" as Posture, orders: [orderId] };
+      delete u.zone;
+      delete u.path;
+      units[id] = u;
+    }
   }
-  const next: Record<string, Task> = { ...st.tasks };
-  const units = { ...st.units };
   for (const [id, t] of [...tasks.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {
     next[id] = t;
     // « Ordre propre » : l'élément a reçu un ordre direct (décision Q11).
@@ -81,16 +111,10 @@ function speedAt(g: CostGrid, fallback_kmh: number, p: Vec2): number {
   return (fallback_kmh * 1000) / 60;
 }
 
-function arrive(ctx: SimContext, id: string, s: UnitState, t: Task): UnitState {
-  const d = ctx.defsById.get(id)!;
-  const posture: Posture = t.posture;
-  const out: UnitState = { ...s, posture, facing: t.facing };
-  if (t.line && t.line.length >= 2) {
-    out.front = { line: t.line.map((p) => ({ x: p.x, y: p.y })), width_km: polylineLength(t.line) / 1000 };
-  } else if (holdsFront(d) && !NO_FRONT_POSTURES.has(posture)) {
-    const w = frontageRange(d, posture, ctx.scenario.scale.levels).opt;
-    out.front = { line: straightFront(s.pos!, t.facing, w), width_km: w / 1000 };
-  } else delete out.front;
+function arrive(s: UnitState, t: Task): UnitState {
+  const out: UnitState = { ...s, posture: t.posture, facing: t.facing };
+  if (t.zone && t.zone.ring.length >= 3) out.zone = { ring: t.zone.ring.map((p) => ({ x: p.x, y: p.y })), facing: t.facing, width_km: t.zone.width_km, depth_km: t.zone.depth_km, area_km2: t.zone.area_km2 };
+  else delete out.zone;
   delete out.path;
   return out;
 }
@@ -135,11 +159,11 @@ export function stepSandbox(ctx: SimContext, st: SandboxState, minutes: number):
         }
       }
       if (path.length === 0) {
-        s = arrive(ctx, id, { ...s, pos }, t);
+        s = arrive({ ...s, pos }, t);
         delete tasks[id];
       } else {
         s = { ...s, pos, facing: heading, posture: "march", path };
-        delete s.front;
+        delete s.zone;
         tasks[id] = { ...t, path };
       }
       units[id] = s;

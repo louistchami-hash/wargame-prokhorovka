@@ -2,23 +2,28 @@
  * Décomposition des ordres par le QG (CONCEPTION §4, « Décomposition QG » ; décision Q11) : un ordre donné à une formation
  * devient une tâche pour chacun de ses éléments. Pur et prévisualisable (l'interface affiche le résultat avant validation).
  * - Mouvement : chaque élément garde sa place relative dans la formation (simplification : pas de colonne de marche).
- * - Ligne à tenir : répartie entre les éléments de combat au prorata de leur valeur de combat, dans les largeurs
- *   [min, max] de chacun, en gardant une réserve ; QG, artillerie et soutiens se placent derrière leur secteur.
+ * - Défendre une zone (empreinte) : coupée par le terrain, répartie en échelons dans la profondeur (parts « design » par
+ *   camp), chaque échelon partagé en secteurs au prorata de la valeur de combat ; soutiens et QG à l'arrière.
+ * - Attaquer : premier échelon jusqu'au bout de l'axe, second échelon derrière sur le même axe, réserve en retrait.
  */
-import type { Posture, UnitState, Vec2 } from "../../schema";
-import { bearingDeg, dist, distPointPolyline, normalize, pointAlong, polylineLength, projectOnPolyline, slice, sub, type Polyline } from "../core/geom";
+import type { Echelons, Posture, UnitState, Vec2 } from "../../schema";
+import { bearingDeg, dist, normalize, pointAlong, polylineLength, sub, type Polyline } from "../core/geom";
+import { cellIndex, cellPos, contours } from "../systems/fields";
+import { rasterizePolygon } from "../systems/costGrid";
 import { findPath } from "../systems/pathfind";
-import { effectiveValue, frontageRange, holdsFront } from "../systems/front";
+import { effectiveValue, holdsFront } from "../systems/front";
 import type { SimContext } from "./context";
+
+export interface TaskZone { ring: Polyline; width_km: number; depth_km: number; area_km2: number }
 
 export interface Task {
   orderId: string;
-  kind: "move" | "hold";
+  kind: "move" | "defend" | "attack" | "reserve";
   dest: Vec2;
   /** Points de passage restants (le premier est le prochain). */
   path: Vec2[];
-  /** Front à tenir à l'arrivée. */
-  line?: Polyline;
+  /** Zone à tenir à l'arrivée (ordre « défendre »). */
+  zone?: TaskZone;
   /** Cap à l'arrivée (degrés, 0 = nord). */
   facing: number;
   posture: Posture;
@@ -26,11 +31,8 @@ export interface Task {
   eta_min: number;
 }
 
-/** Réserve par défaut d'une ligne à tenir : un élément sur trois (C §6.2, design). */
-export const DEFAULT_RESERVE_FRACTION = 1 / 3;
-
-/** Profondeurs derrière la ligne (m, design). */
-export const DEPTH = { line: 250, reserve: 1500, hq: 1200, artillery: 2500, support: 1500, spread: 400 };
+/** Parts des échelons quand le scénario n'en donne pas (design). */
+export const DEFAULT_ECHELONS: Echelons = { first: 2 / 3, second: 0, reserve: 1 / 3 };
 
 const byId = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -43,20 +45,30 @@ function clampToMap(ctx: SimContext, p: Vec2): Vec2 {
 /** Tâche de déplacement d'un élément (chemin calculé sur la grille de sa classe de mobilité). */
 export function moveTask(
   ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string, dest: Vec2, orderId: string,
-  extra: { line?: Polyline; facing?: number; posture?: Posture; kind?: Task["kind"] } = {},
+  extra: { zone?: TaskZone; facing?: number; posture?: Posture; kind?: Task["kind"]; via?: Vec2[] } = {},
 ): Task | null {
   const s = units[id];
   if (!s?.pos) return null;
   const d = clampToMap(ctx, dest);
-  const r = findPath(ctx.grid(ctx.mobilityOf(id, s)), s.pos, d);
-  if (!r) return null;
-  const path = r.path.slice(1);
+  // Chemin par les points de passage éventuels (axe d'attaque), puis jusqu'à la destination.
+  const g = ctx.grid(ctx.mobilityOf(id, s));
+  const stops = [...(extra.via ?? []).map((p) => clampToMap(ctx, p)), d];
+  let from = s.pos;
+  const path: Vec2[] = [];
+  let minutes = 0;
+  for (const stop of stops) {
+    const r = findPath(g, from, stop);
+    if (!r) return null;
+    path.push(...r.path.slice(1));
+    minutes += r.minutes;
+    from = r.path[r.path.length - 1]!;
+  }
   const facing = extra.facing ?? (dist(s.pos, d) > 1 ? bearingDeg(s.pos, d) : (s.facing ?? 0));
   // Après un mouvement ordonné, un élément de combat se met en défense (un menu de posture viendra avec les ordres du jalon 4).
   const posture = extra.posture ?? (s.posture === "march" || (s.posture === "reserve" && holdsFront(ctx.defsById.get(id)!)) ? "defend" : s.posture);
   return {
-    orderId, kind: extra.kind ?? "move", dest: path.length ? path[path.length - 1]! : d, path, facing, posture, eta_min: r.minutes,
-    ...(extra.line ? { line: extra.line } : {}),
+    orderId, kind: extra.kind ?? "move", dest: path.length ? path[path.length - 1]! : d, path, facing, posture, eta_min: minutes,
+    ...(extra.zone ? { zone: extra.zone } : {}),
   };
 }
 
@@ -96,7 +108,7 @@ export function planMove(ctx: SimContext, units: Readonly<Record<string, UnitSta
   return out;
 }
 
-/** Barycentre des éléments ennemis du camp `side` (pour orienter une ligne). */
+/** Barycentre des éléments ennemis du camp `side` (pour orienter une zone). */
 function enemyCentroid(ctx: SimContext, units: Readonly<Record<string, UnitState>>, side: string): Vec2 | null {
   let x = 0;
   let y = 0;
@@ -109,145 +121,212 @@ function enemyCentroid(ctx: SimContext, units: Readonly<Record<string, UnitState
   return n ? { x: x / n, y: y / n } : null;
 }
 
-/** Normale unitaire de la ligne (de sa corde), tournée vers l'ennemi. */
-export function lineNormalTowardEnemy(ctx: SimContext, units: Readonly<Record<string, UnitState>>, side: string, line: Polyline): Vec2 {
-  const a = line[0]!;
-  const b = line[line.length - 1]!;
-  const ch = normalize(sub(b, a));
-  let n = { x: ch.y, y: -ch.x }; // à droite du sens du tracé
-  const e = enemyCentroid(ctx, units, side);
-  const mid = pointAlong(line, polylineLength(line) / 2);
-  if (e && (n.x * (e.x - mid.x) + n.y * (e.y - mid.y)) < 0) n = { x: -n.x, y: -n.y };
-  if (ch.x === 0 && ch.y === 0) n = { x: 0, y: 1 };
-  return n;
+/** Nombre d'éléments par échelon (au moins un en premier échelon). */
+export function echelonCounts(n: number, e: Echelons): [number, number, number] {
+  if (n <= 0) return [0, 0, 0];
+  const total = e.first + e.second + e.reserve || 1;
+  let n1 = Math.max(1, Math.round((n * e.first) / total));
+  let n2 = Math.round((n * e.second) / total);
+  if (n1 + n2 > n) n2 = Math.max(0, n - n1);
+  if (n1 > n) n1 = n;
+  return [n1, n2, n - n1 - n2];
+}
+
+export interface DefendPlan {
+  tasks: Map<string, Task>;
+  /** Empreinte réelle (après découpe par le terrain). */
+  footprint: Polyline[];
+  /** Sous-zone de chaque élément de combat. */
+  assignments: Map<string, Polyline>;
+  echelon: Map<string, 1 | 2 | 3>;
+  /** Séparations entre échelons (segments en travers de l'empreinte), et cap vers l'ennemi. */
+  bands: Polyline[];
+  facing: number;
+  width_km: number;
+  depth_km: number;
+}
+
+/** Contour lissé d'un ensemble de cellules (le plus grand anneau). */
+function maskRings(ctx: SimContext, cells: ReadonlySet<number>): Polyline[] {
+  const g = ctx.zoneGrid;
+  const s = new Float32Array(g.cols * g.rows).fill(-0.5);
+  for (const i of cells) {
+    const c = i % g.cols;
+    const r = (i - c) / g.cols;
+    let a = 0;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr; const cc = c + dc;
+      if (rr >= 0 && cc >= 0 && rr < g.rows && cc < g.cols && cells.has(rr * g.cols + cc)) a++;
+    }
+    s[i] = a / 9 - 0.5;
+  }
+  return contours(g, s, 2).sort((a, b) => b.length - a.length);
 }
 
 /**
- * Répartit une longueur L entre des éléments au prorata de leurs poids, chacun borné à [min, max] (remplissage itératif).
- * Renvoie les longueurs allouées.
+ * Défendre une zone : `ring` tracé par le joueur. Sans `crossBarriers`, on ne garde que la partie de la zone accessible
+ * depuis l'unité sans franchir la Psel ni un ravin (une zone s'arrête à la rivière).
  */
-export function allocateWidths(L: number, items: readonly { w: number; min: number; max: number }[]): number[] {
-  const n = items.length;
-  const alloc = new Array<number>(n).fill(0);
-  const fixed = new Array<boolean>(n).fill(false);
-  for (let iter = 0; iter < n + 1; iter++) {
-    const used = alloc.reduce((s, a, i) => s + (fixed[i] ? a : 0), 0);
-    const free = items.map((_, i) => i).filter((i) => !fixed[i]);
-    if (free.length === 0) break;
-    const wsum = free.reduce((s, i) => s + Math.max(1e-9, items[i]!.w), 0);
-    let changed = false;
-    for (const i of free) alloc[i] = ((L - used) * Math.max(1e-9, items[i]!.w)) / wsum;
-    for (const i of free) {
-      const it = items[i]!;
-      if (alloc[i]! < it.min) { alloc[i] = it.min; fixed[i] = true; changed = true; }
-      else if (alloc[i]! > it.max) { alloc[i] = it.max; fixed[i] = true; changed = true; }
-    }
-    if (!changed) break;
-  }
-  return alloc;
-}
-
-export interface HoldPlan {
-  tasks: Map<string, Task>;
-  /** Segment attribué à chaque élément de premier échelon (aperçu). */
-  assignments: Map<string, Polyline>;
-  reserve: string[];
-}
-
-/** Ligne à tenir par une unité ou une formation (C §6.2). */
-export function planHold(
-  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, line: Polyline, orderId: string,
-  reserveFraction = DEFAULT_RESERVE_FRACTION,
-): HoldPlan {
+export function planDefend(
+  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, ring: Polyline, orderId: string,
+  echelons: Echelons, crossBarriers = false,
+): DefendPlan {
   const v = ctx.views.get(target);
-  const out: HoldPlan = { tasks: new Map(), assignments: new Map(), reserve: [] };
-  if (!v || line.length < 2) return out;
-  const side = v.def.side;
-  const L = polylineLength(line);
-  const n = lineNormalTowardEnemy(ctx, units, side, line);
-  const back = (p: Vec2, d: number): Vec2 => ({ x: p.x - n.x * d, y: p.y - n.y * d });
-  const facing = bearingDeg({ x: 0, y: 0 }, n);
+  const empty: DefendPlan = { tasks: new Map(), footprint: [], assignments: new Map(), echelon: new Map(), bands: [], facing: 0, width_km: 0, depth_km: 0 };
+  const origin = unitPos(ctx, units, target);
+  if (!v || !origin || ring.length < 3) return empty;
+  const g = ctx.zoneGrid;
+  const bar = ctx.zoneBarriers;
+  const inside = new Set<number>();
+  rasterizePolygon(g, [ring], (i) => { if (bar[i] !== 2 || crossBarriers) inside.add(i); });
+  if (inside.size === 0) return empty;
+  let cells: Set<number>;
+  if (crossBarriers) cells = inside;
+  else {
+    // Remplissage depuis la cellule de la zone la plus proche de l'unité (4 voisins, sans franchir de barrière).
+    let start = cellIndex(g, origin);
+    if (!inside.has(start)) {
+      let bd = Infinity;
+      for (const i of [...inside].sort((a, b) => a - b)) { const d = dist(cellPos(g, i), origin); if (d < bd) { bd = d; start = i; } }
+    }
+    cells = new Set([start]);
+    const stack = [start];
+    while (stack.length) {
+      const i = stack.pop()!;
+      const c = i % g.cols;
+      for (const j of [i + 1, i - 1, i + g.cols, i - g.cols]) {
+        if (j < 0 || j >= g.cols * g.rows || cells.has(j) || !inside.has(j)) continue;
+        if ((j === i + 1 && c === g.cols - 1) || (j === i - 1 && c === 0)) continue;
+        if (bar[j] && !bar[i]) continue; // on ne franchit ni la Psel ni un ravin
+        cells.add(j);
+        stack.push(j);
+      }
+    }
+  }
+  const sorted = [...cells].sort((a, b) => a - b);
+  let cx = 0;
+  let cy = 0;
+  for (const i of sorted) { const p = cellPos(g, i); cx += p.x; cy += p.y; }
+  const center = { x: cx / sorted.length, y: cy / sorted.length };
+  const enemy = enemyCentroid(ctx, units, v.def.side);
+  const f = enemy && dist(enemy, center) > 1 ? normalize(sub(enemy, center)) : { x: 0, y: 1 };
+  const sd = { x: -f.y, y: f.x };
+  const A = (p: Vec2): number => (p.x - center.x) * f.x + (p.y - center.y) * f.y;
+  const W = (p: Vec2): number => (p.x - center.x) * sd.x + (p.y - center.y) * sd.y;
+  let amin = Infinity, amax = -Infinity, wmin = Infinity, wmax = -Infinity;
+  for (const i of sorted) { const p = cellPos(g, i); const a = A(p); const w = W(p); amin = Math.min(amin, a); amax = Math.max(amax, a); wmin = Math.min(wmin, w); wmax = Math.max(wmax, w); }
+  const depth = Math.max(g.cell, amax - amin + g.cell);
+  const width = Math.max(g.cell, wmax - wmin + g.cell);
+  const at = (a: number, w: number): Vec2 => ({ x: center.x + f.x * a + sd.x * w, y: center.y + f.y * a + sd.y * w });
+  const facing = bearingDeg({ x: 0, y: 0 }, f);
+
   const leaves = v.leaves.filter((id) => units[id]?.pos);
   const fighters = leaves.filter((id) => holdsFront(ctx.defsById.get(id)!));
   const support = leaves.filter((id) => !holdsFront(ctx.defsById.get(id)!));
+  // Les plus avancés forment le premier échelon.
+  const order = [...fighters].sort((a, b) => (A(units[b]!.pos!) - A(units[a]!.pos!)) || byId(a, b));
+  const [n1, n2] = v.isLeaf ? [1, 0] : echelonCounts(order.length, echelons);
+  const groups: string[][] = [order.slice(0, n1), order.slice(n1, n1 + n2), order.slice(n1 + n2)];
+  // Bandes de profondeur : premier échelon devant (40 %), second au milieu (30 %), réserve à l'arrière.
+  const cut1 = amax - (n2 + groups[2]!.length === 0 ? depth : depth * 0.4);
+  const cut2 = amax - (groups[2]!.length === 0 ? depth : depth * 0.7);
+  const bandOf = (a: number): 1 | 2 | 3 => (a >= cut1 ? 1 : a >= cut2 && n2 > 0 ? 2 : groups[2]!.length ? 3 : n2 > 0 ? 2 : 1);
+  const out: DefendPlan = { ...empty, facing, width_km: width / 1000, depth_km: depth / 1000 };
+  out.footprint = maskRings(ctx, cells);
+  if (groups[2]!.length || n2 > 0) out.bands.push([at(cut1, wmin - g.cell), at(cut1, wmax + g.cell)]);
+  if (n2 > 0 && groups[2]!.length) out.bands.push([at(cut2, wmin - g.cell), at(cut2, wmax + g.cell)]);
 
-  // Réserve : les éléments les plus éloignés de la ligne (ils arriveraient les derniers).
-  let reserveCount = fighters.length >= 3 ? Math.round(fighters.length * reserveFraction) : 0;
-  reserveCount = Math.max(0, Math.min(fighters.length - 1, reserveCount));
-  const byDistance = [...fighters].sort((a, b) => (distPointPolyline(units[b]!.pos!, line) - distPointPolyline(units[a]!.pos!, line)) || byId(a, b));
-  const reserve = new Set(byDistance.slice(0, reserveCount));
-  out.reserve = [...reserve].sort(byId);
-  const front = fighters.filter((id) => !reserve.has(id));
-
-  // Ordre le long de la ligne : par sous-formation (place de la sous-formation), puis par position de l'élément.
-  const along = (p: Vec2): number => projectOnPolyline(p, line).along;
-  const groupOf = (id: string): string => {
-    const anc = ctx.views.get(id)!.ancestors;
-    const k = anc.indexOf(target);
-    return k >= 0 && k + 1 < anc.length ? anc[k + 1]! : id;
-  };
-  const groupPos = (g: string): Vec2 => unitPos(ctx, units, g) ?? units[g]!.pos!;
-  front.sort((a, b) => (along(groupPos(groupOf(a))) - along(groupPos(groupOf(b)))) || (along(units[a]!.pos!) - along(units[b]!.pos!)) || byId(a, b));
-
-  // Largeurs : au prorata de la valeur de combat, bornées par les largeurs possibles en défense.
-  const items = front.map((id) => {
-    const r = frontageRange(ctx.defsById.get(id)!, "defend", ctx.scenario.scale.levels);
-    return { w: Math.max(1, effectiveValue(units[id]!, ctx.catalog)), min: r.min, max: r.max };
+  groups.forEach((list, k) => {
+    if (!list.length) return;
+    const band = (k + 1) as 1 | 2 | 3;
+    const bandCells = sorted.filter((i) => bandOf(A(cellPos(g, i))) === band);
+    const pool = bandCells.length ? bandCells : sorted;
+    let bw0 = Infinity, bw1 = -Infinity;
+    for (const i of pool) { const w = W(cellPos(g, i)); bw0 = Math.min(bw0, w); bw1 = Math.max(bw1, w); }
+    // Secteurs latéraux au prorata de la valeur de combat, dans l'ordre des positions actuelles.
+    const items = [...list].sort((a, b) => (W(units[a]!.pos!) - W(units[b]!.pos!)) || byId(a, b));
+    const weights = items.map((id) => Math.max(1, effectiveValue(units[id]!, ctx.catalog)));
+    const total = weights.reduce((s2, x) => s2 + x, 0);
+    let w0 = bw0 - g.cell / 2;
+    items.forEach((id, n) => {
+      const w1 = n === items.length - 1 ? bw1 + g.cell : w0 + ((bw1 - bw0 + g.cell) * weights[n]!) / total;
+      const mine = new Set(pool.filter((i) => { const w = W(cellPos(g, i)); return w >= w0 && w < w1; }));
+      const sub0 = mine.size ? mine : new Set(pool);
+      let sx = 0, sy = 0;
+      const subSorted = [...sub0].sort((a, b) => a - b);
+      for (const i of subSorted) { const p = cellPos(g, i); sx += p.x; sy += p.y; }
+      let dest = { x: sx / subSorted.length, y: sy / subSorted.length };
+      if (!sub0.has(cellIndex(g, dest))) {
+        let bd = Infinity;
+        for (const i of subSorted) { const d = dist(cellPos(g, i), dest); if (d < bd) { bd = d; dest = cellPos(g, i); } }
+      }
+      const rings = maskRings(ctx, sub0);
+      const area = (sub0.size * g.cell * g.cell) / 1e6;
+      let a0 = Infinity, a1 = -Infinity;
+      for (const i of subSorted) { const a = A(cellPos(g, i)); a0 = Math.min(a0, a); a1 = Math.max(a1, a); }
+      const zone: TaskZone = { ring: rings[0] ?? [], width_km: (w1 - w0) / 1000, depth_km: (a1 - a0 + g.cell) / 1000, area_km2: area };
+      out.echelon.set(id, band);
+      if (rings[0]) out.assignments.set(id, rings[0]);
+      const t = moveTask(ctx, units, id, dest, orderId, { kind: band === 3 ? "reserve" : "defend", facing, posture: band === 3 ? "reserve" : "defend", ...(band === 3 ? {} : { zone }) });
+      if (t) out.tasks.set(id, t);
+      w0 = w1;
+    });
   });
-  const widths = v.isLeaf || front.length === 1 ? [Math.min(items[0]?.max ?? L, Math.max(items[0]?.min ?? L, L))] : allocateWidths(L, items);
-  const total = widths.reduce((s, w) => s + w, 0);
-  // Créneaux : trous répartis si la ligne est trop longue ; recouvrement si elle est trop courte.
-  let cursor = 0;
-  const gap = front.length ? (L - total) / front.length : 0;
-  front.forEach((id, i) => {
-    const w = widths[i]!;
-    const slot = gap >= 0 ? w + gap : (L * w) / total;
-    const c = cursor + slot / 2;
-    cursor += slot;
-    const seg = slice(line, Math.max(0, c - w / 2), Math.min(L, c + w / 2));
-    const mid = pointAlong(line, c);
-    out.assignments.set(id, seg);
-    const t = moveTask(ctx, units, id, back(mid, DEPTH.line), orderId, { kind: "hold", line: seg, facing, posture: "defend" });
+
+  // Soutiens à l'arrière, étalés en largeur (design) : artillerie à 25 % de la profondeur, QG à 15 %, autres à 35 %.
+  const rear = [...support].sort(byId);
+  rear.forEach((id, k) => {
+    const d = ctx.defsById.get(id)!;
+    const frac = d.isHQ ? 0.15 : d.branch === "artillery" || d.branch === "rocketArtillery" || d.branch === "spArtillery" ? 0.25 : 0.35;
+    const lat = wmin + ((k + 0.5) / rear.length) * (wmax - wmin);
+    let p = at(amin + depth * frac, d.isHQ && d.hqOf === target ? (wmin + wmax) / 2 : lat);
+    if (!cells.has(cellIndex(g, p))) {
+      let bd = Infinity;
+      for (const i of sorted) { const q = cellPos(g, i); const dd = dist(q, p); if (dd < bd) { bd = dd; p = q; } }
+    }
+    const t = moveTask(ctx, units, id, p, orderId, { facing, posture: "defend" });
     if (t) out.tasks.set(id, t);
   });
+  return out;
+}
 
-  // Secteur de chaque sous-formation (milieu de ses segments), pour placer ses soutiens et sa réserve.
-  const sectorMid = (formation: string | null): Vec2 => {
-    const ids = formation ? front.filter((id) => ctx.views.get(id)!.ancestors.includes(formation) || id === formation) : [];
-    if (!ids.length) return pointAlong(line, L / 2);
-    let x = 0;
-    let y = 0;
-    for (const id of ids) {
-      const s = out.assignments.get(id)!;
-      const m = pointAlong(s, polylineLength(s) / 2);
-      x += m.x; y += m.y;
-    }
-    return { x: x / ids.length, y: y / ids.length };
-  };
-  const lateral = (k: number, count: number): number => (k - (count - 1) / 2) * DEPTH.spread;
-  const tangent = { x: -n.y, y: n.x };
-  const placeBehind = (ids: string[], depth: (id: string) => number, posture: (id: string) => Posture, withFront: boolean): void => {
-    const groups = new Map<string, string[]>();
-    for (const id of [...ids].sort(byId)) {
-      const g = ctx.defsById.get(id)!.originalParentId ?? "";
-      groups.set(g, [...(groups.get(g) ?? []), id]);
-    }
-    for (const [g, list] of groups) {
-      const anchor = sectorMid(g || null);
-      list.forEach((id, k) => {
-        const off = lateral(k, list.length);
-        const p = back({ x: anchor.x + tangent.x * off, y: anchor.y + tangent.y * off }, depth(id));
-        const extra = withFront ? { kind: "hold" as const, facing, posture: posture(id) } : { facing, posture: posture(id) };
-        const t = moveTask(ctx, units, id, p, orderId, extra);
-        if (t) out.tasks.set(id, t);
-      });
-    }
-  };
-  placeBehind([...reserve], () => DEPTH.reserve, () => "reserve", true);
-  placeBehind(support, (id) => {
-    const b = ctx.defsById.get(id)!.branch;
-    if (ctx.defsById.get(id)!.isHQ) return DEPTH.hq;
-    return b === "artillery" || b === "rocketArtillery" || b === "spArtillery" ? DEPTH.artillery : DEPTH.support;
-  }, (id) => units[id]!.posture === "march" ? "defend" : units[id]!.posture, false);
+export interface AttackPlan { tasks: Map<string, Task>; echelon: Map<string, 1 | 2 | 3> }
+
+/** Attaque le long d'un axe : premier échelon jusqu'au bout, second à 60 %, réserve à 25 % ; soutiens sur place. */
+export function planAttack(
+  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, axis: Polyline, orderId: string, echelons: Echelons,
+): AttackPlan {
+  const v = ctx.views.get(target);
+  const out: AttackPlan = { tasks: new Map(), echelon: new Map() };
+  if (!v || axis.length < 2) return out;
+  const L = polylineLength(axis);
+  const end = axis[axis.length - 1]!;
+  const tangentAt = (d: number): Vec2 => normalize(sub(pointAlong(axis, Math.min(L, d + 50)), pointAlong(axis, Math.max(0, d - 50))));
+  const fighters = v.leaves.filter((id) => units[id]?.pos && holdsFront(ctx.defsById.get(id)!));
+  const order = [...fighters].sort((a, b) => (dist(units[a]!.pos!, end) - dist(units[b]!.pos!, end)) || byId(a, b));
+  const [n1, n2] = v.isLeaf ? [1, 0] : echelonCounts(order.length, echelons);
+  const groups = [order.slice(0, n1), order.slice(n1, n1 + n2), order.slice(n1 + n2)];
+  const stops = [1, 0.6, 0.25];
+  groups.forEach((list, k) => {
+    const d = L * stops[k]!;
+    const t = tangentAt(d);
+    const nrm = { x: -t.y, y: t.x };
+    const base = pointAlong(axis, d);
+    const facing = bearingDeg({ x: 0, y: 0 }, t);
+    list.forEach((id, n) => {
+      const off = (n - (list.length - 1) / 2) * 500; // design : 500 m entre éléments
+      const dest = { x: base.x + nrm.x * off, y: base.y + nrm.y * off };
+      // Points de passage : les sommets intermédiaires de l'axe avant la destination, décalés de la même façon.
+      let acc = 0;
+      const via: Vec2[] = [];
+      for (let i = 1; i < axis.length - 1; i++) {
+        acc += dist(axis[i - 1]!, axis[i]!);
+        if (acc < d - 1) via.push({ x: axis[i]!.x + nrm.x * off, y: axis[i]!.y + nrm.y * off });
+      }
+      const posture: Posture = k === 0 ? "attack" : k === 1 ? "advance" : "reserve";
+      const task = moveTask(ctx, units, id, dest, orderId, { kind: k === 2 ? "reserve" : "attack", facing, posture, via });
+      if (task) { out.tasks.set(id, task); out.echelon.set(id, (k + 1) as 1 | 2 | 3); }
+    });
+  });
   return out;
 }

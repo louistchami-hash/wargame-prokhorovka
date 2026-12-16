@@ -65,7 +65,11 @@ export const UnitState = z.strictObject({
   // Uniquement pour les éléments manœuvrables.
   pos: Vec2.optional(),
   facing: Deg.optional(),
-  front: z.strictObject({ line: Polyline, width_km: z.number().nonnegative() }).optional(),
+  /**
+   * Zone de responsabilité (C §6 révisé) : surface tenue, avec sa largeur face à l'ennemi et sa profondeur. Seulement pour
+   * un élément qui défend une zone ; la densité se calcule sur cette surface.
+   */
+  zone: z.strictObject({ ring: Polyline, facing: Deg, width_km: z.number().nonnegative(), depth_km: z.number().nonnegative(), area_km2: z.number().nonnegative() }).optional(),
   path: Polyline.optional(),
   // Pour tous.
   posture: Posture,

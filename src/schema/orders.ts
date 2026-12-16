@@ -30,12 +30,19 @@ const fireArea = z.union([
 ]);
 
 const MoveSpec = z.strictObject({ kind: z.literal("move"), dest: Vec2, route: z.enum(["road", "fastest", "covered"]), facing: Deg.optional() });
-const AttackSpec = z.strictObject({ kind: z.literal("attack"), axis: Polyline, objective: Vec2.optional(), intensity: z.enum(["probe", "normal", "allOut"]) });
-const HoldSpec = z.strictObject({
-  kind: z.literal("hold"), line: Polyline, reserveFraction: z.number().min(0).max(1).optional(), assignments: z.record(UnitId, Polyline).optional(),
+/** Parts des échelons (design) : premier, second, réserve (somme 1). */
+export const Echelons = z.strictObject({ first: z.number().min(0).max(1), second: z.number().min(0).max(1), reserve: z.number().min(0).max(1) });
+export type Echelons = z.infer<typeof Echelons>;
+/** Attaque : axe tracé (depuis l'unité), premier échelon devant, second derrière (C §7 révisé). */
+const AttackSpec = z.strictObject({ kind: z.literal("attack"), axis: Polyline, objective: Vec2.optional(), intensity: z.enum(["probe", "normal", "allOut"]), echelons: Echelons.optional() });
+/**
+ * Défendre une zone (empreinte, C §6 révisé) : contour tracé, coupé par le terrain (Psel, ravins) sauf `crossBarriers`.
+ * Le QG répartit ses éléments en échelons dans la profondeur ; `assignments` : sous-zone de chaque élément (aperçu).
+ */
+const DefendSpec = z.strictObject({
+  kind: z.literal("defend"), zone: Polyline, crossBarriers: z.boolean().optional(), echelons: Echelons.optional(),
+  assignments: z.record(UnitId, Polyline).optional(),
 });
-/** Poignées d'extrémité de la bande de front. */
-const FrontageSpec = z.strictObject({ kind: z.literal("frontage"), width_km: z.number().positive(), line: Polyline.optional() });
 const PostureSpec = z.strictObject({ kind: z.literal("posture"), posture: Posture, localCounterattack: z.boolean() });
 const FireSpec = z.strictObject({
   kind: z.literal("fire"), mission: z.enum(["preparation", "support", "counterbattery", "harass"]), area: fireArea,
@@ -45,7 +52,7 @@ const FireSpec = z.strictObject({
 const ReattachSpec = z.strictObject({ kind: z.literal("reattach"), newParent: UnitId });
 const FormGroupSpec = z.strictObject({ kind: z.literal("formGroup"), members: z.array(UnitId).min(1), leaderHQ: UnitId, name: z.string().min(1) });
 
-export const OrderSpec = z.discriminatedUnion("kind", [MoveSpec, AttackSpec, HoldSpec, FrontageSpec, PostureSpec, FireSpec, ReattachSpec, FormGroupSpec]);
+export const OrderSpec = z.discriminatedUnion("kind", [MoveSpec, AttackSpec, DefendSpec, PostureSpec, FireSpec, ReattachSpec, FormGroupSpec]);
 export type OrderSpec = z.infer<typeof OrderSpec>;
 
 const baseShape = {
@@ -63,7 +70,7 @@ const baseShape = {
 };
 
 export const Order = z.discriminatedUnion("kind", [
-  MoveSpec.extend(baseShape), AttackSpec.extend(baseShape), HoldSpec.extend(baseShape), FrontageSpec.extend(baseShape),
+  MoveSpec.extend(baseShape), AttackSpec.extend(baseShape), DefendSpec.extend(baseShape),
   PostureSpec.extend(baseShape), FireSpec.extend(baseShape), ReattachSpec.extend(baseShape), FormGroupSpec.extend(baseShape),
 ]);
 export type Order = z.infer<typeof Order>;

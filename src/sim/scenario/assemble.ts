@@ -5,7 +5,7 @@
 import type { EquipmentCatalog, EquipmentType, Inventory, OobFile, ScenarioFile, ToeFile, UnitDef, UnitState } from "../../schema";
 import { applyOptions, resolveChoices } from "./applyOptions";
 import { updateCommandLinks } from "../systems/command";
-import { deployInitialFronts } from "../systems/front";
+import { initialFacing } from "../systems/front";
 import { buildInitialState, type Placement } from "./buildInitialState";
 
 export interface ScenarioInputs {
@@ -44,8 +44,8 @@ export function assembleScenario(input: ScenarioInputs): AssembledScenario {
     categoryOf: (id) => catalogMap.get(id)?.category,
   });
   const defsById = new Map(defs.map((d) => [d.id, d]));
-  // Fronts et caps de départ, liens au QG (C §5.3, §6).
-  deployInitialFronts(states, defsById, input.scenario.scale.levels);
+  // Caps de départ, liens au QG (C §5.3).
+  initialFacing(states, defsById);
   updateCommandLinks(states, defsById, input.scenario.scale.levels);
   return { choices, defs, defsById, inventories, states, catalog: catalogMap, notes };
 }

@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { EquipmentId, MobilityClass, Polyline, Provenance, SideId, sourced, SourcedNumber, UnitId, Vec2 } from "./common";
 import { EquipmentCategory } from "./equipment";
-import { Condition } from "./orders";
+import { Condition, Echelons } from "./orders";
 import { Branch, LevelDef, UnitDef, UnitState } from "./units";
 
 export const WeatherHour = z.strictObject({
@@ -157,6 +157,8 @@ export const SideConfig = z.strictObject({
   withdrawals: z.array(z.strictObject({ unit: UnitId, at: Condition, prov: Provenance })),
   /** Fichier du plan d'IA (ai-plan.de.json, ai-plan.su.json). */
   aiPlan: z.string(),
+  /** Doctrine (design) : parts des échelons par défaut en défense et en attaque. */
+  doctrine: z.strictObject({ defend: Echelons, attack: Echelons, prov: Provenance }).optional(),
   /** État moral et physique de départ (0..100), par défaut pour le camp puis par division. */
   conditionDefault: z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance }).optional(),
   conditionByDivision: z.record(UnitId, z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance })).optional(),

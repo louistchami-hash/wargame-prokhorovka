@@ -56,7 +56,7 @@ export type GameStateSaved = z.infer<typeof GameStateSaved>;
 
 export const ReplayFrame = z.strictObject({
   minute: z.number().int(),
-  units: z.record(UnitId, z.strictObject({ pos: Vec2, front: Polyline.optional(), strength: z.number() })),
+  units: z.record(UnitId, z.strictObject({ pos: Vec2, zone: Polyline.optional(), strength: z.number() })),
   contacts: z.array(z.strictObject({ a: UnitId, b: UnitId, zone: Polyline, intensity: z.number() })),
   fire: z.array(z.strictObject({ from: Vec2, to: Vec2, kind: z.enum(["direct", "indirect"]) })),
 });

@@ -2,15 +2,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TerrainData } from "../../src/schema";
-import { dist, distPointPolyline, polylineLength } from "../../src/sim/core/geom";
+import { dist, distPointPolyline } from "../../src/sim/core/geom";
 import { stateHash } from "../../src/sim/core/hash";
 import { createContext } from "../../src/sim/game/context";
-import { allocateWidths } from "../../src/sim/game/plan";
+import { echelonCounts, planDefend } from "../../src/sim/game/plan";
 import { createSandbox, issueOrder, stepSandbox } from "../../src/sim/game/sandbox";
 import { buildUnitViews } from "../../src/sim/scenario/unitViews";
 import { linkQuality } from "../../src/sim/systems/command";
 import { cellOf } from "../../src/sim/systems/costGrid";
-import { frontageRange, holdsFront } from "../../src/sim/systems/front";
+import { cellIndex } from "../../src/sim/systems/fields";
+import { InfluenceModel } from "../../src/sim/systems/influence";
+import { visibleUnits } from "../../src/sim/scenario/unitViews";
 import { findPath } from "../../src/sim/systems/pathfind";
 import { loadAssembled, scenarioDir } from "../../tools/lib/scenario-files";
 
@@ -49,18 +51,32 @@ describe("grille de coût et chemins", () => {
   });
 });
 
-describe("fronts et liens au QG", () => {
-  it("chaque élément de combat a un front de départ dans ses largeurs possibles, orienté vers l'ennemi", () => {
-    let n = 0;
-    for (const [id, s] of Object.entries(a.states)) {
-      const d = a.defsById.get(id)!;
-      if (!holdsFront(d) || s.posture === "reserve") { expect(s.front).toBeUndefined(); continue; }
-      const r = frontageRange(d, s.posture, a.scenario.scale.levels);
-      expect(s.front!.width_km * 1000).toBeGreaterThanOrEqual(Math.min(r.min, r.opt) - 1e-6);
-      expect(s.front!.width_km * 1000).toBeLessThanOrEqual(r.max + 1e-6);
-      n++;
+describe("zones, territoire et liens au QG", () => {
+  const model = new InfluenceModel(terrain, ctx.zoneGrid, ctx.zoneBarriers, a.defsById, a.catalog);
+  it("aucune zone au départ ; un cap vers l'ennemi pour chaque élément", () => {
+    for (const s of Object.values(a.states)) { expect(s.zone).toBeUndefined(); expect(s.facing).toBeTypeOf("number"); }
+  });
+
+  it("zones d'un même camp sans superposition, et arrêtées par la Psel", () => {
+    const vis = visibleUnits(views, 3);
+    const zones = model.zones(vis, views, a.states, 3);
+    const n = ctx.zoneGrid.cols * ctx.zoneGrid.rows;
+    for (const side of ["DE", "SU"]) {
+      const count = new Uint8Array(n);
+      for (const z of zones.filter((x) => x.side === side)) for (let i = 0; i < n; i++) if (z.s[i]! > 0) count[i]!++;
+      expect(Math.max(...count)).toBeLessThanOrEqual(1);
     }
-    expect(n).toBeGreaterThan(60);
+    // Aucune cellule de la Psel n'appartient à une zone.
+    for (const z of zones) for (let i = 0; i < n; i++) if (ctx.zoneBarriers[i] === 2) expect(z.s[i]! > 0).toBe(false);
+  });
+
+  it("territoire à trois états : contrôlé par chaque camp et disputé entre eux", () => {
+    const t = model.territory(a.states);
+    const count = [0, 0, 0, 0];
+    for (const v of t) count[v]!++;
+    expect(count[1]).toBeGreaterThan(500);
+    expect(count[2]).toBeGreaterThan(500);
+    expect(count[3]).toBeGreaterThan(50);
   });
 
   it("qualité du lien : 1 dans le rayon, nulle à deux rayons", () => {
@@ -71,11 +87,10 @@ describe("fronts et liens au QG", () => {
 });
 
 describe("ordres et bac à sable", () => {
-  it("allocation des largeurs : au prorata, bornée", () => {
-    const w = allocateWidths(3000, [{ w: 1, min: 300, max: 2500 }, { w: 3, min: 300, max: 1000 }, { w: 1, min: 300, max: 2500 }]);
-    expect(w[1]).toBe(1000);
-    expect(w[0]).toBeCloseTo(1000);
-    expect(w.reduce((s, x) => s + x, 0)).toBeCloseTo(3000);
+  it("échelons : parts arrondies, au moins un élément en premier échelon", () => {
+    expect(echelonCounts(18, { first: 0.7, second: 0.2, reserve: 0.1 })).toEqual([13, 4, 1]);
+    expect(echelonCounts(1, { first: 0.6, second: 0.15, reserve: 0.25 })).toEqual([1, 0, 0]);
+    expect(echelonCounts(4, { first: 0.6, second: 0.15, reserve: 0.25 })).toEqual([2, 1, 1]);
   });
 
   it("un bataillon de chars avance d'environ 1 à 2,5 km en 10 minutes et se déploie à l'arrivée", () => {
@@ -88,36 +103,48 @@ describe("ordres et bac à sable", () => {
     expect(d).toBeGreaterThan(800);
     expect(d).toBeLessThan(2600);
     expect(st.units[id]!.posture).toBe("march");
-    expect(st.units[id]!.front).toBeUndefined();
     st = stepSandbox(ctx, st, 60);
     expect(st.tasks[id]).toBeUndefined();
-    expect(st.units[id]!.front).toBeDefined();
+    expect(st.units[id]!.posture).toBe("defend");
     expect(st.minute).toBe(70);
   });
 
-  it("ligne tenue par une brigade : répartition, réserve, soutiens derrière", () => {
+  it("défendre une zone : coupée par la Psel, échelons dans la profondeur, sous-zones sans superposition", () => {
+    const c = views.get("su.18tk")!.pos;
+    // Zone tracée qui déborde au-delà de la Psel (au nord du 18e Corps).
+    const ring = [{ x: c.x - 3000, y: c.y - 3500 }, { x: c.x + 3000, y: c.y - 3500 }, { x: c.x + 3000, y: c.y + 2500 }, { x: c.x - 3000, y: c.y + 2500 }];
+    const plan = planDefend(ctx, a.states, "su.18tk", ring, "o1", { first: 0.7, second: 0.2, reserve: 0.1 });
+    const g = ctx.zoneGrid;
+    expect(plan.footprint.length).toBeGreaterThan(0);
+    // Coupée par la Psel : plus petite que la zone tracée, et plus petite qu'avec franchissement explicite.
+    const area = (r: { x: number; y: number }[]): number => Math.abs(r.reduce((s2, p, i) => { const q = r[(i + 1) % r.length]!; return s2 + p.x * q.y - q.x * p.y; }, 0)) / 2;
+    const crossing = planDefend(ctx, a.states, "su.18tk", ring, "o1", { first: 0.7, second: 0.2, reserve: 0.1 }, true);
+    expect(area(plan.footprint[0]!)).toBeLessThan(area(ring) * 0.9);
+    expect(area(plan.footprint[0]!)).toBeLessThan(area(crossing.footprint[0]!));
+    for (const t of plan.tasks.values()) expect(ctx.zoneBarriers[cellIndex(g, t.dest)]).not.toBe(2);
+    const ech = [...plan.echelon.values()];
+    expect(ech.filter((e) => e === 1).length).toBeGreaterThan(ech.filter((e) => e === 2).length);
+    expect(ech).toContain(3);
     let st = createSandbox(ctx, a.states);
-    const v = views.get("su.29tk.32")!;
-    const c = v.pos;
-    const line = [{ x: c.x - 1500, y: c.y - 1500 }, { x: c.x + 1500, y: c.y - 2500 }];
-    st = issueOrder(ctx, st, { kind: "hold", target: "su.29tk.32", line });
-    const order = st.orders[0]!;
-    expect(order.kind).toBe("hold");
-    const assigned = Object.keys((order as { assignments: Record<string, unknown> }).assignments);
-    const fighters = v.leaves.filter((l) => holdsFront(a.defsById.get(l)!));
-    expect(assigned.length).toBeGreaterThan(0);
-    expect(assigned.length).toBeLessThan(fighters.length + 1);
-    for (const l of v.leaves) expect(st.tasks[l], l).toBeDefined();
-    st = stepSandbox(ctx, st, 120);
-    for (const l of assigned) {
-      expect(st.tasks[l]).toBeUndefined();
-      const f = st.units[l]!.front!;
-      expect(distPointPolyline(f.line[0]!, line)).toBeLessThan(5);
-      expect(f.width_km).toBeGreaterThan(0.2);
-    }
-    // Total tenu ≤ longueur de la ligne (+ marge de recouvrement nulle ici).
-    const held = assigned.reduce((s, l) => s + polylineLength(st.units[l]!.front!.line), 0);
-    expect(held).toBeLessThanOrEqual(polylineLength(line) + 1);
+    st = issueOrder(ctx, st, { kind: "defend", target: "su.18tk", zone: ring });
+    expect(st.orders[0]!.kind).toBe("defend");
+    st = stepSandbox(ctx, st, 180);
+    const held = views.get("su.18tk")!.leaves.filter((l) => st.units[l]!.zone);
+    expect(held.length).toBeGreaterThan(5);
+    for (const l of held) expect(st.units[l]!.zone!.area_km2).toBeGreaterThan(0);
+  });
+
+  it("attaque : premier échelon vers le bout de l'axe, second derrière", () => {
+    let st = createSandbox(ctx, a.states);
+    const c = views.get("su.29tk")!.pos;
+    const axis = [c, { x: c.x - 2500, y: c.y - 1500 }, { x: c.x - 4500, y: c.y - 3000 }];
+    st = issueOrder(ctx, st, { kind: "attack", target: "su.29tk", axis });
+    const tasks = Object.values(st.tasks);
+    const end = axis[2]!;
+    const d = tasks.map((t) => dist(t.dest, end)).sort((x, y) => x - y);
+    expect(tasks.some((t) => t.posture === "attack")).toBe(true);
+    expect(tasks.some((t) => t.posture === "advance")).toBe(true);
+    expect(d[0]!).toBeLessThan(1500);
   });
 
   it("un élément éloigné de son QG voit son lien se dégrader", () => {
@@ -135,7 +162,7 @@ describe("ordres et bac à sable", () => {
       let st = createSandbox(ctx, a.states);
       st = issueOrder(ctx, st, { kind: "move", target: "de.lssah", dest: { x: 2500, y: 2500 } });
       const c = views.get("su.29tk")!.pos;
-      st = issueOrder(ctx, st, { kind: "hold", target: "su.29tk", line: [{ x: c.x - 3000, y: c.y - 2000 }, { x: c.x + 2000, y: c.y - 4000 }] });
+      st = issueOrder(ctx, st, { kind: "defend", target: "su.29tk", zone: [{ x: c.x - 3000, y: c.y - 2000 }, { x: c.x + 2000, y: c.y - 4000 }, { x: c.x + 2500, y: c.y - 1000 }] });
       st = stepSandbox(ctx, st, 10);
       st = stepSandbox(ctx, st, 10);
       return stateHash({ m: st.minute, u: st.units, t: st.tasks });

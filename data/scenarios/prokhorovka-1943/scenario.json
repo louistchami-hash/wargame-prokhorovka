@@ -533,6 +533,22 @@
             "note": "Division d'infanterie de la Heer."
           }
         }
+      },
+      "doctrine": {
+        "defend": {
+          "first": 0.6,
+          "second": 0.15,
+          "reserve": 0.25
+        },
+        "attack": {
+          "first": 0.6,
+          "second": 0.25,
+          "reserve": 0.15
+        },
+        "prov": {
+          "confidence": "design",
+          "note": "Défense allemande en profondeur avec une réserve mobile forte pour la contre-attaque ; à équilibrer."
+        }
       }
     },
     "SU": {
@@ -712,6 +728,22 @@
             "confidence": "design",
             "note": "Usée."
           }
+        }
+      },
+      "doctrine": {
+        "defend": {
+          "first": 0.7,
+          "second": 0.2,
+          "reserve": 0.1
+        },
+        "attack": {
+          "first": 0.65,
+          "second": 0.3,
+          "reserve": 0.05
+        },
+        "prov": {
+          "confidence": "design",
+          "note": "Doctrine soviétique de 1943 : défense en deux échelons, attaque en échelons successifs ; à équilibrer."
         }
       }
     }

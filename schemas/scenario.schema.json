@@ -876,6 +876,99 @@
           "aiPlan": {
             "type": "string"
           },
+          "doctrine": {
+            "type": "object",
+            "properties": {
+              "defend": {
+                "type": "object",
+                "properties": {
+                  "first": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "second": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "reserve": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "reserve"
+                ],
+                "additionalProperties": false
+              },
+              "attack": {
+                "type": "object",
+                "properties": {
+                  "first": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "second": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "reserve": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "reserve"
+                ],
+                "additionalProperties": false
+              },
+              "prov": {
+                "type": "object",
+                "properties": {
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "design"
+                    ]
+                  },
+                  "source": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "defend",
+              "attack",
+              "prov"
+            ],
+            "additionalProperties": false
+          },
           "conditionDefault": {
             "type": "object",
             "properties": {
@@ -1576,10 +1669,10 @@
                               "facing": {
                                 "type": "number"
                               },
-                              "front": {
+                              "zone": {
                                 "type": "object",
                                 "properties": {
-                                  "line": {
+                                  "ring": {
                                     "minItems": 2,
                                     "type": "array",
                                     "items": {
@@ -1599,14 +1692,28 @@
                                       "additionalProperties": false
                                     }
                                   },
+                                  "facing": {
+                                    "type": "number"
+                                  },
                                   "width_km": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "depth_km": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "area_km2": {
                                     "type": "number",
                                     "minimum": 0
                                   }
                                 },
                                 "required": [
-                                  "line",
-                                  "width_km"
+                                  "ring",
+                                  "facing",
+                                  "width_km",
+                                  "depth_km",
+                                  "area_km2"
                                 ],
                                 "additionalProperties": false
                               },

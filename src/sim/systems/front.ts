@@ -1,14 +1,14 @@
 /**
- * Front élastique (partie C §6) : chaque élément de combat tient un segment de front, une largeur réelle en km, orienté
- * vers l'ennemi. Densité = valeur de combat (× état) / largeur tenue.
- * Largeurs : `scale.levels[*].frontage_km` (min, optimale, max par arme) × modificateur de posture (design).
+ * Zones de responsabilité (partie C §6 révisée le 2026-12-16) : un élément de combat qui défend tient une ZONE, avec une
+ * largeur face à l'ennemi et une profondeur ; densité = valeur de combat (× état) / surface.
+ * Largeurs possibles : `scale.levels[*].frontage_km` (min, optimale, max par arme) × modificateur de posture (design).
  * Pur et déterministe.
  */
 import type { EquipmentType, LevelDef, Posture, UnitDef, UnitState, Vec2 } from "../../schema";
-import { bearingDeg, dist, headingVec, perpLeft, type Polyline } from "../core/geom";
+import { bearingDeg, dist } from "../core/geom";
 import { conditionFactor, equipmentValue } from "./combatValue";
 
-/** Armes qui tiennent un front (les QG, l'artillerie, l'antiaérien et les transmissions n'en tiennent pas). */
+/** Armes qui tiennent une zone (les QG, l'artillerie, l'antiaérien et les transmissions n'en tiennent pas). */
 export const FRONT_BRANCHES = new Set<UnitDef["branch"]>([
   "panzer", "panzergrenadier", "tank", "heavyTank", "motorRifle", "mechanized", "rifle", "infantry", "airborne",
   "antitank", "assaultGun", "recon", "engineer", "motorcycle",
@@ -16,7 +16,7 @@ export const FRONT_BRANCHES = new Set<UnitDef["branch"]>([
 
 export const holdsFront = (def: Pick<UnitDef, "branch" | "isHQ">): boolean => !def.isHQ && FRONT_BRANCHES.has(def.branch);
 
-/** Postures sans front tenu : une unité en réserve ou en marche ne tient pas de ligne. */
+/** Postures sans zone tenue : une unité en réserve ou en marche ne défend pas de zone. */
 export const NO_FRONT_POSTURES = new Set<Posture>(["reserve", "march"]);
 
 export interface FrontRange { min: number; opt: number; max: number }
@@ -29,29 +29,19 @@ export function frontageRange(def: Pick<UnitDef, "branch" | "level">, posture: P
   return { min: fr.min * 1000, opt: fr.opt * 1000 * mod, max: fr.max * 1000 };
 }
 
-/** Segment de front droit de largeur w centré en p, perpendiculaire au cap (degrés, 0 = nord). De gauche à droite. */
-export function straightFront(p: Vec2, facingDeg: number, w: number): Polyline {
-  const f = headingVec(facingDeg);
-  const left = perpLeft(f);
-  return [{ x: p.x + left.x * w / 2, y: p.y + left.y * w / 2 }, { x: p.x - left.x * w / 2, y: p.y - left.y * w / 2 }];
-}
-
 /** Valeur de combat effective (matériel × état). */
 export function effectiveValue(s: UnitState, catalog: ReadonlyMap<string, EquipmentType>): number {
   return equipmentValue(s.equipment, catalog).total * conditionFactor(s);
 }
 
-/** Densité du front : valeur de combat effective par km tenu (0 sans front). */
-export function frontDensity(s: UnitState, catalog: ReadonlyMap<string, EquipmentType>): number {
-  if (!s.front || s.front.width_km <= 0) return 0;
-  return effectiveValue(s, catalog) / s.front.width_km;
+/** Densité d'une zone tenue : valeur de combat effective par km² (0 sans zone). */
+export function zoneDensity(s: UnitState, catalog: ReadonlyMap<string, EquipmentType>): number {
+  if (!s.zone || s.zone.area_km2 <= 0) return 0;
+  return effectiveValue(s, catalog) / s.zone.area_km2;
 }
 
-/**
- * Fronts de départ : chaque élément de combat fait face à l'élément ennemi le plus proche, sur sa largeur optimale
- * (selon sa posture). Les éléments en réserve et les autres éléments n'ont qu'un cap.
- */
-export function deployInitialFronts(states: Record<string, UnitState>, defsById: ReadonlyMap<string, UnitDef>, levels: readonly LevelDef[]): void {
+/** Caps de départ : chaque élément fait face à l'élément ennemi le plus proche. Aucune zone tant qu'aucun ordre n'en donne. */
+export function initialFacing(states: Record<string, UnitState>, defsById: ReadonlyMap<string, UnitDef>): void {
   const ids = Object.keys(states).sort();
   const bySide = new Map<string, { id: string; pos: Vec2 }[]>();
   for (const id of ids) {
@@ -74,9 +64,5 @@ export function deployInitialFronts(states: Record<string, UnitState>, defsById:
       }
     }
     s.facing = best ? bearingDeg(s.pos, best) : 0;
-    if (holdsFront(d) && !NO_FRONT_POSTURES.has(s.posture)) {
-      const w = frontageRange(d, s.posture, levels).opt;
-      s.front = { line: straightFront(s.pos, s.facing, w), width_km: w / 1000 };
-    }
   }
 }

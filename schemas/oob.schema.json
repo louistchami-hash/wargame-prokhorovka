@@ -501,10 +501,10 @@
           "facing": {
             "type": "number"
           },
-          "front": {
+          "zone": {
             "type": "object",
             "properties": {
-              "line": {
+              "ring": {
                 "minItems": 2,
                 "type": "array",
                 "items": {
@@ -524,14 +524,28 @@
                   "additionalProperties": false
                 }
               },
+              "facing": {
+                "type": "number"
+              },
               "width_km": {
+                "type": "number",
+                "minimum": 0
+              },
+              "depth_km": {
+                "type": "number",
+                "minimum": 0
+              },
+              "area_km2": {
                 "type": "number",
                 "minimum": 0
               }
             },
             "required": [
-              "line",
-              "width_km"
+              "ring",
+              "facing",
+              "width_km",
+              "depth_km",
+              "area_km2"
             ],
             "additionalProperties": false
           },
