@@ -6,6 +6,7 @@
  * - glisser un pion : ordre de mouvement (chemin prévisualisé) ; la sélection suit si le pion en fait partie ;
  * - clic droit glissé EN BOUCLE : zone à défendre ; EN TRAIT : flèche d'attaque (pour la sélection). Touches de secours,
  *   maintenues pendant le tracé : Z = zone, A = attaque. Maj au relâcher : la zone franchit la Psel et les ravins ;
+ * - L maintenue + clic droit glissé : ligne de front (outil de placement : les unités se répartissent le long du trait) ;
  * - R : mettre la sélection en réserve ;
  * - glisser une poignée de la zone d'un ordre « défendre » : l'élargir ou l'approfondir ;
  * - double-clic sur une formation : la garder ouverte et sélectionner ses subordonnés ;
@@ -19,7 +20,8 @@ import { stretchZone, type Handle, type OrderLike } from "../../render/layers/or
 import { dist, simplify } from "../../sim/core/geom";
 import type { UnitView } from "../../sim/scenario/unitViews";
 import { findPath } from "../../sim/systems/pathfind";
-import { game, issueAttack, issueDefend, issueMoveGroup, issueReserve, liveViews, notice, simContext, topLevel } from "../game";
+import { clockLabel, game, issueAttack, issueDefend, issueLine, issueMoveGroup, issueReserve, liveViews, notice, simContext, topLevel } from "../game";
+import { speedFactor } from "../../sim/game/plan";
 import { addToSelection, closeAll, opened, selectOnly, selection, toggleOpened, toggleSelected } from "../state";
 import { createHoverOpener } from "./hoverOpen";
 
@@ -68,21 +70,26 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
         const p = lv.get(t)!.pos;
         return { x: p.x + delta.x, y: p.y + delta.y };
       });
-      view.setPreview({ paths: r ? [r.path] : [[from, to]], dests: [to, ...dests], invalid: !r });
+      // Heure d'arrivée estimée : temps de parcours / facteur de vitesse (état, nuit, contact).
+      const minute = st.minute;
+      const eta = r ? r.minutes / Math.max(0.2, speedFactor(ctx, st.units, leaf, minute)) : null;
+      const label = eta !== null ? { text: `arrivée ≈ ${clockLabel(minute + Math.round(eta))} (${Math.round(eta)} min)`, at: to } : { text: "pas de chemin", at: to };
+      view.setPreview({ paths: r ? [r.path] : [[from, to]], dests: [to, ...dests], invalid: !r, label });
     }, 80);
   };
 
   /** Touches de secours maintenues pendant un tracé : Z = zone, A = attaque. */
-  let forced: "defend" | "attack" | null = null;
+  let forced: "defend" | "attack" | "line" | null = null;
   window.addEventListener("keydown", (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
     if (e.key === "z" || e.key === "Z") forced = "defend";
     if (e.key === "a" || e.key === "A") forced = "attack";
+    if (e.key === "l" || e.key === "L") forced = "line";
     if ((e.key === "r" || e.key === "R") && !e.ctrlKey && !e.metaKey && !e.repeat) issueReserve(topLevel(selection.value, liveViews.value));
     if (gesture?.mode === "line") previewStroke(gesture.line!);
   });
-  window.addEventListener("keyup", (e) => { if ("zZaA".includes(e.key)) forced = null; });
+  window.addEventListener("keyup", (e) => { if ("zZaAlL".includes(e.key)) forced = null; });
 
   /** Un tracé est une boucle si ses extrémités sont proches (au regard de sa longueur). */
   const isLoop = (pts: readonly Vec2[]): boolean => {
@@ -92,7 +99,7 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     const gap = dist(pts[0]!, pts[pts.length - 1]!);
     return gap < Math.max(60 / cam.scale, 0.25 * L);
   };
-  const strokeKind = (pts: readonly Vec2[]): "defend" | "attack" => forced ?? (isLoop(pts) ? "defend" : "attack");
+  const strokeKind = (pts: readonly Vec2[]): "defend" | "attack" | "line" => forced ?? (isLoop(pts) ? "defend" : "attack");
   const previewStroke = (pts: Vec2[]): void => {
     const targets = topLevel(selection.value, liveViews.value);
     view.setPreview({ paths: [], dests: [], stroke: pts, closed: strokeKind(pts) === "defend", invalid: targets.length === 0 });
@@ -195,7 +202,10 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
       const pts = simplify(g.line!, 4 / cam.scale);
       const targets = topLevel(selection.value, liveViews.value);
       if (targets.length === 0) { notice.value = "Sélectionnez d'abord les unités à qui donner l'ordre."; return; }
-      if (kind === "defend") {
+      if (kind === "line") {
+        if (pts.length < 2 || dist(pts[0]!, pts[pts.length - 1]!) < 150) return;
+        issueLine(targets, pts);
+      } else if (kind === "defend") {
         if (pts.length < 3) return;
         issueDefend(targets, pts, e.shiftKey);
       } else {

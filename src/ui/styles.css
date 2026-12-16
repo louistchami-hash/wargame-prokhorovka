@@ -1,5 +1,7 @@
 /* Interface sobre autour de la carte (partie C §12) : elle ne doit pas voler la vedette à la carte. */
 :root {
+  /* La page reste claire même si le visualiseur passe en thème sombre (sinon le texte des boutons devient invisible). */
+  color-scheme: light;
   --ui-font: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
   --ui-ink: #222;
   --ui-muted: #5a5a5a;
@@ -136,3 +138,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #eef0e4; fon
 .up-figs b.warn { color: #b06a00; }
 .up-figs b.bad { color: #b3261e; }
 @media (max-width: 1150px) { .sandbox-bar { top: auto; bottom: 134px; left: 10px; transform: none; } }
+
+/* Lisibilité (jalon 3.5) : boutons et listes aux couleurs explicites, quel que soit le thème du système. */
+button, select, input { color: #1d232b; }
+.up-actions button { background: #ffffff; border: 1px solid #6b7682; color: #1d232b; font-weight: 700; padding: 4px 10px; }
+.up-actions button:hover { background: #e9eef4; }
+.sandbox-bar button { color: #1d232b; background: #ffffff; border-color: #6b7682; }
+.sandbox-bar .sb-step { color: #ffffff; }
+.eb-seg button { color: #1d232b; }
+.eb-seg button.on { color: #ffffff; }
+.tooltip { color: #1d232b; }

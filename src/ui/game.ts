@@ -93,6 +93,13 @@ export function issueAttack(targets: readonly string[], axis: Vec2[]): void {
   notice.value = `Attaque : ${list.length} unité${list.length > 1 ? "s" : ""}.`;
 }
 
+/** Ligne de front (outil de placement) : les unités se répartissent le long du tracé, face à l'ennemi. */
+export function issueLine(targets: readonly string[], line: Vec2[]): void {
+  if (!ctx || !game.value || line.length < 2 || targets.length === 0) return;
+  game.value = issueOrder(ctx, game.value, { kind: "line", target: [...targets].sort()[0]!, targets: [...targets].sort(), line });
+  notice.value = `Ligne de front : ${targets.length} unité${targets.length > 1 ? "s" : ""} se déploient le long du tracé.`;
+}
+
 export function issueReserve(targets: readonly string[]): void {
   if (!ctx || !game.value || targets.length === 0) return;
   let st = game.value;

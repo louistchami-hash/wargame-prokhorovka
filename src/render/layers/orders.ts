@@ -24,6 +24,8 @@ export interface OrderPreview {
   /** Ordre prévisualisé (zone découpée, flèche), dessiné comme un ordre sélectionné. */
   order?: OrderLike;
   invalid?: boolean;
+  /** Texte près du curseur (heure d'arrivée estimée). */
+  label?: { text: string; at: Vec2 };
 }
 
 /** Étiquette en espace écran : point monde, décalage en pixels. */
@@ -118,23 +120,31 @@ export class OrderLayer {
    * Dessine les ordres `orders` (ceux des unités sélectionnées), les chemins restants, l'aperçu éventuel.
    * `px` : un pixel écran en mètres. Renvoie les étiquettes à afficher.
    */
-  draw(orders: readonly OrderLike[], paths: readonly Vec2[][], preview: OrderPreview | null, px: number): Label[] {
+  draw(orders: readonly { o: OrderLike; strong: boolean }[], paths: readonly { pts: Vec2[]; strong: boolean }[], preview: OrderPreview | null, px: number): Label[] {
     const g = this.g;
     g.clear();
     const labels: Label[] = [];
-    for (const p of paths) {
+    // Chemins restants : discrets pour toutes les unités en mouvement, plus marqués pour la sélection.
+    for (const { pts: p, strong } of paths) {
       if (p.length < 2) continue;
       for (const [a, b] of dashSegments(p, 6 * px, 4 * px, false)) g.moveTo(...R(a)).lineTo(...R(b));
-      g.stroke({ color: ORDER_STYLE.path, width: 1.4 * px, alpha: 0.6 });
+      g.stroke({ color: ORDER_STYLE.path, width: (strong ? 1.8 : 1.2) * px, alpha: strong ? 0.85 : 0.4 });
     }
-    for (const o of orders) this.drawOrder(o, px, labels);
+    // Ordres en cours : discrets (sans étiquettes) pour les unités non sélectionnées.
+    for (const { o, strong } of orders) {
+      if (strong) continue;
+      const discard: Label[] = [];
+      this.drawOrder(o, px, discard, 0.4);
+    }
+    for (const { o, strong } of orders) if (strong) this.drawOrder(o, px, labels, 1);
     if (preview) {
       const col = preview.invalid ? 0xc0281c : ORDER_STYLE.preview;
       if (preview.stroke && preview.stroke.length > 1) {
         g.poly(flat(preview.stroke), !!preview.closed);
         g.stroke({ color: col, width: 2.2 * px, alpha: 0.85, join: "round", cap: "round" });
       }
-      if (preview.order) this.drawOrder(preview.order, px, labels);
+      if (preview.order) this.drawOrder(preview.order, px, labels, 1);
+      if (preview.label) labels.push({ text: preview.label.text, at: preview.label.at, dx: 14, dy: -14, align: "left" });
       for (const p of preview.paths) {
         if (p.length < 2) continue;
         for (const [a, b] of dashSegments(p, 8 * px, 5 * px, false)) g.moveTo(...R(a)).lineTo(...R(b));
@@ -146,17 +156,18 @@ export class OrderLayer {
     return labels;
   }
 
-  private drawOrder(o: OrderLike, px: number, labels: Label[]): void {
+  private drawOrder(o: OrderLike, px: number, labels: Label[], alpha: number): void {
     const g = this.g;
+    const A = alpha;
     if (o.kind === "defend" && o.zone && o.zone.length > 2) {
-      g.poly(flat(o.zone), true).fill({ color: FOOTPRINT_STYLE.fill, alpha: FOOTPRINT_STYLE.fillAlpha });
+      g.poly(flat(o.zone), true).fill({ color: FOOTPRINT_STYLE.fill, alpha: FOOTPRINT_STYLE.fillAlpha * A });
       for (const [a, b] of dashSegments(o.zone, 7 * px, 4 * px)) g.moveTo(...R(a)).lineTo(...R(b));
-      g.stroke({ color: FOOTPRINT_STYLE.edge, width: FOOTPRINT_STYLE.edgePx * px, alpha: 0.9 });
+      g.stroke({ color: FOOTPRINT_STYLE.edge, width: FOOTPRINT_STYLE.edgePx * px * (A < 1 ? 0.7 : 1), alpha: 0.9 * A });
       const nb = (o.bands ?? []).length;
       const names = nb === 2 ? ["1er échelon", "2e échelon", "réserve"] : nb === 1 ? ["1er échelon", "réserve"] : [];
       for (const band of o.bands ?? []) {
         for (const [a, b] of clipSegment(band[0]!, band[band.length - 1]!, o.zone)) for (const [c, d] of dashSegments([a, b], 3 * px, 4 * px, false)) g.moveTo(...R(c)).lineTo(...R(d));
-        g.stroke({ color: FOOTPRINT_STYLE.edge, width: FOOTPRINT_STYLE.bandPx * px, alpha: 0.6 });
+        g.stroke({ color: FOOTPRINT_STYLE.edge, width: FOOTPRINT_STYLE.bandPx * px, alpha: 0.6 * A });
       }
       if (names.length && o.facing !== undefined) {
         // Chaque échelon est nommé au milieu de sa bande de profondeur, au bord latéral de l'empreinte, à l'extérieur.
@@ -183,8 +194,8 @@ export class OrderLayer {
     if (o.kind === "attack" && o.axis && o.axis.length > 1) {
       const st = ARROW_STYLE[o.side as "DE" | "SU"] ?? ARROW_STYLE.DE;
       const second = secondEchelonAxis(o.axis, (ARROW_STYLE.first.width0Px / 2 + ARROW_STYLE.second.width0Px / 2 + 10) * px);
-      this.arrow(second, ARROW_STYLE.second, st, px, true);
-      this.arrow(o.axis, ARROW_STYLE.first, st, px, false);
+      this.arrow(second, ARROW_STYLE.second, st, px, true, A);
+      this.arrow(o.axis, ARROW_STYLE.first, st, px, false, A);
       // Étiquettes à côté des flèches, du côté gauche de la première et droit de la seconde.
       const L1 = plen(o.axis);
       const m1 = along(o.axis, L1 * 0.5);
@@ -199,19 +210,19 @@ export class OrderLayer {
     }
   }
 
-  private arrow(axis: readonly Vec2[], w: { width0Px: number; width1Px: number; alpha: number }, st: { fill: number; edge: number }, px: number, dashed: boolean): void {
+  private arrow(axis: readonly Vec2[], w: { width0Px: number; width1Px: number; alpha: number }, st: { fill: number; edge: number }, px: number, dashed: boolean, A = 1): void {
     const g = this.g;
     const poly = arrowOutline(axis, { width0: w.width0Px * px, width1: w.width1Px * px, headLength: ARROW_STYLE.headLength, headWidth: ARROW_STYLE.headWidth });
     if (poly.length < 3) return;
     // Ombre légère (décalée de quelques pixels vers le bas à droite).
     const sh = ARROW_STYLE.shadow;
-    g.poly(poly.flatMap((p) => [p.x + sh.dx * px, -p.y + sh.dy * px]), true).fill({ color: 0x000000, alpha: dashed ? sh.alpha * 0.5 : sh.alpha });
-    g.poly(flat(poly), true).fill({ color: st.fill, alpha: w.alpha });
+    if (A >= 1) g.poly(poly.flatMap((p) => [p.x + sh.dx * px, -p.y + sh.dy * px]), true).fill({ color: 0x000000, alpha: dashed ? sh.alpha * 0.5 : sh.alpha });
+    g.poly(flat(poly), true).fill({ color: st.fill, alpha: w.alpha * A });
     if (dashed) {
       for (const [a, b] of dashSegments(poly, 6 * px, 4 * px)) g.moveTo(...R(a)).lineTo(...R(b));
-      g.stroke({ color: st.edge, width: ARROW_STYLE.edgePx * px, alpha: 0.9 });
+      g.stroke({ color: st.edge, width: ARROW_STYLE.edgePx * px, alpha: 0.9 * A });
     } else {
-      g.poly(flat(poly), true).stroke({ color: st.edge, width: ARROW_STYLE.edgePx * px, alpha: 0.95, join: "round" });
+      g.poly(flat(poly), true).stroke({ color: st.edge, width: ARROW_STYLE.edgePx * px, alpha: 0.95 * A, join: "round" });
     }
   }
 }

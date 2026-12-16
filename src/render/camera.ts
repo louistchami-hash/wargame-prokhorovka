@@ -18,7 +18,8 @@ export class Camera {
   viewW = 1;
   viewH = 1;
   minScale = 0.02;
-  maxScale = 2.5;
+  /** Zoom maximal : le fond de carte le plus fin est à 2 m par pixel (au-delà, il serait flou). */
+  maxScale = 1.2;
   /** Point focal d'un zoom animé : le point monde (wx, wy) reste sous le point écran (sx, sy). */
   private focus: { sx: number; sy: number; wx: number; wy: number } | null = null;
   /** Incrémenté à chaque changement effectif : les couches redessinent seulement si besoin. */
@@ -31,10 +32,9 @@ export class Camera {
     this.viewH = Math.max(1, h);
     const ex = this.extent;
     // Dézoom maximal : toute l'emprise visible avec une marge.
-    this.minScale = Math.min(this.viewW / ((ex.maxX - ex.minX) * 1.08), this.viewH / ((ex.maxY - ex.minY) * 1.08));
+    this.minScale = Math.min(this.viewW / ((ex.maxX - ex.minX) * 1.08), this.viewH / ((ex.maxY - ex.minY) * 1.08)) * 0.9;
     this.tscale = this.clampScale(this.tscale);
     this.scale = this.clampScale(this.scale);
-    this.clampCenter();
     this.version++;
   }
 
@@ -51,17 +51,14 @@ export class Camera {
     return Math.min(this.maxScale, Math.max(this.minScale, s));
   }
 
-  /** Garde le centre dans l'emprise (avec une demi-vue de marge). */
+  /**
+   * Garde seulement le centre dans l'emprise de la carte. Jamais de recentrage forcé (demande du 2026-12-16) : la caméra ne
+   * bouge que sur une action du joueur, et un zoom garde le point sous le curseur.
+   */
   private clampCenter(): void {
     const ex = this.extent;
-    const hw = this.viewW / 2 / this.tscale;
-    const hh = this.viewH / 2 / this.tscale;
-    const midX = (ex.minX + ex.maxX) / 2;
-    const midY = (ex.minY + ex.maxY) / 2;
-    const clamp = (v: number, lo: number, hi: number, mid: number): number => (lo > hi ? mid : Math.min(hi, Math.max(lo, v)));
-    const m = 0.15;
-    this.tcx = clamp(this.tcx, ex.minX + hw - (ex.maxX - ex.minX) * m, ex.maxX - hw + (ex.maxX - ex.minX) * m, midX);
-    this.tcy = clamp(this.tcy, ex.minY + hh - (ex.maxY - ex.minY) * m, ex.maxY - hh + (ex.maxY - ex.minY) * m, midY);
+    this.tcx = Math.min(ex.maxX, Math.max(ex.minX, this.tcx));
+    this.tcy = Math.min(ex.maxY, Math.max(ex.minY, this.tcy));
   }
 
   private snap(): void {

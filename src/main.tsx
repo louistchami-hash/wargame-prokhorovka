@@ -56,10 +56,14 @@ async function main(): Promise<void> {
   effect(() => view.setOpened(effectiveOpened.value));
   effect(() => view.setLockedLevel(echelonLock.value));
   // Partie (bac à sable) → carte : positions, fronts, liens, ordres planifiés, poignées.
+  let lastTrails: unknown = null;
   effect(() => {
     const g = game.value;
     if (!g) return;
-    view.setLive(g.units, liveViews.value);
+    // Après un pas de temps, les pions suivent leurs trajectoires minute par minute.
+    const trails = g.trails && g.trails !== lastTrails ? g.trails : undefined;
+    lastTrails = g.trails ?? null;
+    view.setLive(g.units, liveViews.value, trails);
     view.setTasks(g.tasks, g.orders);
   });
   const sc = simContext();
@@ -68,7 +72,10 @@ async function main(): Promise<void> {
   effect(() => view.setLayers(layers.value));
   window.addEventListener("keydown", (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
-    if ((e.key === "n" || e.key === "N") && tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") advance(10);
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    // Espace : tour suivant (aujourd'hui, avancer de 10 minutes) ; N en secours.
+    if (e.key === " " || e.code === "Space") { e.preventDefault(); if (!e.repeat) advance(10); }
+    else if (e.key === "n" || e.key === "N") advance(10);
   });
 
   const barHost = document.createElement("div");

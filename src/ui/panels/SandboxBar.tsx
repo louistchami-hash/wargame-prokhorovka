@@ -14,10 +14,10 @@ export function SandboxBar() {
     <div class="panel sandbox-bar" role="toolbar" aria-label="Bac à sable">
       <span class="sb-title" title="Mode d'essai du mouvement : le tour simultané arrivera au jalon 4">Bac à sable</span>
       <span class="sb-clock" title="Heure de Moscou">{clockLabel(g.minute)}</span>
-      <button type="button" class="sb-step" onClick={() => advance(10)} title="Exécuter les mouvements pendant 10 minutes (touche N)">Avancer de 10 min</button>
+      <button type="button" class="sb-step" onClick={() => advance(10)} title="Tour suivant : exécuter les mouvements pendant 10 minutes (Espace, ou N)">Tour suivant (Espace)</button>
       <span class="sb-sep" />
-      <button type="button" disabled={sel.length === 0 || moving === 0} onClick={() => cancelOrders(sel)} title="Arrêter les mouvements en cours des unités sélectionnées">Annuler les ordres</button>
-      <button type="button" disabled={g.minute === 0 && g.orders.length === 0} onClick={() => resetGame()} title="Revenir à 05:00 et aux positions de départ">Recommencer</button>
+      {sel.length > 0 && moving > 0 && <button type="button" onClick={() => cancelOrders(sel)} title="Arrêter les mouvements en cours des unités sélectionnées">Annuler les ordres</button>}
+      {(g.minute > 0 || g.orders.length > 0) && <button type="button" onClick={() => resetGame()} title="Revenir à 05:00 et aux positions de départ">Recommencer</button>}
       {notice.value && <span class="sb-notice">{notice.value}</span>}
     </div>
   );

@@ -19,6 +19,7 @@
     "schemas": "tsx tools/export-json-schemas.ts",
     "test:smoke": "playwright test --trace off",
     "fetch-elevation": "tsx tools/fetch-elevation.ts",
+    "basemap": "python3 tools/basemap/clean.py && tsx tools/basemap/render.ts",
     "bake": "tsx tools/bake-terrain.ts",
     "build:preview": "tsc --noEmit && vite build --mode preview --base ./ --outDir dist-preview --emptyOutDir"
   },

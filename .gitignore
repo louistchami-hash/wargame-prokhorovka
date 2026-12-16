@@ -9,3 +9,5 @@ playwright-report/
 test-results/
 # tuiles d'altitude brutes : régénérables par tools/fetch-elevation.ts
 data/scenarios/*/elevation.src/
+tools/basemap/build/
+public/basemap/

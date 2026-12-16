@@ -9,9 +9,14 @@ import { bearingDeg, dist } from "../core/geom";
 import { updateCommandLinks } from "../systems/command";
 import { cellOf, type CostGrid } from "../systems/costGrid";
 import type { SimContext } from "./context";
-import { DEFAULT_ECHELONS, planAttack, planDefend, planMove, type Task } from "./plan";
+import { DEFAULT_ECHELONS, planAttack, planDefend, planLine, planMove, speedFactor, type Task } from "./plan";
+
+/** Positions minute par minute pendant le dernier pas (animation continue des pions). */
+export type Trails = Record<string, Vec2[]>;
 
 export interface SandboxState {
+  /** Trajectoires du dernier pas (éléments qui ont bougé). */
+  trails?: Trails;
   /** Minutes depuis le début de la partie (05:00, heure de Moscou). */
   minute: number;
   units: Record<string, UnitState>;
@@ -29,6 +34,7 @@ export function createSandbox(ctx: SimContext, units: Readonly<Record<string, Un
 
 export type OrderRequest =
   | { kind: "move"; target: string; dest: Vec2 }
+  | { kind: "line"; target: string; targets: string[]; line: Vec2[] }
   | { kind: "defend"; target: string; zone: Vec2[]; crossBarriers?: boolean; echelons?: Echelons }
   | { kind: "attack"; target: string; axis: Vec2[]; echelons?: Echelons }
   | { kind: "reserve"; target: string };
@@ -45,6 +51,7 @@ export function planOrder(ctx: SimContext, st: SandboxState, req: OrderRequest, 
     case "move": return planMove(ctx, st.units, req.target, req.dest, orderId);
     case "defend": return planDefend(ctx, st.units, req.target, req.zone, orderId, req.echelons ?? sideEchelons(ctx, side, "defend"), req.crossBarriers).tasks;
     case "attack": return planAttack(ctx, st.units, req.target, req.axis, orderId, req.echelons ?? sideEchelons(ctx, side, "attack")).tasks;
+    case "line": return planLine(ctx, st.units, req.targets, req.line, orderId);
     case "reserve": return new Map();
   }
 }
@@ -74,6 +81,10 @@ export function issueOrder(ctx: SimContext, st: SandboxState, req: OrderRequest)
     const plan = planDefend(ctx, st.units, req.target, req.zone, orderId, ech, req.crossBarriers);
     order = { ...base, kind: "defend", zone: plan.footprint[0] ?? req.zone, echelons: ech, assignments: Object.fromEntries(plan.assignments), facing: plan.facing, bands: plan.bands, ...(req.crossBarriers ? { crossBarriers: true } : {}) };
     tasks = plan.tasks;
+  } else if (req.kind === "line") {
+    // Outil de placement : un mouvement pour chaque élément ; le tracé n'est pas gardé comme ordre affiché.
+    order = { ...base, kind: "move", dest: req.line[Math.floor(req.line.length / 2)]!, route: "fastest" };
+    tasks = planOrder(ctx, st, req, orderId);
   } else if (req.kind === "attack") {
     order = { ...base, kind: "attack", axis: req.axis, intensity: "normal", echelons: req.echelons ?? sideEchelons(ctx, def.side, "attack") };
     tasks = planOrder(ctx, st, req, orderId);
@@ -129,14 +140,23 @@ export function stepSandbox(ctx: SimContext, st: SandboxState, minutes: number):
     const m = ctx.mobilityOf(id, units[id]!);
     return [id, { g: ctx.grid(m), fallback: ctx.scenario.scale.marchRate_kmh.rates[m]?.offroad ?? 3 }] as const;
   }));
+  const trails: Trails = {};
+  for (const id of ids) trails[id] = [{ ...units[id]!.pos! }];
   for (let m = 0; m < minutes; m++) {
     for (const id of ids) {
       const t = tasks[id];
-      if (!t) continue;
+      if (!t) { trails[id]!.push({ ...units[id]!.pos! }); continue; }
       let s = units[id]!;
+      if (t.wait_min && t.wait_min > 0) {
+        tasks[id] = { ...t, wait_min: t.wait_min - 1 };
+        trails[id]!.push({ ...s.pos! });
+        continue;
+      }
       let pos = { ...s.pos! };
       const path = t.path.map((p) => ({ ...p }));
-      let budget = 1; // minute
+      // Vitesse selon l'état, la nuit et le contact (design).
+      const factor = speedFactor(ctx, units, id, st.minute + m);
+      let budget = factor; // minute « à pleine vitesse »
       let heading = s.facing ?? 0;
       while (budget > 1e-9 && path.length > 0) {
         const target = path[0]!;
@@ -167,8 +187,9 @@ export function stepSandbox(ctx: SimContext, st: SandboxState, minutes: number):
         tasks[id] = { ...t, path };
       }
       units[id] = s;
+      trails[id]!.push({ ...pos });
     }
   }
   updateCommandLinks(units, ctx.defsById, ctx.scenario.scale.levels);
-  return { ...st, minute: st.minute + minutes, units, tasks };
+  return { ...st, minute: st.minute + minutes, units, tasks, trails };
 }

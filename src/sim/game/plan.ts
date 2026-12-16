@@ -10,7 +10,7 @@ import type { Echelons, Posture, UnitState, Vec2 } from "../../schema";
 import { bearingDeg, dist, normalize, pointAlong, polylineLength, sub, type Polyline } from "../core/geom";
 import { cellIndex, cellPos, contours } from "../systems/fields";
 import { rasterizePolygon } from "../systems/costGrid";
-import { findPath } from "../systems/pathfind";
+import { findPath, segmentMinutes } from "../systems/pathfind";
 import { effectiveValue, holdsFront } from "../systems/front";
 import type { SimContext } from "./context";
 
@@ -27,8 +27,10 @@ export interface Task {
   /** Cap à l'arrivée (degrés, 0 = nord). */
   facing: number;
   posture: Posture;
-  /** Durée estimée du trajet (minutes). */
+  /** Durée estimée du trajet (minutes), attente de départ comprise. */
   eta_min: number;
+  /** Attente avant de partir (minutes) : place dans la colonne de marche. */
+  wait_min?: number;
 }
 
 /** Parts des échelons quand le scénario n'en donne pas (design). */
@@ -45,7 +47,7 @@ function clampToMap(ctx: SimContext, p: Vec2): Vec2 {
 /** Tâche de déplacement d'un élément (chemin calculé sur la grille de sa classe de mobilité). */
 export function moveTask(
   ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string, dest: Vec2, orderId: string,
-  extra: { zone?: TaskZone; facing?: number; posture?: Posture; kind?: Task["kind"]; via?: Vec2[] } = {},
+  extra: { zone?: TaskZone; facing?: number; posture?: Posture; kind?: Task["kind"]; via?: Vec2[]; follow?: Vec2[]; wait?: number } = {},
 ): Task | null {
   const s = units[id];
   if (!s?.pos) return null;
@@ -56,8 +58,21 @@ export function moveTask(
   let from = s.pos;
   const path: Vec2[] = [];
   let minutes = 0;
+  // Colonne de marche : rejoindre l'itinéraire de tête, le suivre, puis gagner sa place (si la classe peut l'emprunter).
+  const follow = extra.follow;
+  if (follow && follow.length > 1 && follow.every((p, i) => i === 0 || Number.isFinite(segmentMinutes(g, follow[i - 1]!, p)))) {
+    const r0 = findPath(g, from, follow[0]!);
+    if (r0) {
+      path.push(...r0.path.slice(1), ...follow.slice(1));
+      minutes += r0.minutes;
+      for (let i = 1; i < follow.length; i++) minutes += segmentMinutes(g, follow[i - 1]!, follow[i]!);
+      from = follow[follow.length - 1]!;
+    }
+  }
   for (const stop of stops) {
-    const r = findPath(g, from, stop);
+    let r = findPath(g, from, stop);
+    // Destination hors d'atteinte pour cette classe : on y va par le chemin le plus proche possible, à pied si besoin.
+    if (!r) r = findPath(ctx.grid("foot"), from, stop);
     if (!r) return null;
     path.push(...r.path.slice(1));
     minutes += r.minutes;
@@ -67,8 +82,9 @@ export function moveTask(
   // Après un mouvement ordonné, un élément de combat se met en défense (un menu de posture viendra avec les ordres du jalon 4).
   const posture = extra.posture ?? (s.posture === "march" || (s.posture === "reserve" && holdsFront(ctx.defsById.get(id)!)) ? "defend" : s.posture);
   return {
-    orderId, kind: extra.kind ?? "move", dest: path.length ? path[path.length - 1]! : d, path, facing, posture, eta_min: minutes,
-    ...(extra.zone ? { zone: extra.zone } : {}),
+    orderId, kind: extra.kind ?? "move", dest: path.length ? path[path.length - 1]! : d, path, facing, posture,
+    eta_min: (minutes + (extra.wait ?? 0)) / Math.max(0.2, speedFactor(ctx, units, id, 0)),
+    ...(extra.zone ? { zone: extra.zone } : {}), ...(extra.wait ? { wait_min: extra.wait } : {}),
   };
 }
 
@@ -92,19 +108,110 @@ export function unitPos(ctx: SimContext, units: Readonly<Record<string, UnitStat
   return n ? { x: x / n, y: y / n } : null;
 }
 
-/** Mouvement d'une unité ou d'une formation vers `dest` : les éléments gardent leur place relative. */
+/** Espacement des éléments dans une colonne de marche (m, design). */
+export const COLUMN_GAP_M = 400;
+
+/**
+ * Mouvement d'une unité ou d'une formation vers `dest`. Une formation marche en COLONNE (C §9.1, CONCEPTION §4) : la tête
+ * suit l'itinéraire le plus rapide (routes), les éléments la rejoignent l'un après l'autre, espacés, puis gagnent leur
+ * place autour de la destination (places relatives resserrées).
+ */
 export function planMove(ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, dest: Vec2, orderId: string): Map<string, Task> {
   const v = ctx.views.get(target);
   const out = new Map<string, Task>();
   if (!v) return out;
   const center = unitPos(ctx, units, target) ?? v.pos;
   const facing = bearingDeg(center, dest);
-  for (const id of v.leaves) {
-    const p = units[id]?.pos;
-    if (!p) continue;
-    const t = moveTask(ctx, units, id, { x: dest.x + (p.x - center.x), y: dest.y + (p.y - center.y) }, orderId, { facing });
-    if (t) out.set(id, t);
+  const leaves = v.leaves.filter((id) => units[id]?.pos);
+  if (v.isLeaf || leaves.length === 1) {
+    const t = moveTask(ctx, units, leaves[0]!, dest, orderId, { facing });
+    if (t) out.set(leaves[0]!, t);
+    return out;
   }
+  const lead = leaves.find((l) => ctx.defsById.get(l)!.hqOf === target) ?? leaves[0]!;
+  const leadGrid = ctx.grid(ctx.mobilityOf(lead, units[lead]!));
+  const route = findPath(leadGrid, center, dest)?.path ?? null;
+  // Ordre de marche : les plus proches de la tête d'abord (QG en tête de la seconde moitié).
+  const order = [...leaves].sort((a, b) => (dist(units[a]!.pos!, center) - dist(units[b]!.pos!, center)) || (a < b ? -1 : 1));
+  order.forEach((id, k) => {
+    const p = units[id]!.pos!;
+    const slot = { x: dest.x + (p.x - center.x) * 0.6, y: dest.y + (p.y - center.y) * 0.6 };
+    // Attente : temps pour que les éléments précédents s'engagent (vitesse sur route de la classe).
+    const rate = ctx.scenario.scale.marchRate_kmh.rates[ctx.mobilityOf(id, units[id]!)]?.road ?? 4;
+    const wait = route ? Math.round((k * COLUMN_GAP_M) / ((rate * 1000) / 60)) : 0;
+    const t = moveTask(ctx, units, id, slot, orderId, { facing, ...(route ? { follow: route, wait } : {}) });
+    if (t) out.set(id, t);
+  });
+  return out;
+}
+
+/** Nuit (design) : de 21:30 à 04:30, heure de Moscou ; la partie commence à 05:00. */
+export function isNight(minute: number): boolean {
+  const t = (5 * 60 + minute) % (24 * 60);
+  return t >= 21 * 60 + 30 || t < 4 * 60 + 30;
+}
+
+/** Distance au-dessous de laquelle un élément est « au contact » d'un ennemi (m, design). */
+export const CONTACT_M = 1500;
+
+/**
+ * Facteur de vitesse d'un élément selon son état (C §9.1, design) : fatigue et désorganisation le ralentissent jusqu'à
+ * moitié, la nuit et le contact divisent la vitesse par deux.
+ */
+export function speedFactor(ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string, minute: number): number {
+  const s = units[id];
+  if (!s) return 1;
+  let f = (1 - s.fatigue / 200) * (1 - s.disorganization / 200);
+  if (isNight(minute)) f *= 0.5;
+  const side = ctx.defsById.get(id)?.side;
+  if (s.pos) {
+    for (const [oid, o] of Object.entries(units)) {
+      if (!o.pos || ctx.defsById.get(oid)?.side === side) continue;
+      const dx = o.pos.x - s.pos.x, dy = o.pos.y - s.pos.y;
+      if (dx * dx + dy * dy < CONTACT_M * CONTACT_M) { f *= 0.5; break; }
+    }
+  }
+  return f;
+}
+
+/**
+ * Ligne de front (outil de placement, demande du 2026-12-16) : les éléments de combat des unités données se répartissent le
+ * long du tracé, face à l'ennemi, au prorata de leur valeur de combat ; soutiens et QG 800 m derrière. Le tracé n'est pas
+ * gardé : seuls les mouvements le sont.
+ */
+export function planLine(ctx: SimContext, units: Readonly<Record<string, UnitState>>, targets: readonly string[], line: Polyline, orderId: string): Map<string, Task> {
+  const out = new Map<string, Task>();
+  if (line.length < 2) return out;
+  const L = polylineLength(line);
+  const leaves = [...new Set(targets.flatMap((t) => ctx.views.get(t)?.leaves ?? []))].filter((id) => units[id]?.pos).sort();
+  const fighters = leaves.filter((id) => holdsFront(ctx.defsById.get(id)!));
+  const support = leaves.filter((id) => !holdsFront(ctx.defsById.get(id)!));
+  const side = ctx.defsById.get(leaves[0] ?? targets[0]!)?.side ?? "";
+  const a = line[0]!, b = line[line.length - 1]!;
+  const ch = normalize(sub(b, a));
+  let n = { x: ch.y, y: -ch.x };
+  const enemy = enemyCentroid(ctx, units, side);
+  const mid = pointAlong(line, L / 2);
+  if (enemy && n.x * (enemy.x - mid.x) + n.y * (enemy.y - mid.y) < 0) n = { x: -n.x, y: -n.y };
+  const facing = bearingDeg({ x: 0, y: 0 }, n);
+  // Ordre le long du tracé : projection de la position actuelle sur la corde.
+  const proj = (p: Vec2): number => (p.x - a.x) * ch.x + (p.y - a.y) * ch.y;
+  const ordered = [...fighters].sort((x, y) => (proj(units[x]!.pos!) - proj(units[y]!.pos!)) || (x < y ? -1 : 1));
+  const w = ordered.map((id) => Math.max(1, effectiveValue(units[id]!, ctx.catalog)));
+  const total = w.reduce((s2, x) => s2 + x, 0);
+  let acc = 0;
+  ordered.forEach((id, k) => {
+    const d = ((acc + w[k]! / 2) / total) * L;
+    acc += w[k]!;
+    const t = moveTask(ctx, units, id, pointAlong(line, d), orderId, { facing, posture: "defend" });
+    if (t) out.set(id, t);
+  });
+  support.forEach((id, k) => {
+    const d = ((k + 0.5) / support.length) * L;
+    const p = pointAlong(line, d);
+    const t = moveTask(ctx, units, id, { x: p.x - n.x * 800, y: p.y - n.y * 800 }, orderId, { facing });
+    if (t) out.set(id, t);
+  });
   return out;
 }
 

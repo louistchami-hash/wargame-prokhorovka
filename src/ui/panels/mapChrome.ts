@@ -17,7 +17,7 @@ export function mountHelp(host: HTMLElement): void {
   const el = document.createElement("div");
   el.className = "panel help";
   el.innerHTML = "Carte : glisser pour déplacer · molette pour zoomer · Origine : vue d'ensemble · Clic : sélectionner · Maj + clic, Maj + glisser : ajouter, lasso<br>"
-    + "Ordres (sélection) : glisser un pion = mouvement · clic droit en boucle = défendre une zone, en trait = attaquer (Z / A pour forcer) · R : réserve · N : +10 min · Échap";
+    + "Ordres (sélection) : glisser un pion = mouvement · clic droit en boucle = défendre, en trait = attaquer (Z / A pour forcer), L + trait = ligne de front · R : réserve · Espace : tour suivant · Échap";
   host.appendChild(el);
 }
 

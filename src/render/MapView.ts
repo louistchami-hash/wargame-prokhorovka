@@ -15,8 +15,7 @@ import { TerritoryLayer } from "./layers/territory";
 import { ZoneLayer } from "./layers/zones";
 import { BitmapText } from "pixi.js";
 import { LabelLayer, type HoverInfo } from "./layers/labels";
-import { buildReliefSprite } from "./layers/relief";
-import { TerrainVectorLayer } from "./layers/terrainVector";
+import { BasemapLayer } from "./layers/basemap";
 import { ORDER_STYLE, SELECTION_COLOR, scaleBucket } from "./palette";
 
 /** Calques optionnels (C §12 révisé) : zones de toutes les unités affichées, liens au QG, densité des zones tenues. */
@@ -30,7 +29,7 @@ export class MapView {
   readonly camera: Camera;
   private readonly world = new Container();
   private readonly overlay = new Container();
-  private readonly vector: TerrainVectorLayer;
+  readonly basemap: BasemapLayer;
   private readonly labels: LabelLayer;
   readonly counters: CounterLayer;
   private territory: TerritoryLayer | null = null;
@@ -73,9 +72,10 @@ export class MapView {
 
   private constructor(readonly app: Application, private readonly host: HTMLElement, data: ScenarioData) {
     this.camera = new Camera(data.terrain.bounds);
-    this.world.addChild(buildReliefSprite(data.terrain, data.elevationDm));
-    this.vector = new TerrainVectorLayer(data.terrain);
-    this.world.addChild(this.vector.container);
+    // Fond de carte pré-rendu (tuiles) : relief, eau, bois, villages, routes, voie ferrée.
+    this.basemap = new BasemapLayer(import.meta.env.BASE_URL);
+    this.basemap.onLoad = () => { this.needsRender = true; };
+    this.world.addChild(this.basemap.container);
     this.territoryHost = new Container();
     this.world.addChild(this.territoryHost);
     this.links = new LinkLayer(data.defsById);
@@ -108,7 +108,10 @@ export class MapView {
     });
     host.appendChild(app.canvas);
     app.canvas.setAttribute("aria-label", "Carte de la bataille de Prokhorovka");
-    return new MapView(app, host, data);
+    const view = new MapView(app, host, data);
+    await view.basemap.init();
+    view.basemap.update(view.camera);
+    return view;
   }
 
   private resize(): void {
@@ -138,13 +141,54 @@ export class MapView {
   }
 
   /** Nouvel état des éléments (bac à sable) : positions, fronts, liens ; les pions glissent vers leur nouvelle place. */
-  setLive(states: Readonly<Record<string, UnitState>>, views: ReadonlyMap<string, UnitView>): void {
+  setLive(states: Readonly<Record<string, UnitState>>, views: ReadonlyMap<string, UnitView>, trails?: Readonly<Record<string, Vec2[]>>): void {
     this.states = states;
     this.views = views;
     this.stateVersion++;
-    this.counters.setViews(views);
+    if (trails && Object.keys(trails).length) {
+      // Trajectoires minute par minute des pions affichés : celle de l'élément, ou du QG de la formation (sinon la moyenne).
+      const tr = new Map<string, Vec2[]>();
+      for (const id of this.counters.visibleIds) {
+        const v = views.get(id);
+        if (!v) continue;
+        if (v.isLeaf) { if (trails[id]) tr.set(id, trails[id]!); continue; }
+        const hq = v.leaves.find((l) => views.get(l)?.def.hqOf === id);
+        if (hq && trails[hq]) { tr.set(id, trails[hq]!); continue; }
+        const moving = v.leaves.filter((l) => trails[l]);
+        if (!moving.length) continue;
+        const n = trails[moving[0]!]!.length;
+        const pts: Vec2[] = [];
+        for (let m = 0; m < n; m++) {
+          let x = 0, y = 0, k = 0;
+          for (const l of v.leaves) { const p = trails[l]?.[m] ?? states[l]?.pos; if (p) { x += p.x; y += p.y; k++; } }
+          pts.push({ x: x / k, y: y / k });
+        }
+        tr.set(id, pts);
+      }
+      this.counters.setTrajectories(views, tr);
+    } else this.counters.setViews(views);
     this.zoneCache.clear();
     this.needsRender = true;
+  }
+
+  /** Flèches de marche des pions affichés dont les éléments se déplacent. */
+  private updateMarching(): void {
+    const m = new Map<string, number>();
+    const head = (l: string): number | null => {
+      const t = this.tasks[l] as (TaskLike & { wait_min?: number }) | undefined;
+      const p = this.states[l]?.pos;
+      if (!t || !p || !t.path.length || (t.wait_min ?? 0) > 0) return null;
+      const q = t.path[0]!;
+      return (Math.atan2(q.x - p.x, q.y - p.y) * 180) / Math.PI;
+    };
+    for (const id of this.counters.visibleIds) {
+      const v = this.views.get(id);
+      if (!v) continue;
+      const lead = v.isLeaf ? id : (v.leaves.find((l) => this.views.get(l)?.def.hqOf === id && this.tasks[l]) ?? v.leaves.find((l) => this.tasks[l]));
+      const h = lead ? head(lead) : null;
+      if (h !== null) m.set(id, h);
+    }
+    this.counters.setMarching(m);
   }
 
   /** Modèle d'influence (territoire, zones), fourni par le client une fois la partie créée. */
@@ -204,6 +248,7 @@ export class MapView {
   setTasks(tasks: Readonly<Record<string, TaskLike>>, orders: readonly OrderLike[]): void {
     this.tasks = tasks;
     this.orderList = orders;
+    this.updateMarching();
     this.overlayVersion++;
     this.needsRender = true;
   }
@@ -263,10 +308,10 @@ export class MapView {
       this.lastVersion = this.camera.version;
       this.camera.applyTo(this.world);
       // Lignes à épaisseur écran constante : redessinées quand l'échelle a changé d'un facteur > 1,4.
-      if (this.vector.ensureScale(this.camera.scale)) this.lineRebuilds++;
+      this.basemap.update(this.camera);
       for (const f of this.onViewChange) f(this.camera);
     }
-    if (this.territory && this.influence) {
+    if (this.territory && this.influence && !this.wasAnimating) {
       const m = this.influence;
       this.territory.update(this.stateVersion, this.camera.scale, () => m.territory(this.states));
     }
@@ -332,26 +377,29 @@ export class MapView {
       return p ? { x: p.x, y: -p.y } : null;
     };
     this.links.draw(linkIds, this.views, this.states, posR, this.blinkOn, px, vis);
-    // Ordres des unités sélectionnées : leur dernier ordre et ceux de leurs éléments en cours, chemins restants.
+    // Ordres en cours (ceux qui ont encore des tâches) : discrets pour toutes les unités, marqués pour la sélection.
     const sel = [...this.selected].sort();
-    const orderIds = new Set<string>();
-    const paths: Vec2[][] = [];
+    const selOrders = new Set<string>();
     for (const id of sel) {
       const last = [...this.orderList].reverse().find((o) => o.target === id);
-      if (last) orderIds.add(last.id);
+      if (last) selOrders.add(last.id);
+      for (const l of this.views.get(id)?.leaves ?? []) { const t = this.tasks[l]; if (t) selOrders.add(t.orderId); }
+    }
+    const active = new Set(Object.values(this.tasks).map((t) => t.orderId));
+    const orderItems = this.orderList.filter((o) => active.has(o.id) || selOrders.has(o.id)).map((o) => ({ o, strong: selOrders.has(o.id) }));
+    const orders = orderItems.filter((x) => x.strong).map((x) => x.o);
+    // Chemins : celui de chaque pion affiché qui se déplace (son élément, ou le QG de la formation).
+    const selSet = new Set(sel.flatMap((id) => [id, ...(this.views.get(id)?.leaves ?? [])]));
+    const paths: { pts: Vec2[]; strong: boolean }[] = [];
+    for (const id of vis) {
       const v = this.views.get(id);
-      for (const l of v?.leaves ?? []) {
-        const t = this.tasks[l];
-        if (t) orderIds.add(t.orderId);
-      }
-      // Son chemin : celui de l'élément, ou celui du QG de la formation (un seul trait).
-      const lead = v?.isLeaf ? id : (v?.leaves.find((l) => this.views.get(l)?.def.hqOf === id) ?? v?.leaves.find((l) => this.tasks[l]));
+      if (!v) continue;
+      const lead = v.isLeaf ? id : (v.leaves.find((l) => this.views.get(l)?.def.hqOf === id && this.tasks[l]) ?? v.leaves.find((l) => this.tasks[l]));
       const t = lead ? this.tasks[lead] : undefined;
       const from = lead ? this.states[lead]?.pos : undefined;
-      if (t && from && t.path.length) paths.push([from, ...t.path]);
+      if (t && from && t.path.length) paths.push({ pts: [from, ...t.path], strong: selSet.has(id) });
     }
-    const orders = this.orderList.filter((o) => orderIds.has(o.id));
-    this.orderLabels = this.orders.draw(orders, paths, this.preview, px);
+    this.orderLabels = this.orders.draw(orderItems, paths, this.preview, px);
     // Poignées de l'empreinte d'une formation ou d'un élément sélectionné seul.
     this.handles = sel.length === 1 ? orders.filter((o) => o.target === sel[0]).flatMap((o) => footprintHandles(sel[0]!, o)) : [];
   }

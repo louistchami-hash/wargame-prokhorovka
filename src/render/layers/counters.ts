@@ -43,6 +43,10 @@ interface Node {
   leaving: boolean;
   /** Durée de l'animation en cours (ms). */
   dur: number;
+  /** Trajectoire suivie pendant l'animation (mouvement réel minute par minute), sinon trajet direct from → to. */
+  path: Vec2[] | null;
+  /** Flèche de direction de marche (cap en degrés, 0 = nord), affichée tant que l'unité se déplace. */
+  march: Graphics;
   /** État sur le pion : points de force et pastilles. */
   statusG: Graphics;
   badgeTexts: BitmapText[];
@@ -97,6 +101,7 @@ export class CounterLayer {
       const k = ease(n.t);
       n.from = { x: n.from.x + (n.to.x - n.from.x) * k, y: n.from.y + (n.to.y - n.from.y) * k };
       n.to = v.pos;
+      n.path = null;
       n.alphaFrom = n.alphaTo;
       n.t = 0;
       n.dur = animMs;
@@ -108,8 +113,60 @@ export class CounterLayer {
   displayedWorld(id: string): Vec2 | null {
     const n = this.nodes.get(id);
     if (!n || !this.visible.has(id)) return null;
+    return this.at(n);
+  }
+
+  /** Position animée : le long de la trajectoire (vitesse uniforme dans le temps), sinon de from à to. */
+  private at(n: Node): Vec2 {
+    if (n.path && n.path.length > 1) {
+      const f = Math.min(1, Math.max(0, n.t)) * (n.path.length - 1);
+      const i = Math.min(n.path.length - 2, Math.floor(f));
+      const u = f - i;
+      const a = n.path[i]!, b = n.path[i + 1]!;
+      return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+    }
     const k = ease(n.t);
     return { x: n.from.x + (n.to.x - n.from.x) * k, y: n.from.y + (n.to.y - n.from.y) * k };
+  }
+
+  /**
+   * Nouvelles positions après un pas de temps : chaque pion suit sa trajectoire minute par minute (mouvement continu),
+   * sur `animMs` millisecondes.
+   */
+  setTrajectories(views: ReadonlyMap<string, UnitView>, trails: ReadonlyMap<string, Vec2[]>, animMs = 1800): void {
+    this.views = views;
+    for (const id of this.visible) {
+      const n = this.nodes.get(id);
+      const v = views.get(id);
+      if (!n || !v || n.leaving) continue;
+      const tr = trails.get(id);
+      const cur = this.at(n);
+      if (tr && tr.length > 1) { n.path = [cur, ...tr.slice(1)]; n.from = cur; n.to = tr[tr.length - 1]!; }
+      else { n.path = null; n.from = cur; n.to = v.pos; }
+      n.t = 0;
+      n.dur = animMs;
+    }
+    this.dirtyCut = true;
+  }
+
+  /** Flèches de marche : cap (degrés) des unités en mouvement, null sinon. */
+  setMarching(headings: ReadonlyMap<string, number>): void {
+    for (const [id, n] of this.nodes) {
+      const h = headings.get(id);
+      n.march.visible = h !== undefined;
+      if (h === undefined) continue;
+      const g = n.march;
+      g.clear();
+      const r = (h * Math.PI) / 180;
+      const ux = Math.sin(r), uy = -Math.cos(r); // écran : y vers le bas
+      // Petit chevron plein au bord du pion, dans le sens de la marche.
+      const R = Math.max(n.w, n.h) / 2 + 5;
+      const cx = ux * Math.min(R, n.w / 2 / Math.max(0.2, Math.abs(ux)) + 4);
+      const cy = uy * Math.min(R, n.h / 2 / Math.max(0.2, Math.abs(uy)) + 4);
+      const px = -uy, py = ux;
+      g.poly([cx + ux * 6, cy + uy * 6, cx + px * 4.5, cy + py * 4.5, cx - px * 4.5, cy - py * 4.5], true)
+        .fill({ color: 0x1d4f91 }).stroke({ color: 0xffffff, width: 1.2 });
+    }
   }
 
   /** État sur les pions (points de force, pastilles). */
@@ -194,7 +251,7 @@ export class CounterLayer {
     const tex = this.texture(d, w, h, true); // toutes les positions sont provisoires (C) à ce stade
     const box = new Sprite(tex);
     box.anchor.set(w / 2 / tex.width, h / 2 / tex.height);
-    const fs = d.level <= 1 ? 12.5 : d.level === 2 ? 12 : d.level === 3 ? 11 : 10;
+    const fs = d.level <= 1 ? 13 : d.level === 2 ? 12.5 : d.level === 3 ? 11.5 : 11;
     const size = new BitmapText({ text: d.sizeSymbol, style: { fontFamily: FONT_NAME, fontSize: fs - 1, letterSpacing: 0.5 } });
     size.anchor.set(0.5, 1);
     size.position.set(0, -h / 2 + 1);
@@ -222,11 +279,13 @@ export class CounterLayer {
       t.visible = false;
       return t;
     });
-    root.addChild(statusG, ...badgeTexts);
+    const march = new Graphics();
+    march.visible = false;
+    root.addChild(statusG, ...badgeTexts, march);
     root.zIndex = this.zIndex(id);
     root.visible = false;
     this.container.addChild(root);
-    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth, dur: ANIM_MS, statusG, badgeTexts };
+    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth, dur: ANIM_MS, statusG, badgeTexts, path: null, march };
     this.nodes.set(id, n);
     this.drawStatus(n);
     return n;
@@ -262,6 +321,7 @@ export class CounterLayer {
       const n = this.node(id);
       const v = this.views.get(id)!;
       const anc = nearestVisible(this.views, id, prev);
+      n.path = null;
       n.from = anc ? this.views.get(anc)!.pos : v.pos;
       n.to = v.pos;
       n.alphaFrom = instant ? 1 : 0;
@@ -277,6 +337,7 @@ export class CounterLayer {
       if (!n) continue;
       const v = this.views.get(id)!;
       const anc = nearestVisible(this.views, id, next);
+      n.path = null;
       n.from = v.pos;
       n.to = anc ? this.views.get(anc)!.pos : v.pos;
       n.alphaFrom = 1;
@@ -292,9 +353,8 @@ export class CounterLayer {
     for (const n of this.nodes.values()) {
       if (!n.root.visible) continue;
       const k = ease(n.t);
-      const x = n.from.x + (n.to.x - n.from.x) * k;
-      const y = n.from.y + (n.to.y - n.from.y) * k;
-      const s = cam.worldToScreen(x, y);
+      const p = this.at(n);
+      const s = cam.worldToScreen(p.x, p.y);
       n.root.position.set(Math.round(s.x), Math.round(s.y));
       n.root.alpha = n.alphaFrom + (n.alphaTo - n.alphaFrom) * k;
       const inView = s.x > -120 && s.y > -60 && s.x < cam.viewW + 120 && s.y < cam.viewH + 60;
