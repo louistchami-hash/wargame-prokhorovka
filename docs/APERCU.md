@@ -29,3 +29,5 @@ est inaccessible depuis le navigateur (pare-feu, extension de blocage).
 - Jalon 1 : carte et rendu.
 - Début du jalon 2 : style « Bergen ».
 - Fin du jalon 2 (version `1797417294-ccc7`) : ordre de bataille complet, zoom sémantique, sélection, panneau d'unité.
+- Fin du jalon 3 (version `1797429608-32a4`) : zones d'opération, ouverture au survol, verrouillage d'échelon, ordres à la
+  souris, fronts et densité, liens au QG, bac à sable.
