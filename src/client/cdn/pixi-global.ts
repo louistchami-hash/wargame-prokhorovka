@@ -13,3 +13,5 @@ export const Graphics = P.Graphics;
 export const Sprite = P.Sprite;
 export const Text = P.Text;
 export const Texture = P.Texture;
+export const BitmapFont = P.BitmapFont;
+export const BitmapText = P.BitmapText;

@@ -1,14 +1,19 @@
 /**
- * Point d'entrée du client. Jalon 1 : carte de la bataille, pions des corps et divisions, légende.
+ * Point d'entrée du client. Jalon 2 : carte, ordre de bataille complet en zoom sémantique, sélection, panneau d'unité.
  */
 // Pixi sans eval : nécessaire sous une politique de sécurité stricte (aperçu publié sur claude.ai).
 import "pixi.js/unsafe-eval";
 import "./ui/styles.css";
+import { effect } from "@preact/signals";
+import { render } from "preact";
 import { loadScenarioData } from "./client/scenarioData";
 import { MapView } from "./render/MapView";
 import { attachCameraControls } from "./ui/interaction/cameraControls";
+import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
-import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip } from "./ui/panels/mapChrome";
+import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
+import { UnitPanel } from "./ui/panels/UnitPanel";
+import { effectiveOpened, selection } from "./ui/state";
 
 async function main(): Promise<void> {
   const host = document.getElementById("app");
@@ -30,15 +35,30 @@ async function main(): Promise<void> {
   loading.remove();
 
   attachCameraControls(view, view.app.canvas);
-  mountHeader(host, "Prokhorovka · 12 juillet 1943", "Carte du scénario · positions des formations provisoires");
+  attachMapGestures(view, view.app.canvas, data.views);
+  mountHeader(host, "Prokhorovka · 12 juillet 1943", "Ordre de bataille au matin du 12 juillet · positions provisoires");
   mountLegend(host);
   mountScaleBar(host, view);
   mountHelp(host);
-  mountTooltip(host, view);
+  mountTooltip(host, view, (id) => unitTooltip(id, data.views, data.defsById));
   mountFpsMeter(host, view);
 
+  // État d'interface → carte (la carte ne dépend pas de Preact).
+  effect(() => view.setSelection(new Set(selection.value)));
+  effect(() => view.setOpened(effectiveOpened.value));
+  const panelHost = document.createElement("div");
+  panelHost.className = "panel-host";
+  host.appendChild(panelHost);
+  const actions = {
+    show: (id: string): void => {
+      const v = data.views.get(id);
+      if (v) view.camera.centerOn(v.pos.x, v.pos.y, v.def.level >= 4 ? 0.3 : v.def.level === 3 ? 0.2 : 0);
+    },
+  };
+  render(<UnitPanel data={data} actions={actions} />, panelHost);
+
   // Repère pour les tests de fumée et le débogage.
-  (window as unknown as { __map?: MapView }).__map = view;
+  Object.assign(window, { __map: view, __data: data });
 }
 
 main().catch((err: unknown) => {

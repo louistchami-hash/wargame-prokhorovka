@@ -97,6 +97,15 @@ export class Camera {
     if (!animate) this.snap();
   }
 
+  /** Centre la vue (animé) sur un point, en gardant l'échelle ou en zoomant au moins jusqu'à minScale. */
+  centerOn(x: number, y: number, minScale = 0): void {
+    this.focus = null;
+    this.tcx = x;
+    this.tcy = y;
+    this.tscale = this.clampScale(Math.max(this.tscale, minScale));
+    this.clampCenter();
+  }
+
   /** Déplacement en pixels écran (glisser : le monde suit le pointeur). */
   panBy(dx: number, dy: number, animate = false): void {
     this.focus = null;

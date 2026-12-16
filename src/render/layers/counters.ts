@@ -1,105 +1,92 @@
 /**
- * Pions OTAN des formations (espace écran, taille constante).
- * Deux étages pour le jalon 1 : « corps » (formations racines) au dézoom, « divisions » (niveau 2) au zoom,
- * avec un fondu. Le zoom sémantique animé complet arrive au jalon 2. Affichage seulement.
+ * Pions OTAN de toute la hiérarchie, en espace écran (taille constante par niveau), avec zoom sémantique animé :
+ * le niveau affiché suit l'échelle (ZOOM_TIERS) ; une formation ouverte par double-clic montre ses subordonnés.
+ * Éclatement : les subordonnés partent de la position de la formation ; regroupement : ils y reviennent en s'effaçant.
+ * Affichage seulement : la coupe et les positions viennent de sim/scenario/unitViews.
  */
-import { Container, Graphics, Sprite, Text, type Renderer, type Texture } from "pixi.js";
-import type { UnitDef } from "../../schema";
-import type { FormationView } from "../../sim/scenario/formationView";
+import { BitmapFont, BitmapText, Container, Graphics, Sprite, type Renderer, type Texture } from "pixi.js";
+import type { UnitDef, Vec2 } from "../../schema";
+import { nearestVisible, visibleUnits, type UnitView } from "../../sim/scenario/unitViews";
 import type { Camera } from "../camera";
-import { COUNTER, COUNTER_INK, FONT, SIDE_FILL, ZOOM_TIERS } from "../palette";
+import { COUNTER, COUNTER_INK, COUNTER_SIZE, FONT, SELECTION_COLOR, SIDE_FILL, tierForScale } from "../palette";
 import { drawCounter } from "../symbols/nato";
-import type { HoverInfo } from "./labels";
 
-type Tier = "corps" | "division";
+const FONT_NAME = "pion";
+const ANIM_MS = 340;
+const ease = (t: number): number => 1 - (1 - t) ** 3;
 
-interface CounterItem {
-  view: FormationView;
-  tier: Tier;
-  node: Container;
-  w: number;
-  h: number;
-  info: HoverInfo;
+/** Police bitmap des pions (gras, halo blanc) : beaucoup de textes, un seul atlas. À appeler après le chargement des polices. */
+export function installCounterFont(): void {
+  BitmapFont.install({
+    name: FONT_NAME,
+    style: { fontFamily: FONT, fontSize: 32, fontWeight: "700", fill: COUNTER_INK, stroke: { color: 0xffffff, width: 7, join: "round" } },
+    chars: [[" ", "~"], "éèêëàâäçùûüôöîïÉÈÀÇ«»’–—·°"],
+    resolution: 2,
+  });
 }
 
-/**
- * Formation mère à afficher sur le côté du pion : la division (niveau 2) pour un élément plus petit,
- * sinon le parent direct. Sert à montrer qu'un élément détaché appartient toujours à sa formation.
- */
+interface Node {
+  id: string;
+  root: Container;
+  outline: Graphics;
+  w: number;
+  h: number;
+  from: Vec2;
+  to: Vec2;
+  t: number;
+  alphaFrom: number;
+  alphaTo: number;
+  leaving: boolean;
+  nameWidth: number;
+  motherWidth: number;
+}
+
+/** Formation mère affichée sur le côté : la division pour un élément plus petit, sinon le parent direct. */
 export function motherFormation(def: UnitDef, defsById: ReadonlyMap<string, UnitDef>): string | null {
   let p = def.originalParentId ? defsById.get(def.originalParentId) : undefined;
   if (!p) return null;
-  if (def.level > 2) {
-    while (p && p.level > 2 && p.originalParentId) p = defsById.get(p.originalParentId);
-  }
+  if (def.level > 2) while (p && p.level > 2 && p.originalParentId) p = defsById.get(p.originalParentId);
   return p ? p.shortName : null;
 }
 
-const CONF_FR: Record<string, string> = { A: "A (archives)", B: "B (synthèse)", C: "C (estimation)", design: "paramètre de jeu" };
-
 export class CounterLayer {
   readonly container = new Container();
-  private readonly items: CounterItem[] = [];
+  private readonly nodes = new Map<string, Node>();
   private readonly textures = new Map<string, Texture>();
-  private tierAlpha = { corps: 1, division: 0 };
-  private currentTier: Tier = "corps";
+  private visible = new Set<string>();
+  private level = -1;
+  private opened: ReadonlySet<string> = new Set();
+  private selected: ReadonlySet<string> = new Set();
+  private dirtyCut = true;
+  tierLabel = "";
 
-  constructor(private readonly renderer: Renderer, views: readonly FormationView[], defsById: ReadonlyMap<string, UnitDef>) {
-    for (const v of views) {
-      const tier: Tier | null = v.isRoot ? "corps" : v.def.level === 2 ? "division" : null;
-      if (!tier) continue;
-      const big = tier === "corps";
-      const { w, h } = big ? COUNTER.big : COUNTER.small;
-      const node = new Container();
-      const dashed = v.posProv.confidence === "C";
-      const tex = this.texture(v.def, w, h, dashed);
-      const box = new Sprite(tex);
-      // Centre du cadre (l'image déborde à droite et en bas : ombre, hampe).
-      box.anchor.set(w / 2 / tex.width, h / 2 / tex.height);
-      const halo = { color: 0xffffff, width: 3, join: "round" as const };
-      // Taille au-dessus.
-      const size = new Text({
-        text: v.def.sizeSymbol,
-        style: { fontFamily: FONT, fontSize: big ? 12 : 11, fontWeight: "700", fill: COUNTER_INK, stroke: { ...halo, width: 2.5 }, letterSpacing: 0.6 },
-      });
-      size.anchor.set(0.5, 1);
-      size.position.set(0, -h / 2 + 0.5);
-      // Nom en dessous.
-      const label = new Text({
-        text: v.def.shortName,
-        style: { fontFamily: FONT, fontSize: big ? 13.5 : 12.5, fontWeight: "700", fill: COUNTER_INK, stroke: halo },
-      });
-      label.anchor.set(0.5, 0);
-      label.position.set(0, h / 2 + 1);
-      node.addChild(box, size, label);
-      // Formation mère, à la verticale sur le côté droit (référence : carte de Bergen, « 69. ID »).
-      const parentName = motherFormation(v.def, defsById);
-      if (parentName) {
-        const mother = new Text({
-          text: parentName,
-          style: { fontFamily: FONT, fontSize: 9.5, fontWeight: "700", fill: 0x333333, stroke: { ...halo, width: 2.5 } },
-        });
-        mother.anchor.set(0.5, 0);
-        mother.rotation = -Math.PI / 2;
-        mother.position.set(w / 2 + 2, 0);
-        node.addChild(mother);
-      }
-      this.container.addChild(node);
-      const chain = v.path.slice(0, -1).map((id) => defsById.get(id)?.name).filter((n): n is string => Boolean(n));
-      const cmd = v.def.commander ? `${v.def.commander.rank} ${v.def.commander.name}` : null;
-      this.items.push({
-        view: v, tier, node, w, h,
-        info: {
-          title: `${v.def.shortName} — ${v.def.name}`,
-          lines: [
-            chain.length ? `Subordination : ${chain.join(" › ")}` : "",
-            cmd ? `Commandant : ${cmd}` : "",
-            `Position : ${CONF_FR[v.posProv.confidence] ?? v.posProv.confidence}${v.posProv.confidence === "C" ? " — provisoire" : ""}`,
-            v.posProv.note ?? "",
-          ].filter(Boolean),
-        },
-      });
+  constructor(
+    private readonly renderer: Renderer,
+    private readonly views: ReadonlyMap<string, UnitView>,
+    private readonly defsById: ReadonlyMap<string, UnitDef>,
+  ) {
+    this.container.sortableChildren = true;
+  }
+
+  setOpened(ids: ReadonlySet<string>): void {
+    this.opened = ids;
+    this.dirtyCut = true;
+  }
+
+  setSelection(ids: ReadonlySet<string>): void {
+    this.selected = ids;
+    for (const [id, n] of this.nodes) {
+      n.outline.visible = ids.has(id);
+      n.root.zIndex = this.zIndex(id);
     }
+  }
+
+  get visibleIds(): ReadonlySet<string> {
+    return this.visible;
+  }
+
+  private zIndex(id: string): number {
+    return (this.views.get(id)?.def.level ?? 0) * 10 + (this.selected.has(id) ? 5 : 0);
   }
 
   private texture(def: UnitDef, w: number, h: number, dashed: boolean): Texture {
@@ -115,63 +102,163 @@ export class CounterLayer {
     return t;
   }
 
-  /** Avance le fondu entre étages ; renvoie vrai tant qu'une animation est en cours. */
+  private node(id: string): Node {
+    let n = this.nodes.get(id);
+    if (n) return n;
+    const v = this.views.get(id)!;
+    const d = v.def;
+    const { w, h } = COUNTER_SIZE[Math.min(4, d.level)] ?? COUNTER_SIZE[4]!;
+    const root = new Container();
+    const tex = this.texture(d, w, h, true); // toutes les positions sont provisoires (C) à ce stade
+    const box = new Sprite(tex);
+    box.anchor.set(w / 2 / tex.width, h / 2 / tex.height);
+    const fs = d.level <= 1 ? 12.5 : d.level === 2 ? 12 : d.level === 3 ? 11 : 10;
+    const size = new BitmapText({ text: d.sizeSymbol, style: { fontFamily: FONT_NAME, fontSize: fs - 1, letterSpacing: 0.5 } });
+    size.anchor.set(0.5, 1);
+    size.position.set(0, -h / 2 + 1);
+    const name = new BitmapText({ text: d.shortName, style: { fontFamily: FONT_NAME, fontSize: fs + 1 } });
+    name.anchor.set(0.5, 0);
+    name.position.set(0, h / 2 + 1);
+    const outline = new Graphics().roundRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8, 3).stroke({ color: SELECTION_COLOR, width: 3 });
+    outline.visible = this.selected.has(id);
+    root.addChild(outline, box, size, name);
+    let motherWidth = 0;
+    const m = motherFormation(d, this.defsById);
+    if (m) {
+      const mother = new BitmapText({ text: m, style: { fontFamily: FONT_NAME, fontSize: 9 } });
+      mother.anchor.set(0.5, 0);
+      mother.rotation = -Math.PI / 2;
+      mother.position.set(w / 2 + 2, 0);
+      mother.tint = 0x444444;
+      root.addChild(mother);
+      motherWidth = mother.height;
+    }
+    root.zIndex = this.zIndex(id);
+    root.visible = false;
+    this.container.addChild(root);
+    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth };
+    this.nodes.set(id, n);
+    return n;
+  }
+
+  /** Recalcule la coupe si le niveau ou les formations ouvertes ont changé ; renvoie vrai si une animation est en cours. */
   update(cam: Camera, dtMs: number): boolean {
-    this.currentTier = cam.scale < ZOOM_TIERS.corpsBelow ? "corps" : "division";
-    const k = 1 - Math.exp(-dtMs / 90);
+    const tier = tierForScale(cam.scale);
+    this.tierLabel = tier.label;
+    if (tier.level !== this.level || this.dirtyCut) {
+      const first = this.level < 0;
+      this.level = tier.level;
+      this.dirtyCut = false;
+      this.recut(first);
+    }
     let animating = false;
-    for (const t of ["corps", "division"] as const) {
-      const target = t === this.currentTier ? 1 : 0;
-      const a = this.tierAlpha[t] + (target - this.tierAlpha[t]) * k;
-      this.tierAlpha[t] = Math.abs(a - target) < 0.01 ? target : a;
-      if (this.tierAlpha[t] !== target) animating = true;
+    for (const n of this.nodes.values()) {
+      if (n.t >= 1) continue;
+      n.t = Math.min(1, n.t + dtMs / ANIM_MS);
+      animating = true;
+      if (n.t >= 1 && n.leaving) n.root.visible = false;
     }
     return animating;
   }
 
+  private recut(instant: boolean): void {
+    const next = new Set(visibleUnits(this.views, this.level, this.opened));
+    const prev = this.visible;
+    for (const id of next) {
+      if (prev.has(id)) continue;
+      const n = this.node(id);
+      const v = this.views.get(id)!;
+      const anc = nearestVisible(this.views, id, prev);
+      n.from = anc ? this.views.get(anc)!.pos : v.pos;
+      n.to = v.pos;
+      n.alphaFrom = instant ? 1 : 0;
+      n.alphaTo = 1;
+      n.t = instant ? 1 : 0;
+      n.leaving = false;
+      n.root.visible = true;
+    }
+    for (const id of prev) {
+      if (next.has(id)) continue;
+      const n = this.nodes.get(id);
+      if (!n) continue;
+      const v = this.views.get(id)!;
+      const anc = nearestVisible(this.views, id, next);
+      n.from = v.pos;
+      n.to = anc ? this.views.get(anc)!.pos : v.pos;
+      n.alphaFrom = 1;
+      n.alphaTo = 0;
+      n.t = 0;
+      n.leaving = true;
+    }
+    this.visible = next;
+  }
+
   layout(cam: Camera): void {
-    for (const it of this.items) {
-      const s = cam.worldToScreen(it.view.pos.x, it.view.pos.y);
-      it.node.position.set(Math.round(s.x), Math.round(s.y));
-      const a = this.tierAlpha[it.tier];
-      it.node.alpha = a;
-      it.node.visible = a > 0.01 && s.x > -150 && s.y > -60 && s.x < cam.viewW + 150 && s.y < cam.viewH + 60;
+    for (const n of this.nodes.values()) {
+      if (!n.root.visible) continue;
+      const k = ease(n.t);
+      const x = n.from.x + (n.to.x - n.from.x) * k;
+      const y = n.from.y + (n.to.y - n.from.y) * k;
+      const s = cam.worldToScreen(x, y);
+      n.root.position.set(Math.round(s.x), Math.round(s.y));
+      n.root.alpha = n.alphaFrom + (n.alphaTo - n.alphaFrom) * k;
+      const inView = s.x > -120 && s.y > -60 && s.x < cam.viewW + 120 && s.y < cam.viewH + 60;
+      n.root.renderable = inView;
     }
   }
 
-  /** Boîtes écran des pions visibles de l'étage courant (obstacles pour les étiquettes). */
+  private box(n: Node): { x0: number; y0: number; x1: number; y1: number } {
+    const { x, y } = n.root.position;
+    const half = Math.max(n.w / 2, n.nameWidth / 2);
+    return { x0: x - half - 2, y0: y - n.h / 2 - 13, x1: x + Math.max(half, n.w / 2 + 3 + n.motherWidth) + 2, y1: y + n.h / 2 + 15 };
+  }
+
+  /** Boîtes écran des pions affichés (obstacles pour les étiquettes). */
   screenBoxes(): { x0: number; y0: number; x1: number; y1: number }[] {
-    const out: { x0: number; y0: number; x1: number; y1: number }[] = [];
-    for (const it of this.items) {
-      if (it.tier !== this.currentTier || !it.node.visible) continue;
-      const x = it.node.x;
-      const y = it.node.y;
-      const label = it.node.children[2] as Text;
-      const mother = it.node.children[3] as Text | undefined;
-      const half = Math.max(it.w / 2, label.width / 2);
-      out.push({
-        x0: x - half - 2, y0: y - it.h / 2 - 14,
-        x1: x + Math.max(half, it.w / 2 + 4 + (mother ? mother.height : 0)) + 2, y1: y + it.h / 2 + label.height + 3,
-      });
+    return [...this.visible].map((id) => this.nodes.get(id)).filter((n): n is Node => !!n && n.root.renderable).map((n) => this.box(n));
+  }
+
+  /** Pion sous le point écran (le plus petit échelon d'abord). */
+  hitTest(x: number, y: number): string | null {
+    let best: { id: string; z: number } | null = null;
+    for (const id of this.visible) {
+      const n = this.nodes.get(id);
+      if (!n || !n.root.renderable || n.root.alpha < 0.5) continue;
+      const { x: cx, y: cy } = n.root.position;
+      if (Math.abs(x - cx) <= n.w / 2 + 2 && Math.abs(y - cy) <= n.h / 2 + 2) {
+        const z = n.root.zIndex;
+        if (!best || z > best.z) best = { id, z };
+      }
     }
-    return out;
+    return best?.id ?? null;
   }
 
-  hitTest(x: number, y: number): HoverInfo | null {
-    for (let i = this.items.length - 1; i >= 0; i--) {
-      const it = this.items[i]!;
-      if (!it.node.visible || this.tierAlpha[it.tier] < 0.5) continue;
-      const b = it.node.getBounds();
-      if (x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height) return it.info;
+  /** Position écran d'un pion affiché (tests, panneaux). */
+  screenPosition(id: string): { x: number; y: number } | null {
+    const n = this.nodes.get(id);
+    if (!n || !this.visible.has(id) || !n.root.renderable) return null;
+    return { x: n.root.position.x, y: n.root.position.y };
+  }
+
+  /** Pions affichés dont le centre est dans le polygone écran (lasso). */
+  inPolygon(poly: readonly { x: number; y: number }[]): string[] {
+    const out: string[] = [];
+    for (const id of this.visible) {
+      const n = this.nodes.get(id);
+      if (!n || !n.root.renderable) continue;
+      const { x, y } = n.root.position;
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const a = poly[i]!;
+        const b = poly[j]!;
+        if ((a.y > y) !== (b.y > y) && x < a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y)) inside = !inside;
+      }
+      if (inside) out.push(id);
     }
-    return null;
+    return out.sort();
   }
 
-  get tier(): Tier {
-    return this.currentTier;
-  }
-
-  get stats(): { corps: number; division: number } {
-    return { corps: this.items.filter((i) => i.tier === "corps").length, division: this.items.filter((i) => i.tier === "division").length };
+  get stats(): { visible: number; created: number; level: number } {
+    return { visible: this.visible.size, created: this.nodes.size, level: this.level };
   }
 }

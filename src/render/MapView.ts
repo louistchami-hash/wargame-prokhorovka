@@ -1,16 +1,19 @@
 /**
  * Vue de la carte : application Pixi, conteneur « monde » (en mètres, y inversé) et surcouche écran.
- * Ne contient que de l'affichage.
+ * Ne contient que de l'affichage ; l'état d'interface (sélection, formations ouvertes) lui est transmis.
  */
-import { Application, Container } from "pixi.js";
+import { Application, Container, Graphics } from "pixi.js";
 import type { ScenarioData } from "../client/scenarioData";
 import { Camera } from "./camera";
-import { CounterLayer } from "./layers/counters";
+import { CounterLayer, installCounterFont } from "./layers/counters";
 import { LabelLayer, type HoverInfo } from "./layers/labels";
 import { buildReliefSprite } from "./layers/relief";
 import { TerrainVectorLayer } from "./layers/terrainVector";
+import { SELECTION_COLOR } from "./palette";
 
-export interface MapStats { fps: number; scale: number; tier: string; labels: { total: number; visible: number }; counters: { corps: number; division: number }; lineRebuilds: number }
+export type MapHit = { kind: "unit"; id: string } | { kind: "place"; info: HoverInfo };
+
+export interface MapStats { fps: number; scale: number; tier: string; labels: { total: number; visible: number }; counters: { visible: number; created: number; level: number }; lineRebuilds: number; renders: number }
 
 export class MapView {
   readonly camera: Camera;
@@ -18,14 +21,15 @@ export class MapView {
   private readonly overlay = new Container();
   private readonly vector: TerrainVectorLayer;
   private readonly labels: LabelLayer;
-  private readonly counters: CounterLayer;
+  readonly counters: CounterLayer;
+  private readonly lasso = new Graphics();
   private lastVersion = -1;
-  private lastTier = "";
-  private needsRender = true;
-  private renders = 0;
-  private wasFading = false;
   private lineRebuilds = 0;
-  /** Écouteurs appelés quand la vue change (échelle graphique…). */
+  private needsRender = true;
+  private needsLabels = true;
+  private renders = 0;
+  private wasAnimating = false;
+  /** Écouteurs appelés quand la vue change (échelle graphique, info-bulle…). */
   readonly onViewChange: ((cam: Camera) => void)[] = [];
   /** Hook appelé à chaque image (contrôles clavier continus). */
   onFrame: ((dtMs: number) => void) | null = null;
@@ -36,8 +40,9 @@ export class MapView {
     this.vector = new TerrainVectorLayer(data.terrain);
     this.world.addChild(this.vector.container);
     this.labels = new LabelLayer(data.terrain);
-    this.counters = new CounterLayer(app.renderer, data.formations, data.defsById);
-    this.overlay.addChild(this.labels.container, this.counters.container);
+    installCounterFont();
+    this.counters = new CounterLayer(app.renderer, data.views, data.defsById);
+    this.overlay.addChild(this.labels.container, this.counters.container, this.lasso);
     app.stage.addChild(this.world, this.overlay);
     this.resize();
     this.camera.fit();
@@ -50,7 +55,6 @@ export class MapView {
   static async create(host: HTMLElement, data: ScenarioData): Promise<MapView> {
     const app = new Application();
     await app.init({
-      // WebGL indisponible : message clair plutôt qu'une page vide.
       failIfMajorPerformanceCaveat: false,
       resizeTo: host,
       background: "#eef0e4",
@@ -68,10 +72,33 @@ export class MapView {
     this.camera.setViewport(this.host.clientWidth, this.host.clientHeight);
   }
 
+  requestRender(): void {
+    this.needsRender = true;
+  }
+
+  setSelection(ids: ReadonlySet<string>): void {
+    this.counters.setSelection(ids);
+    this.needsRender = true;
+  }
+
+  setOpened(ids: ReadonlySet<string>): void {
+    this.counters.setOpened(ids);
+    this.needsRender = true;
+  }
+
+  /** Tracé du lasso (coordonnées écran) ; null pour l'effacer. */
+  drawLasso(points: readonly { x: number; y: number }[] | null): void {
+    this.lasso.clear();
+    if (points && points.length > 1) {
+      this.lasso.poly(points.flatMap((p) => [p.x, p.y]), true).fill({ color: SELECTION_COLOR, alpha: 0.12 }).stroke({ color: SELECTION_COLOR, width: 2, alpha: 0.9 });
+    }
+    this.needsRender = true;
+  }
+
   private frame(dtMs: number): void {
     this.onFrame?.(dtMs);
     this.camera.update(dtMs);
-    const fading = this.counters.update(this.camera, dtMs);
+    const animating = this.counters.update(this.camera, dtMs);
     const changed = this.camera.version !== this.lastVersion;
     if (changed) {
       this.lastVersion = this.camera.version;
@@ -80,36 +107,33 @@ export class MapView {
       if (this.vector.ensureScale(this.camera.scale)) this.lineRebuilds++;
       for (const f of this.onViewChange) f(this.camera);
     }
-    if (changed || fading) this.counters.layout(this.camera);
-    // Les étiquettes évitent les pions de l'étage affiché.
-    if (changed || this.counters.tier !== this.lastTier) {
-      this.lastTier = this.counters.tier;
+    const fadeEnded = this.wasAnimating && !animating;
+    this.wasAnimating = animating;
+    if (changed || animating || fadeEnded || this.needsRender) this.counters.layout(this.camera);
+    // Les étiquettes évitent les pions affichés.
+    if (changed || fadeEnded || this.needsLabels) {
+      this.needsLabels = false;
       this.labels.layout(this.camera, this.counters.screenBoxes());
     }
-    // Une image de plus à la fin d'un fondu : sinon le dernier état (alpha nul) ne serait jamais dessiné.
-    const fadeEnded = this.wasFading && !fading;
-    this.wasFading = fading;
-    if (fadeEnded) this.counters.layout(this.camera);
-    if (changed || fading || fadeEnded || this.needsRender) {
+    if (animating) this.needsLabels = true;
+    if (changed || animating || fadeEnded || this.needsRender) {
       this.needsRender = false;
       this.app.render();
       this.renders++;
     }
   }
 
-  /** Nombre d'images effectivement dessinées (rendu à la demande). */
-  get renderCount(): number {
-    return this.renders;
-  }
-
-  hitTest(x: number, y: number): HoverInfo | null {
-    return this.counters.hitTest(x, y) ?? this.labels.hitTest(x, y);
+  hitTest(x: number, y: number): MapHit | null {
+    const id = this.counters.hitTest(x, y);
+    if (id) return { kind: "unit", id };
+    const info = this.labels.hitTest(x, y);
+    return info ? { kind: "place", info } : null;
   }
 
   stats(): MapStats {
     return {
-      fps: Math.round(this.app.ticker.FPS), scale: this.camera.scale, tier: this.counters.tier,
-      labels: this.labels.count, counters: this.counters.stats, lineRebuilds: this.lineRebuilds,
+      fps: Math.round(this.app.ticker.FPS), scale: this.camera.scale, tier: this.counters.tierLabel,
+      labels: this.labels.count, counters: this.counters.stats, lineRebuilds: this.lineRebuilds, renders: this.renders,
     };
   }
 }

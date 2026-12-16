@@ -1,7 +1,33 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-type MapStats = { fps: number; scale: number; tier: string; labels: { total: number; visible: number }; counters: { corps: number; division: number } };
-type MapLike = { stats(): MapStats; camera: { viewW: number; viewH: number; scale: number; zoomAt(x: number, y: number, f: number, a: boolean): void; panBy(dx: number, dy: number): void }; app: { renderer: { render: (...a: unknown[]) => unknown } } };
+type MapStats = { fps: number; scale: number; tier: string; labels: { total: number; visible: number }; counters: { visible: number; created: number; level: number } };
+type MapLike = {
+  stats(): MapStats;
+  camera: { viewW: number; viewH: number; scale: number; zoomAt(x: number, y: number, f: number, a: boolean): void; panBy(dx: number, dy: number): void; centerOn(x: number, y: number, s?: number): void; fit(): void };
+  counters: { visibleIds: Set<string>; screenPosition(id: string): { x: number; y: number } | null };
+  app: { renderer: { render: (...a: unknown[]) => unknown } };
+};
+
+const stats = (page: Page): Promise<MapStats> => page.evaluate(() => (window as unknown as { __map: MapLike }).__map.stats());
+
+/** Position écran (dans la page) d'un pion affiché. */
+async function counterAt(page: Page, id: string): Promise<{ x: number; y: number }> {
+  const p = await page.evaluate((i) => (window as unknown as { __map: MapLike }).__map.counters.screenPosition(i), id);
+  if (!p) throw new Error(`pion non affiché : ${id}`);
+  const box = (await page.locator("#app canvas").boundingBox())!;
+  return { x: box.x + p.x, y: box.y + p.y };
+}
+
+/** Zoome (sans animation) jusqu'à l'échelle voulue, centré sur l'emprise ou sur une unité. */
+async function zoomTo(page: Page, scale: number, on?: string): Promise<void> {
+  await page.evaluate(([s, id]) => {
+    const w = window as unknown as { __map: MapLike; __data: { views: Map<string, { pos: { x: number; y: number } }> } };
+    const c = w.__map.camera;
+    c.zoomAt(c.viewW / 2, c.viewH / 2, s / c.scale, false);
+    if (id) { const p = w.__data.views.get(id)!.pos; c.centerOn(p.x, p.y); }
+  }, [scale, on] as const);
+  await page.waitForTimeout(900);
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -17,21 +43,30 @@ test("la carte s'ouvre sans erreur, avec terrain, étiquettes, pions et légende
   await expect(page.locator("#app canvas")).toHaveCount(1);
   await expect(page.locator(".legend")).toContainText("Légende");
   await expect(page.locator(".legend")).toContainText("Fossé antichar");
-  const s = await page.evaluate(() => (window as unknown as { __map: MapLike }).__map.stats());
-  expect(s.tier).toBe("corps");
-  expect(s.counters.corps).toBeGreaterThanOrEqual(2);
-  expect(s.counters.division).toBeGreaterThanOrEqual(10);
+  const s = await stats(page);
+  expect(s.tier).toBe("armées et corps");
+  expect(s.counters.visible).toBeGreaterThanOrEqual(2);
   expect(s.labels.visible).toBeGreaterThan(5);
+  await expect(page.locator(".sb-tier")).toHaveText("armées et corps");
   expect(errors).toEqual([]);
 });
 
-test("zoom sémantique : les divisions remplacent les corps en zoomant", async ({ page }) => {
+test("zoom sémantique : corps → divisions → régiments → bataillons", async ({ page }) => {
   const box = (await page.locator("#app canvas").boundingBox())!;
-  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -300);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, -300);
   await page.waitForTimeout(800);
-  const s = await page.evaluate(() => (window as unknown as { __map: MapLike }).__map.stats());
-  expect(s.tier).toBe("division");
+  expect((await stats(page)).tier).not.toBe("armées et corps");
+  await zoomTo(page, 0.1);
+  const a = await stats(page);
+  expect(a.tier).toBe("divisions");
+  expect(a.counters.visible).toBeGreaterThanOrEqual(10);
+  await zoomTo(page, 0.25);
+  expect((await stats(page)).tier).toBe("régiments et brigades");
+  await zoomTo(page, 0.5);
+  const b = await stats(page);
+  expect(b.tier).toBe("bataillons");
+  expect(b.counters.visible).toBeGreaterThan(200);
 });
 
 test("glisser déplace la carte ; Origine revient à la vue d'ensemble", async ({ page }) => {
@@ -62,6 +97,71 @@ test("info-bulle d'un lieu au survol", async ({ page }) => {
   await expect(page.locator(".tooltip")).toContainText("Высота 252,2");
 });
 
+test("sélection : clic, Maj + clic, panneau d'unité, Échap", async ({ page }) => {
+  await zoomTo(page, 0.1, "de.lssah"); // divisions
+  const lssah = await counterAt(page, "de.lssah");
+  await page.mouse.move(lssah.x, lssah.y);
+  await expect(page.locator(".tooltip")).toContainText("Leibstandarte");
+  await page.mouse.click(lssah.x, lssah.y);
+  const panel = page.locator(".unit-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator("h2")).toContainText("Leibstandarte");
+  await expect(panel).toContainText("Matériel");
+  await expect(panel).toContainText("Valeur de combat");
+  await expect(panel).toContainText("Kursk");
+  // Un pion soviétique voisin : on centre la carte entre les deux, hors des panneaux.
+  await page.evaluate(() => {
+    const w = window as unknown as { __map: MapLike; __data: { views: Map<string, { pos: { x: number; y: number } }> } };
+    const a = w.__data.views.get("de.lssah")!.pos;
+    const b = w.__data.views.get("su.2tk")!.pos;
+    w.__map.camera.centerOn((a.x + b.x) / 2, (a.y + b.y) / 2);
+  });
+  await page.waitForTimeout(900);
+  const other = await counterAt(page, "su.2tk");
+  await page.keyboard.down("Shift");
+  await page.mouse.click(other.x, other.y);
+  await page.keyboard.up("Shift");
+  await expect(panel.locator("h2")).toHaveText("2 unités sélectionnées");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+});
+
+test("double-clic : ouvre une seule formation et sélectionne ses subordonnés", async ({ page }) => {
+  await zoomTo(page, 0.1, "su.18tk");
+  const before = await stats(page);
+  const p = await counterAt(page, "su.18tk");
+  await page.mouse.dblclick(p.x, p.y);
+  await page.waitForTimeout(600);
+  const after = await stats(page);
+  expect(after.tier).toBe("divisions");
+  expect(after.counters.visible).toBeGreaterThan(before.counters.visible);
+  const shown = await page.evaluate(() => [...(window as unknown as { __map: MapLike }).__map.counters.visibleIds]);
+  expect(shown).toContain("su.18tk.181");
+  expect(shown).not.toContain("su.18tk");
+  expect(shown).toContain("su.29tk"); // les autres formations restent fermées
+  await expect(page.locator(".unit-panel h2")).toContainText("unités sélectionnées");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(600);
+  expect((await stats(page)).counters.visible).toBe(before.counters.visible);
+});
+
+test("lasso : Maj + glisser sélectionne les pions entourés", async ({ page }) => {
+  await zoomTo(page, 0.1, "su.18tk");
+  const a = await counterAt(page, "su.18tk");
+  await page.keyboard.down("Shift");
+  await page.mouse.move(a.x - 60, a.y - 60);
+  await page.mouse.down();
+  await page.mouse.move(a.x + 60, a.y - 60, { steps: 4 });
+  await page.mouse.move(a.x + 60, a.y + 60, { steps: 4 });
+  await page.mouse.move(a.x - 60, a.y + 60, { steps: 4 });
+  await page.mouse.move(a.x - 60, a.y - 55, { steps: 4 });
+  await page.mouse.up();
+  await page.keyboard.up("Shift");
+  await expect(page.locator(".unit-panel")).toBeVisible();
+  const ok = await page.locator(".unit-panel").textContent();
+  expect(ok).toMatch(/18|unités sélectionnées/);
+});
+
 test("performance : coût processeur du rendu par image pendant le pan et le zoom", async ({ page }) => {
   const r = await page.evaluate(async () => {
     const m = (window as unknown as { __map: MapLike }).__map;
@@ -77,8 +177,8 @@ test("performance : coût processeur du rendu par image pendant le pan et le zoo
       const step = (): void => {
         i++; frames++;
         c.panBy(6, 2);
-        if (i % 20 === 0) c.zoomAt(c.viewW / 2, c.viewH / 2, Math.floor(i / 20) % 6 < 3 ? 1.6 : 1 / 1.6, true);
-        if (performance.now() - t0 < 3000) requestAnimationFrame(step); else res();
+        if (i % 20 === 0) c.zoomAt(c.viewW / 2, c.viewH / 2, Math.floor(i / 20) % 8 < 4 ? 1.6 : 1 / 1.6, true);
+        if (performance.now() - t0 < 4000) requestAnimationFrame(step); else res();
       };
       requestAnimationFrame(step);
     });

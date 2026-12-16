@@ -1,8 +1,7 @@
 /**
- * Contrôles de la caméra (souris et clavier, décision Q13) :
- * glisser (bouton gauche ou milieu) = déplacer ; molette = zoomer sous le curseur ;
- * flèches = déplacer ; + / − = zoomer ; Origine (ou 0) = vue d'ensemble.
- * Les gestes d'ordres (glisser une unité, tracer une ligne au clic droit) arriveront aux jalons 2 et 3.
+ * Contrôles de la caméra : molette = zoomer sous le curseur ; flèches = déplacer ; + / − = zoomer ;
+ * Origine (ou 0) = vue d'ensemble ; écran tactile : glisser et pincer. Les gestes à la souris (déplacer, sélectionner,
+ * lasso) sont dans mapGestures.ts.
  */
 import type { MapView } from "../../render/MapView";
 
@@ -17,8 +16,9 @@ export function attachCameraControls(view: MapView, el: HTMLElement): void {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return; // souris : voir mapGestures.ts
     if (e.button !== 0 && e.button !== 1) return;
-    if (e.pointerType === "touch") {
+    {
       touches.set(e.pointerId, local(e));
       if (touches.size === 2) {
         const [a, b] = [...touches.values()];
@@ -32,7 +32,8 @@ export function attachCameraControls(view: MapView, el: HTMLElement): void {
     e.preventDefault();
   });
   el.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch" && touches.has(e.pointerId)) {
+    if (e.pointerType !== "touch") return;
+    if (touches.has(e.pointerId)) {
       touches.set(e.pointerId, local(e));
       if (touches.size === 2) {
         const [a, b] = [...touches.values()];

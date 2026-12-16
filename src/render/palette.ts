@@ -12,8 +12,6 @@ export const COUNTER_INK = 0x111111;
 
 /** Géométrie des pions (pixels écran) : cadre noir épais, ombre portée légère (référence : carte de Bergen). */
 export const COUNTER = {
-  small: { w: 46, h: 30 },
-  big: { w: 54, h: 36 },
   border: 2.6,
   shadow: { dx: 2.5, dy: 2.5, alpha: 0.32 },
 };
@@ -62,5 +60,20 @@ export const LABEL = {
   height: 0x1a1a1a,
 };
 
-/** Seuils du zoom sémantique (px par mètre) : en dessous, on affiche les corps et armées. Paramétrable. */
-export const ZOOM_TIERS = { corpsBelow: 0.085 };
+/**
+ * Zoom sémantique (paramétrable) : niveau d'organisation affiché selon l'échelle (px par mètre).
+ * 0 = armées et corps, 2 = divisions et corps blindés, 3 = régiments et brigades, 4 = bataillons.
+ */
+export const ZOOM_TIERS: { below: number; level: number; label: string }[] = [
+  { below: 0.07, level: 0, label: "armées et corps" },
+  { below: 0.16, level: 2, label: "divisions" },
+  { below: 0.36, level: 3, label: "régiments et brigades" },
+  { below: Infinity, level: 4, label: "bataillons" },
+];
+export const tierForScale = (scale: number): { level: number; label: string } => ZOOM_TIERS.find((t) => scale < t.below)!;
+
+/** Taille des pions selon le niveau d'organisation (pixels). */
+export const COUNTER_SIZE: Record<number, { w: number; h: number }> = {
+  0: { w: 54, h: 36 }, 1: { w: 54, h: 36 }, 2: { w: 46, h: 30 }, 3: { w: 40, h: 27 }, 4: { w: 34, h: 23 },
+};
+export const SELECTION_COLOR = 0xffc400;

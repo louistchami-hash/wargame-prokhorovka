@@ -1,25 +1,30 @@
 /**
- * Chargement des données du scénario dans le navigateur (fichiers cuits + ordre de bataille).
- * Ces fichiers sont validés par schéma avant chaque publication (`npm run validate`, tests) : le client ne fait
- * que des contrôles de cohérence légers, sans Zod, pour rester petit. Aucune règle de jeu ici.
+ * Chargement des données du scénario dans le navigateur (fichiers cuits, ordre de bataille, catalogue, organigrammes)
+ * et assemblage de l'état initial par les fonctions pures du moteur (sim/scenario). Aucune règle ici.
+ * Les fichiers sont validés par schéma avant publication (`npm run validate`, tests) : le client ne fait que des
+ * contrôles de cohérence légers, sans Zod, pour rester petit.
  */
+import equipmentUrl from "../../data/equipment/equipment.json?url";
 import deploymentUrl from "../../data/scenarios/prokhorovka-1943/baked/deployment.json?url";
 import elevationUrl from "../../data/scenarios/prokhorovka-1943/baked/elevation.json?url";
 import terrainUrl from "../../data/scenarios/prokhorovka-1943/baked/terrain.json?url";
 import oobDeUrl from "../../data/scenarios/prokhorovka-1943/oob.de.json?url";
 import oobSuUrl from "../../data/scenarios/prokhorovka-1943/oob.su.json?url";
 import scenarioUrl from "../../data/scenarios/prokhorovka-1943/scenario.json?url";
-import type { DeploymentBaked, OobFile, ScenarioFile, TerrainData, UnitDef } from "../schema";
+import sourcesUrl from "../../data/scenarios/prokhorovka-1943/sources.json?url";
+import techSourcesUrl from "../../data/sources.json?url";
+import toeUrl from "../../data/toe/toe-1943.json?url";
+import type { DeploymentBaked, EquipmentCatalog, OobFile, ScenarioFile, SourcesFile, TerrainData, ToeFile } from "../schema";
 import { decodeElevation, type ElevationFileLike } from "../sim/core/elevation";
-import { buildFormationViews, type FormationView } from "../sim/scenario/formationView";
+import { assembleScenario, type AssembledScenario } from "../sim/scenario/assemble";
+import { buildUnitViews, type UnitView } from "../sim/scenario/unitViews";
 
-export interface ScenarioData {
+export interface ScenarioData extends AssembledScenario {
   scenario: ScenarioFile;
   terrain: TerrainData;
   elevationDm: Int16Array;
-  defs: UnitDef[];
-  defsById: Map<string, UnitDef>;
-  formations: FormationView[];
+  views: Map<string, UnitView>;
+  sources: Map<string, { title: string; url?: string | undefined }>;
 }
 
 async function json(url: string): Promise<unknown> {
@@ -33,20 +38,24 @@ function expect<T>(v: unknown, what: string, ok: (x: T) => boolean): T {
   return v as T;
 }
 
-export async function loadScenarioData(): Promise<ScenarioData> {
-  const [scenarioJ, terrainJ, deployJ, deJ, suJ, elevJ] = await Promise.all([
-    json(scenarioUrl), json(terrainUrl), json(deploymentUrl), json(oobDeUrl), json(oobSuUrl),
-    json(elevationUrl),
-  ]);
+export async function loadScenarioData(choices?: Record<string, string>): Promise<ScenarioData> {
+  const [scenarioJ, terrainJ, deployJ, deJ, suJ, elevJ, eqJ, toeJ, srcJ, techJ] = await Promise.all(
+    [scenarioUrl, terrainUrl, deploymentUrl, oobDeUrl, oobSuUrl, elevationUrl, equipmentUrl, toeUrl, sourcesUrl, techSourcesUrl].map(json),
+  );
   const scenario = expect<ScenarioFile>(scenarioJ, "scenario", (x) => typeof x.id === "string" && !!x.map);
   const terrain = expect<TerrainData>(terrainJ, "terrain", (x) => Array.isArray(x.features) && !!x.elevation);
   const deployment = expect<DeploymentBaked>(deployJ, "déploiement", (x) => Array.isArray(x.placements));
-  const de = expect<OobFile>(deJ, "ordre de bataille DE", (x) => Array.isArray(x.defs));
-  const su = expect<OobFile>(suJ, "ordre de bataille SU", (x) => Array.isArray(x.defs));
-  const defs = [...de.defs, ...su.defs];
+  const oob = [deJ, suJ].map((o, i) => expect<OobFile>(o, `ordre de bataille ${i ? "SU" : "DE"}`, (x) => Array.isArray(x.defs)));
+  const catalog = expect<EquipmentCatalog>(eqJ, "catalogue de matériel", (x) => Array.isArray(x.types));
+  const toe = expect<ToeFile>(toeJ, "organigrammes", (x) => Array.isArray(x.templates));
   const e = terrain.elevation;
   const elevFile = expect<ElevationFileLike>(elevJ, "altitude", (x) => x.cols === e.cols && x.rows === e.rows);
-  const elevationDm = decodeElevation(elevFile);
-  const formations = buildFormationViews(defs, deployment.placements);
-  return { scenario, terrain, elevationDm, defs, defsById: new Map(defs.map((d) => [d.id, d])), formations };
+  const assembled = assembleScenario({
+    scenario,
+    oob: oob.map((o) => ({ defs: o.defs, inventories: o.inventories ?? [] })),
+    toe: [toe], catalog, placements: deployment.placements, ...(choices ? { choices } : {}),
+  });
+  const sources = new Map<string, { title: string; url?: string | undefined }>();
+  for (const f of [srcJ, techJ] as SourcesFile[]) for (const s of f.sources) sources.set(s.id, { title: s.title, url: s.url });
+  return { ...assembled, scenario, terrain, elevationDm: decodeElevation(elevFile), views: buildUnitViews(assembled.defs, assembled.states), sources };
 }
