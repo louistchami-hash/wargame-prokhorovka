@@ -202,9 +202,9 @@ export interface ZoneField {
 
 /**
  * Partage de l'espace entre unités d'un même camp : zone de u = { I_u > max(I_v, v voisin du même camp), I_u > seuil }.
- * `fields` : champ de chaque unité (même grille).
+ * `fields` : champ de chaque unité (même grille) ; `only` : ne calculer que les zones de ces unités (survol).
  */
-export function partitionZones(g: Grid, units: readonly { id: string; side: string; field: Float32Array }[], threshold: number): ZoneField[] {
+export function partitionZones(g: Grid, units: readonly { id: string; side: string; field: Float32Array }[], threshold: number, only?: ReadonlySet<string>): ZoneField[] {
   const n = g.cols * g.rows;
   const bySide = new Map<string, typeof units[number][]>();
   for (const u of units) bySide.set(u.side, [...(bySide.get(u.side) ?? []), u]);
@@ -222,6 +222,7 @@ export function partitionZones(g: Grid, units: readonly { id: string; side: stri
       }
     });
     list.forEach((u, k) => {
+      if (only && !only.has(u.id)) return;
       const s = new Float32Array(n);
       const f = u.field;
       for (let i = 0; i < n; i++) {

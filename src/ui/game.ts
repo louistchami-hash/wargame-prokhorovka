@@ -3,11 +3,10 @@
  * Les règles sont dans sim/ ; ici, on ne fait qu'appeler le moteur et publier le nouvel état.
  */
 import { computed, signal } from "@preact/signals";
-import type { Handle } from "../render/layers/orders";
+import type { CounterStatus } from "../render/layers/counters";
 import type { UnitDef, UnitState, Vec2 } from "../schema";
-import { polylineLength, projectOnPolyline, slice } from "../sim/core/geom";
 import type { SimContext } from "../sim/game/context";
-import { DEFAULT_RESERVE_FRACTION } from "../sim/game/plan";
+import { splitZone } from "../sim/game/plan";
 import { cancelTasks, createSandbox, issueOrder, stepSandbox, type OrderRequest, type SandboxState } from "../sim/game/sandbox";
 import { buildUnitViews, type UnitView } from "../sim/scenario/unitViews";
 import { effectiveValue } from "../sim/systems/front";
@@ -21,8 +20,6 @@ export const liveViews = computed<Map<string, UnitView>>(() => {
   const g = game.value;
   return g ? buildUnitViews(defs, g.units) : new Map();
 });
-/** Réserve gardée par une ligne tracée (C §6.2) : fraction des éléments de combat. */
-export const reserveFraction = signal<number>(DEFAULT_RESERVE_FRACTION);
 /** Message bref affiché dans la barre du bac à sable. */
 export const notice = signal<string>("");
 
@@ -63,36 +60,45 @@ export function issueMoveGroup(targets: readonly string[], delta: Vec2): void {
 }
 
 /**
- * Ligne à tenir pour la sélection : une seule unité la reçoit entière ; plusieurs unités se la partagent au prorata de leur
- * valeur de combat, dans l'ordre où elles se trouvent le long de la ligne (chacune la répartit ensuite entre ses éléments).
+ * Défendre une zone : une seule unité la reçoit entière ; plusieurs unités se la partagent (chaque point à la plus proche).
+ * `crossBarriers` : franchir la Psel et les ravins (ordre explicite, Maj au relâcher).
  */
-export function issueHoldGroup(targets: readonly string[], line: Vec2[]): void {
-  if (!ctx || !game.value || line.length < 2) return;
-  const c = ctx;
+export function issueDefend(targets: readonly string[], ring: Vec2[], crossBarriers = false): void {
+  if (!ctx || !game.value || ring.length < 3) return;
   let st = game.value;
   const views = liveViews.value;
-  const rf = reserveFraction.value;
-  if (targets.length === 1) {
-    st = issueOrder(c, st, { kind: "hold", target: targets[0]!, line, reserveFraction: rf });
-  } else {
-    const L = polylineLength(line);
-    const items = [...targets]
-      .map((t) => {
-        const v = views.get(t)!;
-        const w = v.leaves.reduce((s, l) => s + effectiveValue(st.units[l]!, c.catalog), 0);
-        return { t, w: Math.max(1, w), along: projectOnPolyline(v.pos, line).along };
-      })
-      .sort((a, b) => (a.along - b.along) || (a.t < b.t ? -1 : 1));
-    const total = items.reduce((s, x) => s + x.w, 0);
-    let d0 = 0;
-    for (const it of items) {
-      const d1 = d0 + (L * it.w) / total;
-      st = issueOrder(c, st, { kind: "hold", target: it.t, line: slice(line, d0, d1), reserveFraction: rf });
-      d0 = d1;
-    }
+  const list = [...targets].sort();
+  const parts = list.length === 1 ? [ring] : splitZone(ctx, ring, list.map((t) => views.get(t)!.pos));
+  list.forEach((t, k) => { if (parts[k]!.length >= 3) st = issueOrder(ctx!, st, { kind: "defend", target: t, zone: parts[k]!, crossBarriers }); });
+  game.value = st;
+  notice.value = `Défendre : ${list.length} unité${list.length > 1 ? "s" : ""}${crossBarriers ? " (franchissement de la Psel et des ravins autorisé)" : ""}.`;
+}
+
+/** Attaque le long d'un axe : chaque unité suit l'axe tracé, décalé à partir de sa position. */
+export function issueAttack(targets: readonly string[], axis: Vec2[]): void {
+  if (!ctx || !game.value || axis.length < 2) return;
+  let st = game.value;
+  const views = liveViews.value;
+  const list = [...targets].sort();
+  const c = avgPos(list.flatMap((t) => views.get(t)?.leaves ?? []), st.units) ?? axis[0]!;
+  for (const t of list) {
+    const p = views.get(t)!.pos;
+    const off = list.length > 1 ? { x: p.x - c.x, y: p.y - c.y } : { x: 0, y: 0 };
+    const shifted = axis.map((q) => ({ x: q.x + off.x, y: q.y + off.y }));
+    // L'axe part de l'unité.
+    const a = Math.hypot(shifted[0]!.x - p.x, shifted[0]!.y - p.y) > 200 ? [p, ...shifted] : [p, ...shifted.slice(1)];
+    st = issueOrder(ctx, st, { kind: "attack", target: t, axis: a });
   }
   game.value = st;
-  notice.value = `Ligne à tenir : ${(polylineLength(line) / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km, ${targets.length} unité${targets.length > 1 ? "s" : ""}.`;
+  notice.value = `Attaque : ${list.length} unité${list.length > 1 ? "s" : ""}.`;
+}
+
+export function issueReserve(targets: readonly string[]): void {
+  if (!ctx || !game.value || targets.length === 0) return;
+  let st = game.value;
+  for (const t of [...targets].sort()) st = issueOrder(ctx, st, { kind: "reserve", target: t });
+  game.value = st;
+  notice.value = `Mise en réserve : ${targets.length} unité${targets.length > 1 ? "s" : ""}.`;
 }
 
 export function advance(minutes = 10): void {
@@ -113,6 +119,7 @@ export function cancelOrders(ids: readonly string[]): void {
 
 export function resetGame(): void {
   if (initial) game.value = initial;
+  initialValue = null;
   notice.value = "Retour à 05:00.";
 }
 
@@ -133,26 +140,40 @@ export function avgPos(ids: readonly string[], units: Readonly<Record<string, Un
   return n ? { x: x / n, y: y / n } : null;
 }
 
-/** Poignées d'étirement des unités sélectionnées : bouts du front d'un élément arrêté, bouts de la ligne d'une formation. */
-export function handlesFor(ids: readonly string[], st: SandboxState | null, views: ReadonlyMap<string, UnitView>): Handle[] {
-  if (!st || ids.length > 30) return [];
-  const out: Handle[] = [];
-  for (const id of ids) {
-    const v = views.get(id);
-    if (!v) continue;
-    if (v.isLeaf) {
-      const f = st.units[id]?.front?.line;
-      if (!f || f.length < 2 || st.tasks[id]) continue;
-      const a = f[0]!;
-      const b = f[f.length - 1]!;
-      out.push({ owner: id, end: 0, pos: a, other: b, kind: "front" }, { owner: id, end: 1, pos: b, other: a, kind: "front" });
-      continue;
-    }
-    const o = [...st.orders].reverse().find((x) => x.target === id);
-    if (o?.kind !== "hold" || o.line.length < 2) continue;
-    const a = o.line[0]!;
-    const b = o.line[o.line.length - 1]!;
-    out.push({ owner: id, end: 0, pos: a, other: b, kind: "order" }, { owner: id, end: 1, pos: b, other: a, kind: "order" });
+/** Pastilles d'état, de la plus importante à la moins importante (alertes d'abord). */
+export const BADGES = [
+  { glyph: "⊘", label: "hors ravitaillement", test: (u: UnitState) => !u.supply.inSupply },
+  { glyph: "!", label: "désorganisé", test: (u: UnitState) => u.disorganization >= 30 || u.cohesion < 35 },
+  { glyph: "≡", label: "retranché", test: (u: UnitState) => u.entrenchment >= 0.3 },
+  { glyph: "R", label: "en réserve", test: (u: UnitState) => u.posture === "reserve" },
+] as const;
+
+let initialValue: Map<string, number> | null = null;
+
+/** Force (0 à 5 points, 1 point = 20 % de la valeur de combat de départ) et pastilles de chaque unité. */
+export const unitStatus = computed<Map<string, CounterStatus & { ratio: number; labels: string[] }>>(() => {
+  const g = game.value;
+  const out = new Map<string, CounterStatus & { ratio: number; labels: string[] }>();
+  if (!g || !ctx) return out;
+  const c = ctx;
+  const views = liveViews.value;
+  const leafValue = new Map<string, number>();
+  for (const id of Object.keys(g.units).sort()) leafValue.set(id, effectiveValue(g.units[id]!, c.catalog));
+  const sum = (leaves: readonly string[]): number => leaves.reduce((s2, l) => s2 + (leafValue.get(l) ?? 0), 0);
+  if (!initialValue) {
+    initialValue = new Map();
+    for (const [id, v] of views) initialValue.set(id, sum(v.leaves));
+  }
+  for (const [id, v] of views) {
+    const init = initialValue.get(id) ?? 0;
+    const now = sum(v.leaves);
+    const ratio = init > 0 ? now / init : 1;
+    const pips = now <= 0 ? 0 : Math.max(1, Math.min(5, Math.round(ratio * 5)));
+    const present = BADGES.filter((b) => {
+      const n = v.leaves.filter((l) => g.units[l] && b.test(g.units[l]!)).length;
+      return n > 0 && n * 2 >= v.leaves.length;
+    });
+    out.set(id, { pips, badges: present.map((b) => b.glyph), ratio, labels: present.map((b) => b.label) });
   }
   return out;
-}
+});

@@ -66,3 +66,7 @@ export function toggleOpened(id: string): void {
 export function closeAll(): void {
   opened.value = new Set();
 }
+
+/** Calques optionnels (C §12 révisé) : par défaut, rien d'autre que les pions et le territoire. */
+export const layers = signal<{ zones: boolean; links: boolean; density: boolean }>(stored("layers", { zones: false, links: false, density: false }));
+persist("layers", layers);

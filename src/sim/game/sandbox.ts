@@ -72,7 +72,7 @@ export function issueOrder(ctx: SimContext, st: SandboxState, req: OrderRequest)
   } else if (req.kind === "defend") {
     const ech = req.echelons ?? sideEchelons(ctx, def.side, "defend");
     const plan = planDefend(ctx, st.units, req.target, req.zone, orderId, ech, req.crossBarriers);
-    order = { ...base, kind: "defend", zone: plan.footprint[0] ?? req.zone, echelons: ech, assignments: Object.fromEntries(plan.assignments), ...(req.crossBarriers ? { crossBarriers: true } : {}) };
+    order = { ...base, kind: "defend", zone: plan.footprint[0] ?? req.zone, echelons: ech, assignments: Object.fromEntries(plan.assignments), facing: plan.facing, bands: plan.bands, ...(req.crossBarriers ? { crossBarriers: true } : {}) };
     tasks = plan.tasks;
   } else if (req.kind === "attack") {
     order = { ...base, kind: "attack", axis: req.axis, intensity: "normal", echelons: req.echelons ?? sideEchelons(ctx, def.side, "attack") };

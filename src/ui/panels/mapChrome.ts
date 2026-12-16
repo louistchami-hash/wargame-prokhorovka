@@ -17,7 +17,7 @@ export function mountHelp(host: HTMLElement): void {
   const el = document.createElement("div");
   el.className = "panel help";
   el.innerHTML = "Carte : glisser pour déplacer · molette pour zoomer · Origine : vue d'ensemble · Clic : sélectionner · Maj + clic, Maj + glisser : ajouter, lasso<br>"
-    + "Ordres : glisser un pion = mouvement · clic droit glissé = ligne à tenir (sélection) · poignées = étirer le front · N : avancer de 10 min · Échap : annuler, tout refermer";
+    + "Ordres (sélection) : glisser un pion = mouvement · clic droit en boucle = défendre une zone, en trait = attaquer (Z / A pour forcer) · R : réserve · N : +10 min · Échap";
   host.appendChild(el);
 }
 
@@ -43,15 +43,28 @@ export function mountScaleBar(host: HTMLElement, view: MapView): void {
   update(view.camera);
 }
 
-/** Contenu de l'info-bulle d'une unité : nom complet, rattachement, chef, effectif. */
-export function unitTooltip(id: string, views: ReadonlyMap<string, UnitView>, defsById: ReadonlyMap<string, UnitDef>): { title: string; lines: string[] } {
+const ORDER_FR: Record<string, string> = { move: "mouvement", defend: "défendre une zone", attack: "attaque", posture: "réserve" };
+
+/** Info-bulle courte (C §12 révisé) : nom, force, ordre en cours, état. */
+export function unitTooltip(
+  id: string, views: ReadonlyMap<string, UnitView>, defsById: ReadonlyMap<string, UnitDef>,
+  status?: { pips: number; ratio: number; labels: string[] }, g?: { orders: { id: string; kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { orders: string[] }> } | null,
+): { title: string; lines: string[] } {
   const v = views.get(id)!;
   const d = v.def;
   const lines: string[] = [];
-  const chain = v.ancestors.map((a) => defsById.get(a)?.shortName ?? a);
+  const chain = v.ancestors.slice(-2).map((a) => defsById.get(a)?.shortName ?? a);
   if (chain.length) lines.push(chain.join(" › "));
-  if (d.commander) lines.push(`${d.commander.rank} ${d.commander.name}`);
-  if (!v.isLeaf) lines.push(`${v.children.length} subordonnés · double-clic : ouvrir`);
+  if (status) lines.push(`Force ${status.pips}/5 (${Math.round(status.ratio * 100)} %)`);
+  if (g) {
+    const moving = v.leaves.filter((l) => g.tasks[l]).length;
+    const oid = g.units[v.leaves[0] ?? id]?.orders[0];
+    const o = [...g.orders].reverse().find((x) => x.target === id) ?? g.orders.find((x) => x.id === oid);
+    const parts = [o ? ORDER_FR[o.kind] ?? o.kind : null, moving ? `${moving} en mouvement` : null].filter(Boolean);
+    if (parts.length) lines.push(`Ordre : ${parts.join(", ")}`);
+  }
+  if (status?.labels.length) lines.push(status.labels.join(", "));
+  void d;
   return { title: d.name, lines };
 }
 

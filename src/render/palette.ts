@@ -128,3 +128,27 @@ export const ORDER_STYLE = { path: 0x1d4f91, hold: 0x1d4f91, preview: 0x0b63ce, 
  */
 export const SCALE_STEP = 1.5;
 export const scaleBucket = (scale: number): number => SCALE_STEP ** Math.round(Math.log(scale) / Math.log(SCALE_STEP));
+
+/** Territoire (C §12 révisé, cartes de l'ISW) : teintes pleines et douces, hachures fines et peu contrastées si disputé. */
+export const TERRITORY = {
+  DE: [120, 128, 138, 78] as const,
+  SU: [200, 118, 104, 72] as const,
+  hatch: { spacingPx: 6, widthPx: 0.8, DE: 0x6e747c, SU: 0xb46458, alpha: 0.32 },
+};
+/** Zones organiques : couleurs désaturées, remplissage qui s'estompe vers les bords, contour fin à l'intérieur. */
+export const ZONE_STYLE = {
+  DE: { rgb: [110, 118, 128] as const, edge: 0x4f565e },
+  SU: { rgb: [176, 92, 80] as const, edge: 0x8c3f34 },
+  fillAlpha: 80, strongAlpha: 110, fadeAt: 0.8, edgePx: 1.6, strongEdgePx: 2.4, edgeAlpha: 0.75,
+};
+/** Ordres à la sélection : flèches pleines à la couleur du camp, empreinte de défense. */
+export const ARROW_STYLE = {
+  DE: { fill: 0x56606b, edge: 0x1f2328 },
+  SU: { fill: 0xc0392b, edge: 0x4a120c },
+  first: { width0Px: 22, width1Px: 16, alpha: 0.92 },
+  second: { width0Px: 13, width1Px: 9, alpha: 0.45 },
+  headLength: 1.9, headWidth: 2.2, edgePx: 1.2, shadow: { dx: 2, dy: 2, alpha: 0.22 },
+};
+export const FOOTPRINT_STYLE = { fill: 0x1d4f91, fillAlpha: 0.1, edge: 0x1d4f91, edgePx: 2.2, bandPx: 1.1 };
+/** Pastilles d'état sur le pion (2 au plus, alertes d'abord). */
+export const BADGE = { radiusPx: 6.5, alert: 0xb3261e, normal: 0x222222 };

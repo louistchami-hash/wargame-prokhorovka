@@ -330,3 +330,20 @@ export function planAttack(
   });
   return out;
 }
+
+/**
+ * Partage d'une zone tracée entre plusieurs unités sélectionnées : chaque cellule va à l'unité la plus proche (sans
+ * superposition). Renvoie le contour de la part de chacune (dans l'ordre des `centers`).
+ */
+export function splitZone(ctx: SimContext, ring: Polyline, centers: readonly Vec2[]): Polyline[] {
+  const g = ctx.zoneGrid;
+  const parts = centers.map(() => new Set<number>());
+  rasterizePolygon(g, [ring], (i) => {
+    const p = cellPos(g, i);
+    let best = 0;
+    let bd = Infinity;
+    centers.forEach((c, k) => { const d = dist(c, p); if (d < bd) { bd = d; best = k; } });
+    parts[best]!.add(i);
+  });
+  return parts.map((cells) => (cells.size ? maskRings(ctx, cells)[0] ?? [] : []));
+}

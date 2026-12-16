@@ -7,7 +7,6 @@ import { useMemo } from "preact/hooks";
 import { COUNTER_INK, SIDE_FILL } from "../../render/palette";
 import { counterSvg } from "../../render/symbols/nato";
 import type { Provenance, UnitDef } from "../../schema";
-import { densityLevel } from "../../render/layers/fronts";
 import { effectiveValue } from "../../sim/systems/front";
 import { opened, selectOnly, selection, toggleOpened } from "../state";
 import {
@@ -160,17 +159,16 @@ function UnitRow({ id, data, onShow }: { id: string; data: PanelData; onShow: (i
 }
 
 /** Tâche en cours d'un élément, telle que le panneau l'affiche. */
-export interface TaskInfo { kind: "move" | "hold"; eta_min: number; dest: { x: number; y: number } }
+export interface TaskInfo { kind: string; eta_min: number; dest: { x: number; y: number } }
 
-const LEVEL_FR = (d: number): string => (d >= 0.67 ? "solide" : d >= 0.34 ? "moyenne" : "mince");
 
 function FrontAndCommand({ id, data, tasks }: { id: string; data: PanelData; tasks: Readonly<Record<string, TaskInfo>> }) {
   const v = data.views.get(id)!;
   const leaves = v.leaves;
-  const fronts = leaves.map((l) => data.states[l]).filter((x) => !!x?.front);
-  const width = fronts.reduce((a, x) => a + x!.front!.width_km, 0);
-  const value = fronts.reduce((a, x) => a + frontValue(x!, data), 0);
-  const density = width > 0 ? value / width : 0;
+  const held = leaves.map((l) => data.states[l]).filter((x) => !!x?.zone);
+  const area = held.reduce((a, x) => a + x!.zone!.area_km2, 0);
+  const value = held.reduce((a, x) => a + frontValue(x!, data), 0);
+  const leaf = v.isLeaf ? data.states[id]?.zone : undefined;
   const moving = leaves.filter((l) => tasks[l]);
   const eta = moving.reduce((a, l) => Math.max(a, tasks[l]!.eta_min), 0);
   const src = v.isLeaf ? id : leaves.find((l) => data.defsById.get(l)!.hqOf === id);
@@ -178,8 +176,10 @@ function FrontAndCommand({ id, data, tasks }: { id: string; data: PanelData; tas
   return (
     <>
       <div>
-        Front tenu : {width > 0 ? <><b>{fmt(width, 1)} km</b> · densité {fmt(density, 1)} / km ({LEVEL_FR(densityLevel(density))})</> : <span class="up-muted">aucun</span>}
-        {!v.isLeaf && fronts.length > 0 && <span class="up-muted"> · {fronts.length} éléments en ligne</span>}
+        Zone tenue : {area > 0
+          ? <><b>{fmt(area, 1)} km²</b>{leaf ? <> ({fmt(leaf.width_km, 1)} × {fmt(leaf.depth_km, 1)} km)</> : null} · densité {fmt(value / area, 1)} / km²</>
+          : <span class="up-muted">aucune</span>}
+        {!v.isLeaf && held.length > 0 && <span class="up-muted"> · {held.length} éléments en zone</span>}
       </div>
       {moving.length > 0 && (
         <div>En mouvement : <b>{moving.length}</b> élément{moving.length > 1 ? "s" : ""}, arrivée estimée dans {fmt(eta)} min</div>
@@ -268,7 +268,7 @@ function SingleUnit({ id, data, actions, tasks }: { id: string; data: PanelData;
         </div>
       </Section>
 
-      <Section title="Posture et front">
+      <Section title="Posture et zone">
         <div class="up-figs">
           {state
             ? <div>Posture : <b>{POSTURE_FR[state.posture]}</b></div>

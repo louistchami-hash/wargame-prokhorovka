@@ -1,28 +1,25 @@
 /**
- * Gestes à la souris sur la carte (décision Q13 : souris et clavier ; C §6.2 et §7) :
+ * Gestes à la souris sur la carte (décision Q13 ; C §7 révisé le 2026-12-16) :
  * - glisser sur la carte (bouton gauche) ou bouton du milieu : déplacer la carte ;
  * - clic sur un pion : le sélectionner ; Maj + clic : l'ajouter ou le retirer ; clic dans le vide : tout désélectionner ;
  * - Maj + glisser : lasso ;
- * - glisser un pion : ordre de mouvement (chemin prévisualisé) ; si le pion fait partie de la sélection, toute la
- *   sélection se déplace d'autant ;
- * - clic droit glissé : ligne à tenir pour la sélection (répartition automatique, réserve) ;
- * - glisser une poignée au bout d'un front : l'étirer ou le compresser ;
- * - double-clic sur une formation : la garder ouverte et sélectionner ses subordonnés ; sur un élément : sélectionner
- *   toute sa formation ; double-clic dans le vide : refermer les formations ouvertes ;
- * - survol d'une formation (avec un délai) ou Alt maintenu : l'ouvrir tant que le pointeur reste dans sa zone
- *   (hoverOpen.ts) ; un clic dans la zone, hors des pions, sélectionne la formation ouverte ;
+ * - glisser un pion : ordre de mouvement (chemin prévisualisé) ; la sélection suit si le pion en fait partie ;
+ * - clic droit glissé EN BOUCLE : zone à défendre ; EN TRAIT : flèche d'attaque (pour la sélection). Touches de secours,
+ *   maintenues pendant le tracé : Z = zone, A = attaque. Maj au relâcher : la zone franchit la Psel et les ravins ;
+ * - R : mettre la sélection en réserve ;
+ * - glisser une poignée de la zone d'un ordre « défendre » : l'élargir ou l'approfondir ;
+ * - double-clic sur une formation : la garder ouverte et sélectionner ses subordonnés ;
+ * - survol d'une formation (avec un délai) ou Alt maintenu : l'ouvrir tant que le pointeur reste dans sa zone ;
  * - Échap : annuler le geste en cours, sinon tout désélectionner et refermer.
  * Aucune règle ici : les ordres sont décomposés par le moteur (sim/game/plan.ts).
  */
 import type { Vec2 } from "../../schema";
 import type { MapView } from "../../render/MapView";
-import type { Handle } from "../../render/layers/orders";
+import { stretchZone, type Handle, type OrderLike } from "../../render/layers/orders";
 import { dist, simplify } from "../../sim/core/geom";
-import { planHold } from "../../sim/game/plan";
 import type { UnitView } from "../../sim/scenario/unitViews";
-import { frontageRange } from "../../sim/systems/front";
 import { findPath } from "../../sim/systems/pathfind";
-import { game, issue, issueHoldGroup, issueMoveGroup, liveViews, notice, reserveFraction, simContext, topLevel } from "../game";
+import { game, issueAttack, issueDefend, issueMoveGroup, issueReserve, liveViews, notice, simContext, topLevel } from "../game";
 import { addToSelection, closeAll, opened, selectOnly, selection, toggleOpened, toggleSelected } from "../state";
 import { createHoverOpener } from "./hoverOpen";
 
@@ -75,29 +72,34 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     }, 80);
   };
 
-  /** Aperçu de la ligne : tracé, puis répartition calculée par le QG quand la sélection est une seule unité. */
-  const previewLine = (line: Vec2[], final: boolean): void => {
+  /** Touches de secours maintenues pendant un tracé : Z = zone, A = attaque. */
+  let forced: "defend" | "attack" | null = null;
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    if (e.key === "z" || e.key === "Z") forced = "defend";
+    if (e.key === "a" || e.key === "A") forced = "attack";
+    if ((e.key === "r" || e.key === "R") && !e.ctrlKey && !e.metaKey && !e.repeat) issueReserve(topLevel(selection.value, liveViews.value));
+    if (gesture?.mode === "line") previewStroke(gesture.line!);
+  });
+  window.addEventListener("keyup", (e) => { if ("zZaA".includes(e.key)) forced = null; });
+
+  /** Un tracé est une boucle si ses extrémités sont proches (au regard de sa longueur). */
+  const isLoop = (pts: readonly Vec2[]): boolean => {
+    if (pts.length < 4) return false;
+    let L = 0;
+    for (let i = 1; i < pts.length; i++) L += dist(pts[i - 1]!, pts[i]!);
+    const gap = dist(pts[0]!, pts[pts.length - 1]!);
+    return gap < Math.max(60 / cam.scale, 0.25 * L);
+  };
+  const strokeKind = (pts: readonly Vec2[]): "defend" | "attack" => forced ?? (isLoop(pts) ? "defend" : "attack");
+  const previewStroke = (pts: Vec2[]): void => {
     const targets = topLevel(selection.value, liveViews.value);
-    if (!final || targets.length !== 1 || line.length < 2) { view.setPreview({ paths: [], dests: [], line, invalid: targets.length === 0 }); return; }
-    const plan = planHold(simContext(), game.value!.units, targets[0]!, line, "apercu", reserveFraction.value);
-    view.setPreview({
-      paths: [], dests: [], line, assignments: [...plan.assignments.values()],
-      reserve: plan.reserve.map((id) => plan.tasks.get(id)?.dest).filter((p): p is Vec2 => !!p),
-    });
+    view.setPreview({ paths: [], dests: [], stroke: pts, closed: strokeKind(pts) === "defend", invalid: targets.length === 0 });
   };
 
-  /** Nouvelle ligne de front d'une poignée tirée : l'autre bout reste fixe ; longueur bornée pour un élément. */
-  const stretchLine = (h: Handle, cursor: Vec2): Vec2[] => {
-    let p = cursor;
-    if (h.kind === "front") {
-      const ctx = simContext();
-      const r = frontageRange(ctx.defsById.get(h.owner)!, "defend", ctx.scenario.scale.levels);
-      const L = dist(h.other, cursor);
-      const k = L > 0 ? Math.min(r.max, Math.max(r.min, L)) / L : 1;
-      p = { x: h.other.x + (cursor.x - h.other.x) * k, y: h.other.y + (cursor.y - h.other.y) * k };
-    }
-    return h.end === 0 ? [p, h.other] : [h.other, p];
-  };
+  /** Ordre « défendre » dont une poignée est tirée. */
+  const orderOf = (h: Handle): OrderLike | undefined => game.value?.orders.find((o) => o.id === h.orderId) as OrderLike | undefined;
 
   const cancelGesture = (): void => {
     gesture = null;
@@ -130,7 +132,14 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
 
   el.addEventListener("pointermove", (e) => {
     const p = local(e);
-    if (!gesture) { if (e.pointerType !== "touch") hover.move(p.x, p.y, e.altKey); return; }
+    if (!gesture) {
+      if (e.pointerType !== "touch") {
+        hover.move(p.x, p.y, e.altKey);
+        const hit = view.hitTest(p.x, p.y);
+        view.setHovered(hit?.kind === "unit" ? hit.id : null);
+      }
+      return;
+    }
     const g = gesture;
     if (e.pointerId !== g.id) return;
     const dx = p.x - g.x;
@@ -153,10 +162,17 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
       case "unit": previewMove(g); break;
       case "line": {
         const w = world(p);
-        if (dist(w, g.line![g.line!.length - 1]!) * cam.scale > 6) { g.line!.push(w); previewLine(g.line!, false); }
+        if (dist(w, g.line![g.line!.length - 1]!) * cam.scale > 6) { g.line!.push(w); previewStroke(g.line!); }
         break;
       }
-      case "stretch": view.setPreview({ paths: [], dests: [], stretch: stretchLine(g.handle!, world(p)) }); break;
+      case "stretch": {
+        const o = orderOf(g.handle!);
+        if (o?.zone && o.facing !== undefined) {
+          const z = stretchZone(o.zone, o.facing, g.handle!.role, g.handle!.pos, world(p));
+          view.setPreview({ paths: [], dests: [], order: { ...o, id: "apercu", zone: z, bands: [] } });
+        }
+        break;
+      }
     }
   });
 
@@ -175,20 +191,25 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     }
     if (g.mode === "line") {
       if (!g.moved) return;
-      const line = simplify(g.line!, 4 / cam.scale);
-      if (line.length < 2 || dist(line[0]!, line[line.length - 1]!) < 100) return;
+      const kind = strokeKind(g.line!);
+      const pts = simplify(g.line!, 4 / cam.scale);
       const targets = topLevel(selection.value, liveViews.value);
-      if (targets.length === 0) { notice.value = "Sélectionnez d'abord les unités qui doivent tenir la ligne."; return; }
-      previewLine(line, true);
-      issueHoldGroup(targets, line);
-      setTimeout(() => { if (!gesture) view.setPreview(null); }, 1500);
+      if (targets.length === 0) { notice.value = "Sélectionnez d'abord les unités à qui donner l'ordre."; return; }
+      if (kind === "defend") {
+        if (pts.length < 3) return;
+        issueDefend(targets, pts, e.shiftKey);
+      } else {
+        if (pts.length < 2 || dist(pts[0]!, pts[pts.length - 1]!) < 150) return;
+        issueAttack(targets, pts);
+      }
       return;
     }
     if (g.mode === "stretch") {
       if (!g.moved) return;
-      const h = g.handle!;
-      issue({ kind: "hold", target: h.owner, line: stretchLine(h, world({ x: g.x, y: g.y })), reserveFraction: reserveFraction.value });
-      notice.value = "Front étiré ou compressé.";
+      const o = orderOf(g.handle!);
+      if (!o?.zone || o.facing === undefined) return;
+      issueDefend([g.handle!.owner], stretchZone(o.zone, o.facing, g.handle!.role, g.handle!.pos, world({ x: g.x, y: g.y })));
+      notice.value = g.handle!.role === "front" || g.handle!.role === "rear" ? "Zone approfondie ou raccourcie." : "Zone élargie ou resserrée.";
       return;
     }
     if (g.moved || g.button !== 0) return;
@@ -224,6 +245,6 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     closeAll();
     hover.reset();
   });
-  el.addEventListener("pointerleave", () => { if (!gesture) hover.reset(); });
+  el.addEventListener("pointerleave", () => { if (!gesture) { hover.reset(); view.setHovered(null); } });
   window.addEventListener("blur", () => hover.reset());
 }

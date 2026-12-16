@@ -42,6 +42,8 @@ const AttackSpec = z.strictObject({ kind: z.literal("attack"), axis: Polyline, o
 const DefendSpec = z.strictObject({
   kind: z.literal("defend"), zone: Polyline, crossBarriers: z.boolean().optional(), echelons: Echelons.optional(),
   assignments: z.record(UnitId, Polyline).optional(),
+  /** Affichage : cap vers l'ennemi et séparations entre échelons. */
+  facing: Deg.optional(), bands: z.array(Polyline).optional(),
 });
 const PostureSpec = z.strictObject({ kind: z.literal("posture"), posture: Posture, localCounterattack: z.boolean() });
 const FireSpec = z.strictObject({

@@ -34,7 +34,7 @@ export class LinkLayer {
 
   draw(
     visible: ReadonlySet<string>, views: ReadonlyMap<string, UnitView>, states: Readonly<Record<string, UnitState>>,
-    pos: (id: string) => Pt | null, blinkOn: boolean, k = 1,
+    pos: (id: string) => Pt | null, blinkOn: boolean, k = 1, displayed: ReadonlySet<string> = visible,
   ): void {
     const g = this.g;
     g.clear();
@@ -47,7 +47,7 @@ export class LinkLayer {
       if (!source || !states[source]) continue;
       const c = commandingHQ(source, this.defsById, this.hqOf, states);
       if (!c) continue;
-      const target = visible.has(c.hq) ? c.hq : nearestVisible(views, c.hq, visible);
+      const target = displayed.has(c.hq) ? c.hq : nearestVisible(views, c.hq, displayed);
       if (!target || target === id || v.ancestors.includes(target)) continue;
       const a = pos(id);
       const b = pos(target);

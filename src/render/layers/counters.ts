@@ -8,7 +8,11 @@ import { BitmapFont, BitmapText, Container, Graphics, Sprite, type Renderer, typ
 import type { UnitDef, Vec2 } from "../../schema";
 import { nearestVisible, visibleUnits, type UnitView } from "../../sim/scenario/unitViews";
 import type { Camera } from "../camera";
-import { COUNTER, COUNTER_INK, COUNTER_SIZE, FONT, LOCK_TIERS, SELECTION_COLOR, SIDE_FILL, tierForScale } from "../palette";
+import { BADGE, COUNTER, COUNTER_INK, COUNTER_SIZE, FONT, LOCK_TIERS, SELECTION_COLOR, SIDE_FILL, tierForScale } from "../palette";
+
+/** État affiché sur un pion (C §12 révisé) : 0 à 5 points de force, 2 pastilles au plus (alertes d'abord). */
+export interface CounterStatus { pips: number; badges: string[] }
+const ALERT_BADGES = new Set(["⊘", "!"]);
 import { drawCounter } from "../symbols/nato";
 
 const FONT_NAME = "pion";
@@ -20,7 +24,7 @@ export function installCounterFont(): void {
   BitmapFont.install({
     name: FONT_NAME,
     style: { fontFamily: FONT, fontSize: 32, fontWeight: "700", fill: COUNTER_INK, stroke: { color: 0xffffff, width: 7, join: "round" } },
-    chars: [[" ", "~"], "éèêëàâäçùûüôöîïÉÈÀÇ«»’–—·°"],
+    chars: [[" ", "~"], "éèêëàâäçùûüôöîïÉÈÀÇ«»’–—·°≡⊘"],
     resolution: 2,
   });
 }
@@ -39,6 +43,9 @@ interface Node {
   leaving: boolean;
   /** Durée de l'animation en cours (ms). */
   dur: number;
+  /** État sur le pion : points de force et pastilles. */
+  statusG: Graphics;
+  badgeTexts: BitmapText[];
   nameWidth: number;
   motherWidth: number;
 }
@@ -62,6 +69,7 @@ export class CounterLayer {
   private dirtyCut = true;
   /** Échelon verrouillé (null : il suit le zoom). */
   private lockedLevel: number | null = null;
+  private status: ReadonlyMap<string, CounterStatus> = new Map();
   tierLabel = "";
   /** Incrémenté à chaque nouvelle coupe (pions affichés). */
   cutVersion = 0;
@@ -102,6 +110,43 @@ export class CounterLayer {
     if (!n || !this.visible.has(id)) return null;
     const k = ease(n.t);
     return { x: n.from.x + (n.to.x - n.from.x) * k, y: n.from.y + (n.to.y - n.from.y) * k };
+  }
+
+  /** État sur les pions (points de force, pastilles). */
+  setStatus(status: ReadonlyMap<string, CounterStatus>): void {
+    this.status = status;
+    for (const n of this.nodes.values()) this.drawStatus(n);
+  }
+
+  private drawStatus(n: Node): void {
+    const st = this.status.get(n.id);
+    const g = n.statusG;
+    g.clear();
+    for (const t of n.badgeTexts) t.visible = false;
+    if (!st) return;
+    // Points de force en bas à gauche, dans le cadre.
+    const pw = n.w >= 40 ? 4 : 3.4;
+    const gap = n.w >= 40 ? 1.8 : 1.3;
+    const x0 = -n.w / 2 + 3.5;
+    const y0 = n.h / 2 - 3.2 - 3;
+    for (let k = 0; k < 5; k++) g.rect(x0 + k * (pw + gap), y0, pw, 3);
+    g.stroke({ color: COUNTER_INK, width: 0.8 });
+    for (let k = 0; k < 5; k++) g.rect(x0 + k * (pw + gap), y0, pw, 3);
+    g.fill({ color: 0xffffff });
+    for (let k = 0; k < st.pips; k++) g.rect(x0 + k * (pw + gap), y0, pw, 3);
+    if (st.pips > 0) g.fill({ color: COUNTER_INK });
+    // Pastilles en haut à droite, sur le cadre.
+    st.badges.slice(0, 2).forEach((b, k) => {
+      const cx = n.w / 2 - k * (2 * BADGE.radiusPx + 2);
+      const cy = -n.h / 2;
+      const col = ALERT_BADGES.has(b) ? BADGE.alert : BADGE.normal;
+      g.circle(cx, cy, BADGE.radiusPx).fill({ color: 0xffffff }).stroke({ color: col, width: 1.3 });
+      const t = n.badgeTexts[k]!;
+      t.text = b;
+      t.tint = col;
+      t.position.set(cx, cy);
+      t.visible = true;
+    });
   }
 
   setLockedLevel(level: number | null): void {
@@ -170,11 +215,20 @@ export class CounterLayer {
       root.addChild(mother);
       motherWidth = mother.height;
     }
+    const statusG = new Graphics();
+    const badgeTexts = [0, 1].map(() => {
+      const t = new BitmapText({ text: "", style: { fontFamily: FONT_NAME, fontSize: 10 } });
+      t.anchor.set(0.5, 0.5);
+      t.visible = false;
+      return t;
+    });
+    root.addChild(statusG, ...badgeTexts);
     root.zIndex = this.zIndex(id);
     root.visible = false;
     this.container.addChild(root);
-    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth, dur: ANIM_MS };
+    n = { id, root, outline, w, h, from: v.pos, to: v.pos, t: 1, alphaFrom: 0, alphaTo: 0, leaving: false, nameWidth: name.width, motherWidth, dur: ANIM_MS, statusG, badgeTexts };
     this.nodes.set(id, n);
+    this.drawStatus(n);
     return n;
   }
 

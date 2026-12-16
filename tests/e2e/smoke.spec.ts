@@ -12,7 +12,14 @@ const stats = (page: Page): Promise<MapStats> => page.evaluate(() => (window as 
 
 /** Position écran (dans la page) d'un pion affiché. */
 async function counterAt(page: Page, id: string): Promise<{ x: number; y: number }> {
-  const p = await page.evaluate((i) => (window as unknown as { __map: MapLike }).__map.counters.screenPosition(i), id);
+  // Attendre que la vue soit stable (caméra arrivée, pion immobile).
+  let p: { x: number; y: number } | null = null;
+  for (let k = 0; k < 20; k++) {
+    const q = await page.evaluate((i) => (window as unknown as { __map: MapLike }).__map.counters.screenPosition(i), id);
+    if (q && p && Math.abs(q.x - p.x) < 0.5 && Math.abs(q.y - p.y) < 0.5) break;
+    p = q;
+    await page.waitForTimeout(150);
+  }
   if (!p) throw new Error(`pion non affiché : ${id}`);
   const box = (await page.locator("#app canvas").boundingBox())!;
   return { x: box.x + p.x, y: box.y + p.y };
@@ -29,9 +36,13 @@ async function zoomTo(page: Page, scale: number, on?: string): Promise<void> {
   await page.waitForTimeout(900);
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  // L'ouverture au survol a son propre test ; ailleurs, elle gênerait les clics.
+  if (!info.title.startsWith("ouverture au survol")) await page.addInitScript(() => { try { localStorage.setItem("prokhorovka.hoverOpen", "false"); } catch { /* */ } });
   await page.goto("/");
   await page.waitForFunction(() => !!(window as unknown as { __map?: unknown }).__map, null, { timeout: 30_000 });
+  // Premiers calculs (territoire, noyaux d'influence) terminés.
+  await page.waitForTimeout(1200);
 });
 
 test("la carte s'ouvre sans erreur, avec terrain, étiquettes, pions et légende", async ({ page }) => {
@@ -202,22 +213,7 @@ test("ouverture au survol : la formation s'ouvre après un délai et se referme 
   await page.evaluate(() => localStorage.clear());
 });
 
-test("zones d'opération : une enveloppe par formation affichée", async ({ page }) => {
-  await zoomTo(page, 0.1);
-  const n = await page.evaluate(() => {
-    const m = (window as unknown as { __map: MapLike & { envelopes: { container: { children: { geometry?: unknown }[] } } } }).__map;
-    return m.envelopes.container.children.length;
-  });
-  expect(n).toBe(2); // remplissages et contours
-  const inside = await page.evaluate(() => {
-    const w = window as unknown as { __map: MapLike & { formationContains(id: string, x: number, y: number): boolean } };
-    const p = w.__map.counters.screenPosition("de.lssah");
-    return p ? w.__map.formationContains("de.lssah", p.x, p.y) : null;
-  });
-  expect(inside).toBe(true);
-});
-
-type GameLike = { game: { value: { minute: number; orders: { kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { pos: { x: number; y: number }; front?: { line: { x: number; y: number }[] } }> } } };
+type GameLike = { game: { value: { minute: number; orders: { kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { pos: { x: number; y: number }; posture: string }> } } };
 const gameState = (page: Page) => page.evaluate(() => {
   const g = (window as unknown as { __game: GameLike }).__game.game.value;
   return { minute: g.minute, orders: g.orders.map((o) => ({ kind: o.kind, target: o.target })), tasks: Object.keys(g.tasks), units: g.units };
@@ -253,47 +249,57 @@ test("glisser un pion : chemin prévisualisé, ordre de mouvement, avance de 10 
   await page.evaluate(() => localStorage.clear());
 });
 
-test("clic droit glissé : ligne à tenir répartie entre les éléments, avec réserve", async ({ page }) => {
-  await page.click('.eb-seg button:has-text("Régiment")');
-  await zoomTo(page, 0.12, "su.29tk.31");
-  const p = await counterAt(page, "su.29tk.31");
-  await page.mouse.click(p.x, p.y);
-  await page.mouse.move(p.x - 200, p.y + 150);
+/** Trace au clic droit (coordonnées écran relatives à un point), touche maintenue éventuelle. */
+async function rightStroke(page: Page, origin: { x: number; y: number }, pts: [number, number][], key?: string): Promise<void> {
+  if (key) await page.keyboard.down(key);
+  await page.mouse.move(origin.x + pts[0]![0], origin.y + pts[0]![1]);
   await page.mouse.down({ button: "right" });
-  await page.mouse.move(p.x - 50, p.y + 200, { steps: 8 });
-  await page.mouse.move(p.x + 120, p.y + 240, { steps: 8 });
+  for (const [dx, dy] of pts.slice(1)) await page.mouse.move(origin.x + dx, origin.y + dy, { steps: 6 });
   await page.mouse.up({ button: "right" });
-  const g = await gameState(page);
-  expect(g.orders).toEqual([{ kind: "hold", target: "su.29tk.31" }]);
-  expect(g.tasks.length).toBeGreaterThan(2);
-  await expect(page.locator(".sb-notice")).toContainText("Ligne à tenir");
-  // Poignées d'étirement de la ligne de la formation sélectionnée.
-  const handles = await page.evaluate(() => (window as unknown as { __map: { handles: unknown[] } }).__map.handles.length);
-  expect(handles).toBe(2);
+  if (key) await page.keyboard.up(key);
+}
+
+test("clic droit en boucle : défendre une zone ; en trait : attaquer ; Z et A forcent ; R met en réserve", async ({ page }) => {
+  await zoomTo(page, 0.07, "su.18tk");
+  const c = await counterAt(page, "su.18tk");
+  await page.mouse.click(c.x, c.y);
+  await rightStroke(page, c, [[-60, -40], [140, -60], [200, 120], [60, 230], [-120, 180], [-140, 40], [-70, -30]]);
+  let g = await gameState(page);
+  expect(g.orders.at(-1)).toEqual({ kind: "defend", target: "su.18tk" });
+  // Les poignées de l'empreinte apparaissent pour la formation sélectionnée (après l'animation des pions).
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => (window as unknown as { __map: { handles: unknown[] } }).__map.handles.length)).toBe(4);
+  await rightStroke(page, c, [[0, 10], [-80, 80], [-160, 200]]);
+  g = await gameState(page);
+  expect(g.orders.at(-1)).toEqual({ kind: "attack", target: "su.18tk" });
+  // Même tracé, Z maintenue : une zone.
+  await rightStroke(page, c, [[0, 10], [-80, 80], [-160, 200]], "z");
+  g = await gameState(page);
+  expect(g.orders.at(-1)).toEqual({ kind: "defend", target: "su.18tk" });
+  await page.keyboard.press("r");
+  g = await gameState(page);
+  expect(g.orders.at(-1)!.kind).toBe("posture");
+  expect(Object.entries(g.units).filter(([k]) => k.startsWith("su.18tk.")).every(([, u]) => u.posture === "reserve")).toBe(true);
   await page.evaluate(() => localStorage.clear());
 });
 
-test("poignée d'étirement : le front d'un bataillon s'allonge", async ({ page }) => {
-  await page.click('.eb-seg button:has-text("Bataillon")');
-  const id = await page.evaluate(() => {
-    const g = (window as unknown as { __game: GameLike }).__game.game.value;
-    return Object.keys(g.units).sort().find((k) => k.startsWith("de.lssah") && g.units[k]!.front)!;
+test("vue calme : territoire affiché, calques désactivés par défaut, état sur les pions", async ({ page }) => {
+  const r = await page.evaluate(() => {
+    const m = (window as unknown as { __map: { territory: unknown; layers: { zones: boolean; links: boolean; density: boolean }; links: { g: { visible: boolean } } } }).__map;
+    return { territory: !!m.territory, layers: m.layers };
   });
-  await zoomTo(page, 0.3, id);
-  const c = await counterAt(page, id);
-  await page.mouse.click(c.x, c.y);
-  const h = await page.evaluate(() => {
-    const m = (window as unknown as { __map: { handles: { pos: { x: number; y: number } }[]; camera: { worldToScreen(x: number, y: number): { x: number; y: number } } } }).__map;
-    const p = m.handles[1]!.pos;
-    return m.camera.worldToScreen(p.x, p.y);
+  expect(r.territory).toBe(true);
+  expect(r.layers).toEqual({ zones: false, links: false, density: false });
+  await page.click('.eb-seg button:has-text("Zones")');
+  expect(await page.evaluate(() => (window as unknown as { __map: { layers: { zones: boolean } } }).__map.layers.zones)).toBe(true);
+  await page.click('.eb-seg button:has-text("Zones")');
+  // Points de force et pastilles : le 18e Corps (chars en réserve) porte la pastille R.
+  const st = await page.evaluate(() => {
+    const s = (window as unknown as { __game: { unitStatus?: { value: Map<string, { pips: number; badges: string[] }> } } }).__game;
+    return s.unitStatus ? s.unitStatus.value.get("su.18tk") : null;
   });
-  const box = (await page.locator("#app canvas").boundingBox())!;
-  await page.mouse.move(box.x + h.x, box.y + h.y);
-  await page.mouse.down();
-  await page.mouse.move(box.x + h.x + 60, box.y + h.y + 20, { steps: 6 });
-  await page.mouse.up();
-  const g = await gameState(page);
-  expect(g.orders).toEqual([{ kind: "hold", target: id }]);
+  expect(st?.pips).toBe(5);
+  expect(st?.badges).toContain("R");
   await page.evaluate(() => localStorage.clear());
 });
 

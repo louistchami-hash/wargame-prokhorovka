@@ -14,11 +14,12 @@ import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
 import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
 import { createContext } from "./sim/game/context";
-import { advance, game, handlesFor, initGame, issue, liveViews } from "./ui/game";
+import { advance, game, initGame, issue, liveViews, simContext, unitStatus } from "./ui/game";
+import { InfluenceModel } from "./sim/systems/influence";
 import { EchelonBar } from "./ui/panels/EchelonBar";
 import { SandboxBar } from "./ui/panels/SandboxBar";
 import { UnitPanel, type PanelActions } from "./ui/panels/UnitPanel";
-import { ancestorsOf, echelonLock, effectiveOpened, selection } from "./ui/state";
+import { ancestorsOf, echelonLock, effectiveOpened, layers, selection } from "./ui/state";
 
 async function main(): Promise<void> {
   const host = document.getElementById("app");
@@ -46,7 +47,7 @@ async function main(): Promise<void> {
   mountLegend(host);
   mountScaleBar(host, view);
   mountHelp(host);
-  mountTooltip(host, view, (id) => unitTooltip(id, data.views, data.defsById));
+  mountTooltip(host, view, (id) => unitTooltip(id, data.views, data.defsById, unitStatus.value.get(id), game.value));
   mountFpsMeter(host, view);
 
   // État d'interface → carte (la carte ne dépend pas de Preact).
@@ -61,7 +62,10 @@ async function main(): Promise<void> {
     view.setLive(g.units, liveViews.value);
     view.setTasks(g.tasks, g.orders);
   });
-  effect(() => view.setHandles(handlesFor(selection.value, game.value, liveViews.value)));
+  const sc = simContext();
+  view.setInfluence(new InfluenceModel(data.terrain, sc.zoneGrid, sc.zoneBarriers, data.defsById, data.catalog));
+  effect(() => view.setCounterStatus(unitStatus.value));
+  effect(() => view.setLayers(layers.value));
   window.addEventListener("keydown", (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
     if ((e.key === "n" || e.key === "N") && tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") advance(10);
@@ -86,7 +90,7 @@ async function main(): Promise<void> {
   render(<LivePanel />, panelHost);
 
   // Repère pour les tests de fumée et le débogage.
-  Object.assign(window, { __map: view, __data: data, __game: { game, issue, advance, liveViews } });
+  Object.assign(window, { __map: view, __data: data, __game: { game, issue, advance, liveViews, unitStatus } });
 }
 
 main().catch((err: unknown) => {

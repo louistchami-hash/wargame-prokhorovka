@@ -15,3 +15,4 @@ export const Text = P.Text;
 export const Texture = P.Texture;
 export const BitmapFont = P.BitmapFont;
 export const BitmapText = P.BitmapText;
+export const TilingSprite = P.TilingSprite;

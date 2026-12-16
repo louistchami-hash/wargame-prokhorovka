@@ -19,7 +19,7 @@
     {
       "id": "su.example.bde.1", "parentId": "su.example.bde",
       "pos": { "x": 1000, "y": 2000 }, "facing": 270,
-      "front": { "line": [{ "x": 1000, "y": 1500 }, { "x": 1000, "y": 2500 }], "width_km": 1 },
+      "zone": { "ring": [{ "x": 1000, "y": 1500 }, { "x": 1600, "y": 1500 }, { "x": 1600, "y": 2500 }, { "x": 1000, "y": 2500 }], "facing": 90, "width_km": 1, "depth_km": 0.6, "area_km2": 0.6 },
       "posture": "defend",
       "equipment": { "fixture_tank": { "operational": 9, "damaged": 1, "inRepair": 0, "destroyed": 0 } },
       "personnel": { "present": 40, "killed": 0, "wounded": 0, "missing": 0 },

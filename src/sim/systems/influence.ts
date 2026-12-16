@@ -13,7 +13,8 @@ const ARMORED = new Set(["tank", "commandTank", "assaultGun", "tankDestroyer"]);
 /** Largeur des noyaux et seuils (design) : territoire, puis zones par échelon affiché. */
 export const INFLUENCE = {
   territory: { cell: 200, sigma: 1500, threshold: 0.35, dominance: 2.2 },
-  zones: { 1: { sigma: 1000, threshold: 1.5 }, 2: { sigma: 750, threshold: 1.2 }, 3: { sigma: 600, threshold: 1.0 }, 4: { sigma: 450, threshold: 0.5 } } as Record<number, { sigma: number; threshold: number }>,
+  /** Même largeur de noyau à tous les échelons (calculé une fois par position) ; seul le seuil change. */
+  zones: { 1: { sigma: 650, threshold: 2.0 }, 2: { sigma: 650, threshold: 1.3 }, 3: { sigma: 650, threshold: 1.0 }, 4: { sigma: 650, threshold: 0.5 } } as Record<number, { sigma: number; threshold: number }>,
 };
 
 export class InfluenceModel {
@@ -47,7 +48,7 @@ export class InfluenceModel {
   }
 
   /** Zones des unités données (partage de l'espace dans chaque camp, sans superposition). */
-  zones(unitIds: readonly string[], views: ReadonlyMap<string, UnitView>, units: Readonly<Record<string, UnitState>>, level: number): ZoneField[] {
+  zones(unitIds: readonly string[], views: ReadonlyMap<string, UnitView>, units: Readonly<Record<string, UnitState>>, level: number, only?: ReadonlySet<string>): ZoneField[] {
     const p = INFLUENCE.zones[Math.max(1, Math.min(4, level))]!;
     const list = [...unitIds].sort().map((id) => {
       const v = views.get(id)!;
@@ -56,6 +57,6 @@ export class InfluenceModel {
       for (let i = 0; i < field.length; i++) if (this.zoneBarriers[i] === 2) field[i] = 0;
       return { id, side: v.def.side, field };
     });
-    return partitionZones(this.zoneGrid, list, p.threshold);
+    return partitionZones(this.zoneGrid, list, p.threshold, only);
   }
 }
