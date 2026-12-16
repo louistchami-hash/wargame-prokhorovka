@@ -444,3 +444,54 @@ Unity of Command (interface épurée, état sur le pion). Proposition et maquett
 - Retirés : bandes de front, liens au QG permanents, enveloppes convexes.
 - Performance : noyaux d'influence mis en cache par position ; zones calculées seulement pour l'unité survolée (toutes
   avec le calque) ; préchauffage quand la carte est au repos. Coût du rendu ici : 5 à 7 ms par image (p95).
+
+## Jalon 3.5 — Qualité (demande du 2026-12-16)
+
+### Fond de carte : raster pré-rendu plutôt que MapLibre
+- **Choix** : un fond **pré-rendu une fois** par un script (`npm run basemap`), affiché sous Pixi par tuiles WebP de 1024 px
+  sur 3 niveaux (8, 4 et 2 m/px ; 166 tuiles, 4,6 Mo). Le niveau grossier est chargé au départ, les autres à la demande
+  selon le zoom.
+- **Pourquoi pas MapLibre GL JS** (proposé par l'utilisateur) : il fonctionnerait dans l'aperçu (CDN autorisé, workers en
+  `blob:`), mais il impose une projection Web Mercator et sa propre caméra (réécriture de la caméra, du survol, des gestes),
+  un second contexte WebGL, et des polices de glyphes à héberger (on ne publie pas de fichiers de polices tiers). Il ne
+  sait pas faire les bords flous, l'ombrage fondu ni les textures que demande la direction artistique. Le pré-rendu donne
+  la maîtrise complète du style, un rendu identique partout et un coût d'affichage quasi nul.
+- **Chaîne** : `tools/basemap/clean.py` (shapely : fermeture puis ouverture morphologiques, suppression des miettes,
+  simplification, lissage de Chaikin ; bois 113 → 103 polygones) → `tools/basemap/renderer.js` (Canvas 2D dans Chromium
+  via Playwright : ombrage de Horn multiplié, teinte hypsométrique légère, papier, bois texturés à bord net et ombre
+  douce, eau à contour et cœur clair, routes à liseré, voie ferrée à traverses, fossé antichar à dents, symboles de
+  franchissement ; motifs ancrés dans le monde pour éviter les coutures entre tuiles) → `public/basemap/`.
+- Les tuiles ne sont pas versionnées (`.gitignore`) : `npm run basemap` avant `npm run build:preview` (1 min 15 s).
+- Les étiquettes, pions, zones et ordres restent dessinés par Pixi (nets à tout zoom, interactifs).
+- **Limites** : au-delà de 0,5 px/m le fond est légèrement adouci (2 m/px agrandi) ; zoom maximal ramené à 1,2 px/m.
+  L'ancien relief calculé dans le navigateur et les couches vectorielles de terrain sont supprimés ; le raster d'altitude
+  n'est plus chargé par le client (il sert au pré-rendu).
+- **Comparaison avec les miniatures** (faite sur les captures) : bois verts et texturés, Psel bleu vif avec contour,
+  villages à ombre portée, routes à liseré, relief visible : rapprochés. Restent plus pâles que les miniatures : la teinte
+  de territoire voile un peu le fond (choix de la vue calme) ; pas de champs cultivés dessinés (pas de donnée fiable).
+
+### Caméra
+- La caméra ne bouge plus jamais sans action : plus de recentrage forcé au zoom, au dézoom ni au changement d'échelon ; le
+  centre est seulement borné à l'emprise de la carte. Zoom molette toujours autour du point sous le curseur.
+
+### Mouvements
+- Toutes les unités ont une classe de mobilité et reçoivent un chemin (QG compris ; repli à pied s'il n'y a pas de chemin
+  pour la classe).
+- Formation déplacée : **marche en colonne** derrière le QG, sur l'itinéraire du QG si chaque tronçon est praticable pour
+  la classe ; départs échelonnés de 400 m de distance entre éléments (`COLUMN_GAP_M`, design).
+- Trajectoires enregistrées minute par minute et rejouées à vitesse uniforme (1,8 s par tour de 10 min) : plus de saut ni
+  de ligne droite à travers le terrain. Chevron orienté vers la marche.
+- Vitesse : vitesse de marche de la classe (route / hors route, `scenario.json`) × coût du terrain traversé × fatigue ×
+  organisation × **nuit 21:30–04:30 (× 0,5)** × **contact, ennemi à moins de 1 500 m (× 0,5)** — coefficients `design`.
+- **Effet visible à connaître** : un ruisseau sans pont coûte 30 min aux véhicules à roues (grille de coût du jalon 3,
+  design). Un QG de corps qui en franchit un s'arrête donc environ 30 min, puis repart : ce n'est pas un à-coup du rendu.
+
+### Outil « ligne de front » (touche L)
+- Outil de placement, pas un ordre durable : L maintenue + trait au clic droit. Les éléments de combat choisis se
+  répartissent le long du tracé dans l'ordre de leur projection, espacés au prorata de leur valeur de combat, face à
+  l'ennemi ; les soutiens se placent 800 m en arrière. Le tracé disparaît ; restent les chemins de chaque unité.
+
+### Divers
+- Espace = tour suivant (N gardé).
+- Textes : halo blanc systématique, tailles minimales relevées, boutons du panneau d'unité lisibles, barre du bac à sable
+  sans boutons inactifs vides ; `color-scheme: light` pour que le thème sombre de la visionneuse ne grise pas les boutons.

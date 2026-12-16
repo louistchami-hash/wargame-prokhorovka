@@ -7,7 +7,8 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 | 0 | Socle | ✅ validé (2026-12-14) |
 | 1 | Carte et rendu | ✅ validé (2026-12-16) |
 | 2 | Données et hiérarchie | ✅ validé (2026-12-16) |
-| 3 | Mouvement et front élastique | 🟦 terminé, en attente de validation |
+| 3 | Mouvement et front élastique | 🟦 terminé, testé ; reprise « qualité » (3.5) |
+| 3.5 | Qualité (carte, caméra, mouvements, textes) | 🟦 terminé, en attente de validation |
 | 4 | Tour simultané | ⬜ |
 | 5 | Combat et territoire | ⬜ |
 | 6 | Ravitaillement et commandement | ⬜ |
@@ -16,7 +17,31 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 3 — Mouvement et front élastique (🟦 terminé, en attente de validation)
+## Jalon 3.5 — Qualité (🟦 terminé, en attente de validation)
+
+Demande du 2026-12-16 après le test du jalon 3 : « le principe me plaît, la qualité est très loin de ce que j'attends ».
+
+| Demande | État | Vérification |
+|---|---|---|
+| A. Fond de carte de qualité (moteur de carte ou raster pré-rendu) | ✔ raster pré-rendu | `npm run basemap` : géométries nettoyées (shapely), rendu Canvas 2D dans Chromium, 166 tuiles WebP sur 3 niveaux (8, 4, 2 m/px). Avant/après aux mêmes vues : `docs/captures/jalon-3-5/avant-apres-*.webp` |
+| B. Textes : halo, taille minimale, boutons lisibles, cases vides | ✔ | pions 11 à 13 px avec halo blanc, aide 12 px, boutons du panneau en contraste fort, barre du bac à sable sans cases vides |
+| C. Caméra immobile sans action, zoom autour du curseur | ✔ | test de fumée « caméra » : le point sous le curseur ne bouge pas (molette avant et arrière), le changement d'échelon ne recadre plus |
+| D1. Toutes les unités se déplacent, QG compris | ✔ | test « qualité des mouvements » : 342 unités ; test de fumée : ordre de mouvement d'un QG de corps |
+| D2. Mouvement continu, orienté, en colonne sur route | ✔ | trajectoire minute par minute interpolée ; chevron de marche ; formation en colonne derrière le QG (attente de 400 m entre éléments). Vidéo : `docs/captures/jalon-3-5/mouvement-colonne-18tk.mp4` |
+| D3. Flèches et chemins de mes unités visibles sans sélection | ✔ | tracé discret (40 %) jusqu'à la fin de l'ordre ; fort à la sélection |
+| D4. Vitesse selon type et état ; heure d'arrivée au tracé | ✔ | vitesses par classe de mobilité, route ou hors route, terrain, fatigue, désorganisation, nuit (× 0,5), contact (× 0,5) ; « arrivée ≈ HH:MM (N min) » pendant le glisser |
+| D5. Pas d'à-coups | ✔ | rendu à la demande, calculs lourds hors animation, coût p95 1,6 ms par image ; un arrêt visible reste possible quand un élément franchit un ruisseau sans pont (coût du terrain, voir `DECISIONS.md`) |
+| E. Outil « ligne de front » (touche L) | ✔ | L + trait au clic droit : les unités choisies se répartissent le long du tracé, face à l'ennemi ; le tracé disparaît après l'ordre ; tests unitaire et de fumée |
+| F. Espace = tour suivant (N gardé) | ✔ | test de fumée |
+
+**Tests** : 92 tests unitaires, 15 tests de rendu, validation des données, contrôle de types et ESLint passent.
+
+**Limites, dites franchement** : voir `DECISIONS.md` (jalon 3.5) — pas de MapLibre, zoom maximal 1,2 px/m, tuiles à
+régénérer après toute édition du terrain.
+
+---
+
+## Jalon 3 — Mouvement et front élastique (🟦 terminé, testé par l'utilisateur le 2026-12-16)
 
 | Critère | État | Vérification |
 |---|---|---|

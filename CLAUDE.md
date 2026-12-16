@@ -49,5 +49,6 @@ Toute donnée porte `confidence` : `A` (archives), `B` (synthèse), `C` (estimat
 - `npm run fetch-elevation` — télécharge les tuiles d'altitude (dossier `elevation.src/`, ignoré par git)
 - `npm run schemas` — régénère `schemas/*.schema.json` (à relancer après toute modification de `src/schema/`)
 - `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run basemap` — pré-rend le fond de carte en tuiles (`public/basemap/`, non versionné) : après toute édition du terrain et avant `build:preview`
 - `npm run build:preview` — build de l'aperçu publié sur claude.ai (voir `docs/APERCU.md`) : à republier à chaque fin de jalon
 - TypeScript reste en 6.0.x (typescript-eslint ne gère pas encore 7.x).

@@ -13,15 +13,15 @@
     wood: { shadow: "#6f9f58", fill: "#96c578", dot: "rgba(84,132,62,0.5)", edge: "rgba(82,126,60,0.75)" },
     floodplain: { fill: "rgba(205,228,214,0.85)" },
     wetland: { fill: "rgba(178,214,206,0.9)", reed: "rgba(70,120,110,0.45)" },
-    balka: { fill: "rgba(186,196,140,0.45)", edge: "rgba(120,98,60,0.75)" },
-    village: { fill: "#cfc4b6", edge: "#8f7f6e" },
-    town: { fill: "#c3b4a3", edge: "#7f6c5a" },
+    balka: { fill: "rgba(176,190,124,0.55)", edge: "rgba(110,86,50,0.85)" },
+    village: { fill: "#c9b49c", edge: "#6f5a44" },
+    town: { fill: "#bea58a", edge: "#5f4a36" },
     sovkhoz: { fill: "#e3d2b0", edge: "#ad905e" },
-    river: { outer: "#2c74c4", inner: "#6aa6e0" },
-    stream: "#5a9ad8",
-    road_main: { casing: "#93805e", fill: "#f5d98e" },
-    road_dirt: { fill: "#b59f78" },
-    rail: { bank: "#dcd5c6", line: "#1a1a1a" },
+    river: { outer: "#1c5fb2", inner: "#4d92dc" },
+    stream: "#3f86d0",
+    road_main: { casing: "#6e5a3a", fill: "#f3cc62" },
+    road_dirt: { fill: "#9c8460" },
+    rail: { bank: "#d6cdb9", line: "#141414" },
     ditch: "#7b2d8e",
   };
   let G = null; // géométries
@@ -56,7 +56,7 @@
       const t = Math.max(0, Math.min(1, (z(c, r) - min_m) / Math.max(1, max_m - min_m)));
       const o = (r * cols + c) * 4;
       // Couleur multipliée : blanc = rien, gris chaud = ombre ; plus une touche hypsométrique.
-      const k = 0.8 + 0.2 * Math.pow(s, 0.8);
+      const k = 0.64 + 0.36 * Math.pow(s, 0.75);
       for (let q = 0; q < 3; q++) {
         const hyp = (S.hypsoLow[q] + (S.hypsoHigh[q] - S.hypsoLow[q]) * t) / 244;
         img.data[o + q] = Math.round(255 * Math.min(1, k * hyp * (q === 2 ? 0.985 : 1)));
@@ -77,7 +77,7 @@
     const c = cv.getContext("2d");
     const s = W / (maxX - minX);
     const X = (x) => M + (x - minX) * s, Y = (y) => M + (maxY - y) * s;
-    const k = [0.9, 0.95, 1][level] ?? 1; // épaisseurs selon le niveau (les tuiles grossières sont vues réduites)
+    const k = [1.3, 1.1, 1][level] ?? 1; // épaisseurs selon le niveau (les tuiles grossières sont vues réduites)
     // Motifs ancrés dans le repère du monde (raccords invisibles).
     const pattern = (img, scaleK = 1) => { const p = c.createPattern(img, "repeat"); p.setTransform(new DOMMatrix().translate(M - minX * s, M + maxY * s).scale(scaleK)); return p; };
     const path = (rings) => { c.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? c.lineTo(X(p.x), Y(p.y)) : c.moveTo(X(p.x), Y(p.y)))); c.closePath(); } };
@@ -106,7 +106,7 @@
     c.lineCap = "round"; c.lineJoin = "round";
     for (const l of lines("stream")) { line(l.pts); c.strokeStyle = S.stream; c.lineWidth = Math.max([1.8, 1.5, 1.3][level] ?? 1.3, 4 * s); c.stroke(); }
     for (const l of lines("river")) {
-      const w = Math.max([5, 4.2, 3.6][level] ?? 3.6, (l.width_m ?? 15) * s);
+      const w = Math.max([6, 4.6, 3.8][level] ?? 3.8, (l.width_m ?? 15) * s);
       line(l.pts); c.strokeStyle = S.river.outer; c.lineWidth = w + 1.6 * k; c.stroke();
       line(l.pts); c.strokeStyle = S.river.inner; c.lineWidth = Math.max(1, w - 1.4 * k); c.stroke();
     }
@@ -130,7 +130,7 @@
     // 8. Voies ferrées : remblai clair, trait noir, traverses (hachures)
     const rail = (pts, bank) => {
       if (bank) { line(pts); c.strokeStyle = S.rail.bank; c.lineWidth = 6 * k; c.stroke(); }
-      line(pts); c.strokeStyle = S.rail.line; c.lineWidth = 1.5 * k; c.stroke();
+      line(pts); c.strokeStyle = S.rail.line; c.lineWidth = 1.9 * k; c.stroke();
       // Traverses tous les 9 px, perpendiculaires
       const step = 9 * k; let acc = step / 2;
       c.beginPath();
