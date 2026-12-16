@@ -380,3 +380,67 @@ tout le corps du 11 au 20/07 selon Wheatley (commentaires de la page Dupuy sur l
 - Le chemin s'affiche pendant le glisser, en rouge s'il n'existe pas.
 - Liens et ordres sont dessinés en mètres : ils ne sont redessinés qu'au changement d'état, d'aperçu ou d'échelle (par
   paliers), pas pendant un déplacement de la carte. Coût processeur du rendu : environ 5 ms par image (p95) ici.
+
+### Représentation révisée (demande et maquettes validées le 2026-12-16) — remplace C §6, §7 et §12 sur ces points
+Références de l'utilisateur : Command Ops 2 (empreinte d'un ordre « défendre »), cartes de contrôle du terrain de l'ISW,
+Unity of Command (interface épurée, état sur le pion). Proposition et maquettes : `docs/propositions/`.
+
+**C §6 révisé — zones de responsabilité (plus de lignes)**
+- Plus de bande de front ni de « ligne à tenir ». Un élément qui défend tient une **zone** : largeur face à l'ennemi,
+  profondeur, surface. La **densité** est la valeur de combat effective par km² (base du combat au jalon 5).
+- **Défendre une zone** (ordre `defend`, à tout niveau de la hiérarchie) :
+  - l'empreinte tracée est **coupée par le terrain** : on ne garde que la partie accessible depuis l'unité sans franchir
+    la Psel ni un ravin ; Maj au relâcher autorise le franchissement (« ordre explicite ») ;
+  - le QG range ses éléments de combat en échelons dans la profondeur : premier échelon dans les 40 % avant, second au
+    milieu, réserve à l'arrière ; dans chaque échelon, des secteurs au prorata de la valeur de combat ; soutiens et QG à
+    l'arrière ;
+  - **parts des échelons par camp** (`scenario.json`, `sides.*.doctrine`, design) :
+    - Soviétiques : défense 70 / 20 / 10 %, attaque 65 / 30 / 5 % ;
+    - Allemands : défense 60 / 15 / 25 % (réserve mobile), attaque 60 / 25 / 15 % ;
+  - le compromis se voit dans la forme : large et peu profonde (couvre, se fait percer) ou étroite et profonde (solide,
+    laisse des trous).
+- **Zones affichées** : champ d'influence par unité (noyau gaussien de 650 m en distance géodésique : la Psel et les
+  ravins arrêtent l'influence), partage de l'espace dans chaque camp (chaque point à l'unité la plus influente, au-dessus
+  d'un seuil propre à l'échelon), contour par marching squares lissé (Chaikin). Deux voisines ont la même frontière :
+  aucune superposition (testé). La Psel n'appartient à aucune zone.
+- Simplification : les éléments n'ont une zone qu'après un ordre « défendre » ; au départ, seul leur cap est fixé.
+
+**C §7 révisé — ordres**
+- Clic droit glissé **en boucle** : défendre une zone ; **en trait** : attaquer le long d'un axe. Une boucle est
+  reconnue quand les extrémités du tracé sont proches (moins de 60 px ou du quart de sa longueur). Touches de secours,
+  maintenues pendant le tracé : **Z** (zone), **A** (attaque).
+- Glisser un pion : mouvement (inchangé). **R** : mise en réserve (les éléments s'arrêtent, quittent leur zone).
+- Plusieurs unités sélectionnées : la zone est partagée entre elles (chaque point à la plus proche) ; l'axe d'attaque est
+  décalé pour chacune.
+- **Attaque** : premier échelon jusqu'au bout de l'axe (posture attaque), second à 60 % (progression), réserve à 25 %,
+  soutiens sur place ; les éléments suivent les sommets de l'axe.
+- **Poignées** de l'empreinte (formation ou élément sélectionné) : avant et arrière (profondeur), gauche et droite
+  (largeur) ; l'empreinte est étirée depuis le bord opposé et l'ordre redonné.
+
+**C §12 révisé — vue calme**
+- **Par défaut** : pions et territoire, rien d'autre.
+- **Territoire à trois états** (calcul provisoire jusqu'à la carte d'influence du jalon 5 : influence des deux camps,
+  noyaux de 1,5 km sur une grille de 200 m, arrêtée par la Psel et les ravins) :
+  - teinte douce et désaturée du camp qui contrôle ;
+  - hachures fines (0,8 px) et peu contrastées aux deux couleurs là où c'est disputé ;
+  - rien en terrain neutre ; aucune ligne de front tracée.
+- **Survol** : zone de l'unité (remplissage léger qui s'estompe vers les bords, contour fin tracé à l'intérieur), son
+  lien au QG, info-bulle courte (rattachement, force, ordre en cours, état).
+- **Sélection** : ses ordres (empreinte et échelons, flèches), son chemin (celui de l'élément, ou du QG d'une formation),
+  ses poignées ; panneau d'unité.
+- **Calques optionnels** (boutons, préférence gardée) : Zones (toutes les unités affichées), Liens QG, Densité.
+- **État sur le pion** : 5 points de force en bas du cadre (1 point = 20 % de la valeur de combat de départ) ; 2 pastilles
+  au plus, alertes d'abord : ⊘ hors ravitaillement, ! désorganisé, ≡ retranché, R en réserve ; les autres dans
+  l'info-bulle. Pas de pastille « en mouvement ». Rouge réservé aux alertes.
+- **Flèches d'attaque** (corrigées après la vue 3 des maquettes) :
+  - grosse flèche pleine à la couleur du camp, contour sombre fin, légère ombre ;
+  - corps courbe et lisse (spline de Catmull-Rom centripète) qui part de l'unité et suit l'axe, largeur légèrement
+    décroissante, pointe alignée sur la tangente finale ;
+  - contour calculé par décalage de la courbe de part et d'autre, demi-largeur bornée par le rayon de courbure local :
+    jamais d'auto-intersection (test automatique sur 200 axes au hasard, en S et en épingle) ;
+  - second échelon : flèche distincte, plus fine, en tirets, qui part derrière la première et suit le même axe, décalée
+    sur le côté ;
+  - étiquettes petites, à côté (jamais sur la flèche), seulement à la sélection.
+- Retirés : bandes de front, liens au QG permanents, enveloppes convexes.
+- Performance : noyaux d'influence mis en cache par position ; zones calculées seulement pour l'unité survolée (toutes
+  avec le calque) ; préchauffage quand la carte est au repos. Coût du rendu ici : 5 à 7 ms par image (p95).

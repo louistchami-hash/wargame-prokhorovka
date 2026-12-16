@@ -22,9 +22,9 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 |---|---|---|
 | Retours du jalon 2 : zones d'opération, ouverture au survol, verrouillage d'échelon | ✔ à valider | tests de rendu (zones, survol avec délai et fermeture, verrouillage Régiment au dézoom) ; `tests/sim/envelope.test.ts` |
 | Glisser = ordre de mouvement avec chemin prévisualisé | ✔ | grille de coût par classe de mobilité, A* lissé ; aperçu pendant le glisser ; test de rendu et `tests/sim/movement.test.ts` (franchissement de la Psel, route plus rapide) |
-| Tracer une ligne, avec répartition automatique et réserve | ✔ | clic droit glissé ; répartition au prorata de la valeur de combat, bornée, réserve réglable, soutiens derrière ; tests |
-| Poignées d'étirement | ✔ | bouts du front d'un élément, bouts de la ligne d'une formation ; test de rendu |
-| Bande de densité | ✔ | épaisseur, opacité, couleur selon valeur de combat / km |
+| Tracer une zone (révisé : plus de ligne), avec répartition automatique et réserve | ✔ | boucle au clic droit ; empreinte coupée par la Psel, échelons de la doctrine du camp, secteurs au prorata de la valeur de combat ; tests |
+| Poignées d'étirement | ✔ | avant, arrière, gauche, droite de l'empreinte ; test de rendu |
+| Densité (révisé : sur une surface) | ✔ | valeur de combat / km² ; calque « Densité » |
 | Enveloppes, liens au QG et leur dégradation | ✔ | enveloppes (retours ci-dessus) ; liens : bon, dégradé, faible (pointillés), rompu (clignote) ; test de dégradation |
 | Bac à sable avec « avancer de 10 min » | ✔ | barre du bac à sable, touche N ; test de déterminisme (mêmes ordres, même empreinte) |
 
@@ -46,8 +46,12 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 - pas de menu de posture ;
 - A* lissé au lieu de Theta*.
 
+**Représentation révisée** (demande du 2026-12-16, voir `DECISIONS.md`) : zones de responsabilité au lieu des lignes,
+territoire à trois états, zones organiques sans superposition, vue calme, état sur le pion, flèches d'attaque ; ordres
+« défendre une zone » (boucle au clic droit), « attaquer » (trait), réserve (R).
+
 **Reste pour plus tard** :
-- tour simultané, délais d'ordres, ordres conditionnels, flèches d'attaque (jalon 4) ;
+- tour simultané, délais d'ordres, ordres conditionnels (jalon 4) ;
 - combat et contact (jalon 5) ;
 - malus de commandement (jalon 6) ;
 - style (plus tard, à la demande de l'utilisateur).
