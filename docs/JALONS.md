@@ -6,7 +6,7 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 |---|---|---|
 | 0 | Socle | ✅ validé (2026-12-14) |
 | 1 | Carte et rendu | ✅ validé (2026-12-16) |
-| 2 | Données et hiérarchie | 🟨 en cours |
+| 2 | Données et hiérarchie | 🟦 terminé, en attente de validation |
 | 3 | Mouvement et front élastique | ⬜ |
 | 4 | Tour simultané | ⬜ |
 | 5 | Combat et territoire | ⬜ |
@@ -16,16 +16,41 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 2 — Données et hiérarchie (🟨 en cours)
+## Jalon 2 — Données et hiérarchie (🟦 terminé, en attente de validation)
 
-- [x] Style « Bergen » (couleurs vives, pions, légende en deux parties) — captures dans `docs/captures/jalon-2/`
-- [x] Aperçu en ligne sur claude.ai (`docs/APERCU.md`)
-- [ ] Catalogue de matériel
-- [ ] Ordre de bataille complet jusqu'au bataillon, avec provenance
-- [ ] Options de scénario
-- [ ] Valeur de combat calculée
-- [ ] Zoom sémantique animé, ouverture d'une seule formation, sélection (clic, Maj, lasso, double-clic)
-- [ ] Panneau d'unité détaillé
+| Critère | État | Vérification |
+|---|---|---|
+| Style « Bergen » (demande du 16/12) | ✔ à valider | couleurs vives, pions à cadre épais et formation mère verticale, légende en deux parties ; captures dans `docs/captures/jalon-2/` |
+| Aperçu en ligne | ✔ | artifact claude.ai republié à chaque jalon (`docs/APERCU.md`) |
+| Catalogue de matériel | ✔ | 68 types, provenance par valeur (B d'après Wikipédia, sinon C ; coefficients `design`) |
+| Ordre de bataille complet jusqu'au bataillon, validé, avec provenance | ✔ | 342 unités (107 DE, 235 SU), 34 inventaires constatés (23 en A), 60 organigrammes (C) ; `npm run validate` sans erreur ; `tests/data/oob.test.ts` (totaux de D §3.1 : LSSAH 56 chars, Das Reich 61, Totenkopf 94 ; 18e Corps 68 T-34, 58 T-70, 18 Churchill) |
+| Options de scénario | ✔ | 4 options (inventaire allemand 211 / 232 chars, Tiger de la Totenkopf, blindés du 2e Corps blindé, renforts du 18e Corps) ; testées |
+| Valeur de combat calculée | ✔ | 4 catégories × facteur d'état, coefficients provisoires (`design`) ; affichée dans le panneau |
+| Zoom sémantique animé, ouverture d'une seule formation, sélection (clic, Maj, lasso, double-clic) | ✔ | 4 échelons ; tests de rendu : zoom, clic, Maj + clic, double-clic, lasso, Échap |
+| Panneau d'unité détaillé | ✔ | rattachement, chef, effectifs, matériel par état, provenance, état, ravitaillement, posture, valeur de combat, subordonnés ; résumé de sélection multiple |
+
+**Ce qui existe**
+- Données : `equipment.json`, `toe-1943.json`, `oob.de.json` et `oob.su.json` (définitions, inventaires), `deployment.geojson`
+  (272 positions, C), `scenario.json` (options, usure, état de départ, renfort optionnel).
+- Moteur (pur) : application des options, état initial (répartition des inventaires, organigramme × usure, positions),
+  vues de la hiérarchie et coupe d'affichage, valeur de combat.
+- Interface : zoom sémantique animé, sélection, lasso, info-bulles d'unité, panneau d'unité (Preact).
+- Tests : 74 tests unitaires, 8 tests de rendu (`npm run test:smoke`), dont un garde-fou de performance (coût processeur du
+  rendu p95 ≈ 5 ms par image ici).
+- Au départ (option par défaut) : 86 éléments allemands, 44 000 hommes, 211 chars ; 186 éléments soviétiques, 66 300 hommes,
+  606 chars.
+
+**Simplifications et écarts** : voir `DECISIONS.md` (jalon 2). En particulier :
+- positions toutes provisoires (C) ;
+- inventaires du 18e Corps blindé à recouper avec Zamulin (web.archive.org) ;
+- répartitions entre brigades de trois corps en C ;
+- 167e DI gardée en C.
+
+**Reste pour plus tard** :
+- recoupement avec les tableaux de Zamulin quand web.archive.org sera ouvert ;
+- organigramme de la 167e DI (de.wikipedia.org) ;
+- carte de Bergen à ranger dans `docs/references/` quand elle arrivera ;
+- ordres, glisser d'un pion, front élastique (jalon 3).
 
 ---
 

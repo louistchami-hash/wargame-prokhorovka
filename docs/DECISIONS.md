@@ -175,3 +175,94 @@ tout le corps du 11 au 20/07 selon Wheatley (commentaires de la page Dupuy sur l
   - altitude en base64 (`elevation.json`, format de cuisson `bake-terrain/2`) ;
   - pas de ressource en `data:`.
 - Ajouts pour le téléphone : légende repliée sur écran étroit, zoom au pincement. Le jeu reste conçu pour souris et clavier (Q13).
+
+### Catalogue de matériel et organigrammes théoriques
+- `data/equipment/equipment.json` : 68 types (chars, canons d'assaut, chasseurs de chars, artillerie, antichars, antiaériens,
+  groupes d'infanterie, mitrailleuses, mortiers, véhicules). Tranches de distance 0 / 500 / 1000 / 1500 / 2000 / 3000 m.
+  - Blindage, inclinaison et pénétration issus de Wikipédia quand l'article les donne [B] (31 sources techniques dans
+    `data/sources.json`, ex. Pz IV 80/30 mm, T-34 45 mm à 60°, KwK 40 106/96/85/74 mm).
+  - Le reste (probabilités de coup au but, fiabilité, consommation, silhouette…) est en C avec une note. Les coefficients de jeu
+    sont `design`.
+- `data/toe/toe-1943.json` : 60 organigrammes théoriques de bataillon (allemands SS et Heer, soviétiques), **tous en C**. Ils ne
+  servent qu'à compléter le matériel non couvert par un inventaire constaté, et à répartir un inventaire entre bataillons.
+
+### Ordre de bataille (342 unités jusqu'au bataillon : 107 allemandes, 235 soviétiques)
+- Les QG sont des éléments de niveau bataillon (`isHQ`, `hqOf`) : une formation est un agrégat de ses éléments (principe 1).
+- **Inventaires constatés** par formation (6 allemands, 28 soviétiques), répartis entre les bataillons au prorata de leur
+  organigramme (méthode du plus fort reste) :
+  - LSSAH : inventaire complet de la Kursk Data Base au soir du 11/07 [A], avec le matériel en réparation (8 Pz III lang,
+    31 Pz IV lang, 9 Tiger) ; Das Reich et Totenkopf : chars et canons d'assaut [A] ;
+  - 29e Corps blindé : rapports d'archives cités par le Dupuy Institute [A] ;
+  - 18e Corps blindé : tableaux de Zamulin repris dans l'annexe D [A], **à recouper** avec la page ArmchairGeneral archivée quand
+    web.archive.org sera ouvert ;
+  - répartitions entre brigades du 2e Corps blindé de la Garde, du 2e Corps blindé et du 5e Corps mécanisé de la Garde : C.
+- `exhaustive` : un inventaire peut déclarer complètes certaines catégories (ex. chars) ; l'organigramme n'y ajoute alors rien.
+  Sans cela, les types de chars de l'organigramme absents de l'inventaire faisaient passer la LSSAH de 56 à 58 chars.
+- Désignations et rattachements connus en B ; numéros de régiments ou de bataillons cités de mémoire, et composition des
+  formations sans source, en C avec une note (« à vérifier »).
+- **Unités absentes** du scénario : détachement Trufanov (avec les 11e et 12e Brigades mécanisées de la Garde et le 1er Régiment
+  de motocyclistes de la Garde), 53e Régiment de chars de la Garde, 26e Brigade blindée de la Garde (décision Q7), 97e Division de
+  fusiliers de la Garde (hors de l'emprise de la carte), 10e et 31e Corps blindés.
+- Artillerie hors des divisions (décision Q8) : un régiment de Nebelwerfer au IIe Corps blindé SS, un régiment de lance-roquettes à
+  la 5e Armée blindée de la Garde. Aucun chiffre trouvé dans les sources consultées : C.
+- **Recoupements avec le Dupuy Institute** (pages consultées, référencées dans `sources.json`) :
+  - inventaire de la LSSAH le 11/07 au soir, et Tiger de la Totenkopf (10 ou 11 selon le rapport : option de scénario) ;
+  - 27 StuG III opérationnels à Das Reich le 11 au soir ;
+  - organisation du II./SS-Pz.Rgt 1 : débattue (trois ou quatre compagnies moyennes, ou un bataillon de remplacement en plus).
+    Modélisée avec quatre compagnies, la 6e Compagnie à 7 chars [A] ;
+  - 29e Corps blindé : rapports de combat. **Les 32e et 31e Brigades y sont en deux échelons** (32e devant, 31e derrière, 25e au
+    sud de la voie ferrée), alors que l'annexe D les fait attaquer en ligne. Les deux lectures restent ouvertes : ce sera le plan
+    de l'IA qui tranchera (jalon 7) ;
+  - 18e Corps blindé : plan d'attaque en trois échelons ; « un régiment antichar de 57 mm » au deuxième échelon, sans numéro ni
+    dotation (C) ; positions des 181e et 170e Brigades.
+- **167e Division d'infanterie** (vérification demandée le 16/12) :
+  - l'ordre de bataille de Koursk (Wikipédia) la place au XLVIIIe Corps blindé le 5/07 ;
+  - l'infobox de l'article Wikipédia sur la bataille de Prokhorovka range « 167th Infantry Division (elements of) » sous le
+    IIe Corps blindé SS le 12/07 ;
+  - le rattachement au IIe Corps SS est donc cohérent (reprise d'une partie du secteur de Das Reich, D §3). **Gardée en C** comme
+    demandé : la composition et l'effectif des éléments présents ne sont pas sourcés ;
+  - le GR 315 est confirmé comme régiment de la division (bibliographie de l'article anglais). Les GR 331 et 339 sont cités de
+    mémoire : l'article allemand qui donne l'organigramme est sur de.wikipedia.org, bloqué dans cet environnement.
+
+### État initial et options de scénario
+- Effectifs et matériel non couverts par un inventaire : organigramme × (1 − usure).
+  - Usure par défaut (`design`) : Allemands 20 % (une semaine de combats), Soviétiques 10 % (décision Q9).
+  - Usure par division (`design`) : 18e et 29e Corps blindés 5 % (frais), 2e Corps blindé 35 %, 52e Division de fusiliers de la
+    Garde 60 % (D §4), etc.
+- État de départ (moral, fatigue, expérience, cohésion) par camp et par division, `design`, avec une note par division.
+- Postures par défaut : chars et unités mécanisées soviétiques en réserve, le reste en défense. Les ordres viendront au jalon 3.
+- Positions : 272 positions placées à la main (`deployment.geojson`, toutes en C) ; les autres en couronne autour du QG parent
+  (calcul déterministe).
+- Options : inventaire allemand (détaillé, 211 chars, ou registres du corps, 232) ; Tiger de la Totenkopf (10 ou 11) ; blindés du
+  2e Corps blindé (59 ou 81) ; renforts du 18e Corps blindé (absents, ou à midi : 26 T-34, 5 T-70, 2 Churchill).
+
+### Valeur de combat
+- Calculée, jamais saisie (C §8) : `src/sim/systems/combatValue.ts`. Quatre catégories (blindés, antichars, infanterie,
+  artillerie), à partir du matériel opérationnel, multipliées par un facteur d'état (moral × cohésion × fatigue × munitions).
+- Coefficients `design`, provisoires : la formule complète du combat (distance, cible, terrain) et la calibration viendront au
+  jalon 5.
+
+### Zoom sémantique, sélection et panneau d'unité
+- Quatre échelons affichés selon l'échelle : armées et corps, divisions, régiments et brigades, bataillons
+  (`ZOOM_TIERS`). L'échelon courant est écrit à côté de l'échelle graphique.
+- Éclatement et regroupement animés (340 ms) : les subordonnés partent de la position de leur formation et y reviennent en
+  s'effaçant. La position d'une formation est celle de son QG, sinon le barycentre de ses subordonnés.
+- **Gestes** (souris et clavier, décision Q13) :
+  - clic : sélectionner ; Maj + clic : ajouter ou retirer ; clic dans le vide : tout désélectionner ;
+  - Maj + glisser : lasso à main levée ;
+  - double-clic sur une formation : l'ouvrir (elle seule) et sélectionner ses subordonnés ; sur un élément : sélectionner sa
+    formation ; dans le vide : refermer ;
+  - Alt maintenu au-dessus d'une formation : l'ouvrir le temps du survol ;
+  - Échap : tout désélectionner et refermer.
+- Le glisser d'un pion et le tracé au clic droit sont réservés aux ordres (jalon 3) : à ce jalon, glisser déplace la carte.
+- **Panneau d'unité** (Preact), en lecture seule :
+  - rattachement cliquable, chef ;
+  - effectifs, matériel par groupe et par état (opérationnel, endommagé, en réparation, détruit), avec la provenance des
+    inventaires (note dépliable) et la part venant de l'organigramme ;
+  - état, ravitaillement, posture, front (jalon 3), valeur de combat par catégorie ;
+  - compagnies quand elles sont connues, et liste des subordonnés.
+  - Une sélection multiple affiche un résumé (hommes, blindés, valeur de combat), sans compter deux fois une unité incluse
+    dans une autre.
+- L'interface garde son état dans des signaux Preact (`src/ui/state.ts`). La carte les reçoit par des méthodes
+  (`setSelection`, `setOpened`) : le rendu ne dépend pas de Preact.
+- Aperçu en ligne : Preact chargé depuis jsDelivr par une carte d'import, comme Pixi. Seul notre code est publié.

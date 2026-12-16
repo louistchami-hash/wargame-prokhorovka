@@ -1913,9 +1913,10 @@
     "confidence": "C",
     "source": [
      "prompt-partie-d",
-     "wiki-kursk-oob"
+     "wiki-kursk-oob",
+     "wiki-prokhorovka"
     ],
-    "note": "Éléments à droite de Das Reich, dont elle reprend une partie du secteur le 12/07 (D §3). Rattachée au XLVIIIe Corps blindé au 5/07 (Wikipédia) : rattachement au IIe Corps blindé SS gardé en C (décision du 16/12)."
+    "note": "Rattachement vérifié au jalon 2 : l'infobox de l'article Wikipédia sur la bataille de Prokhorovka range « 167th Infantry Division (elements of) » sous le IIe Corps blindé SS le 12/07, alors que l'ordre de bataille de Koursk la place au XLVIIIe Corps blindé le 5/07 : passage au IIe Corps SS entre ces dates, cohérent avec la reprise d'une partie du secteur de Das Reich le 12/07 (D §3). Gardée en C (décision du 16/12) : la composition et l'effectif des éléments présents ne sont pas sourcés."
    }
   },
   {
@@ -1951,7 +1952,10 @@
    "isHQ": false,
    "prov": {
     "confidence": "C",
-    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+    "source": [
+     "wiki-167id"
+    ],
+    "note": "Régiment de la 167e DI (Wikipédia, bibliographie : historique du GR 315). Présence à Prokhorovka le 12/07 et nombre de bataillons non vérifiés (deux bataillons modélisés)."
    }
   },
   {
@@ -2023,7 +2027,7 @@
    "isHQ": false,
    "prov": {
     "confidence": "C",
-    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+    "note": "Numéro du régiment de mémoire, non vérifié (l'article allemand qui donne l'organigramme est sur un site bloqué) ; présence le 12/07 non vérifiée ; deux bataillons modélisés."
    }
   },
   {
@@ -2095,7 +2099,7 @@
    "isHQ": false,
    "prov": {
     "confidence": "C",
-    "note": "Numéro du régiment de mémoire, à vérifier ; deux bataillons présents modélisés."
+    "note": "Numéro du régiment de mémoire, non vérifié (l'article allemand qui donne l'organigramme est sur un site bloqué) ; présence le 12/07 non vérifiée ; deux bataillons modélisés."
    }
   },
   {
