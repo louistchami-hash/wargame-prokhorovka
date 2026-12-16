@@ -13,14 +13,14 @@ type Crossing = Extract<TerrainFeature, { kind: "crossing" }>;
 
 const R = (p: Vec2): [number, number] => [p.x, -p.y]; // coordonnées de rendu
 
-function flat(ring: readonly Vec2[]): number[] {
+export function flat(ring: readonly Vec2[]): number[] {
   const out: number[] = [];
   for (const p of ring) out.push(p.x, -p.y);
   return out;
 }
 
 /** Découpe une polyligne en tirets (longueurs en unités monde). */
-function dashes(pts: readonly Vec2[], dash: number, gap: number): [Vec2, Vec2][] {
+export function dashes(pts: readonly Vec2[], dash: number, gap: number): [Vec2, Vec2][] {
   const out: [Vec2, Vec2][] = [];
   let on = true;
   let left = dash;

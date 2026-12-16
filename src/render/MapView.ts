@@ -5,7 +5,9 @@
 import { Application, Container, Graphics } from "pixi.js";
 import type { ScenarioData } from "../client/scenarioData";
 import { Camera } from "./camera";
+import type { UnitState, Vec2 } from "../schema";
 import { CounterLayer, installCounterFont } from "./layers/counters";
+import { EnvelopeLayer } from "./layers/envelopes";
 import { LabelLayer, type HoverInfo } from "./layers/labels";
 import { buildReliefSprite } from "./layers/relief";
 import { TerrainVectorLayer } from "./layers/terrainVector";
@@ -22,7 +24,10 @@ export class MapView {
   private readonly vector: TerrainVectorLayer;
   private readonly labels: LabelLayer;
   readonly counters: CounterLayer;
+  readonly envelopes: EnvelopeLayer;
   private readonly lasso = new Graphics();
+  private states: Readonly<Record<string, UnitState>>;
+  private stateVersion = 0;
   private lastVersion = -1;
   private lineRebuilds = 0;
   private needsRender = true;
@@ -39,6 +44,9 @@ export class MapView {
     this.world.addChild(buildReliefSprite(data.terrain, data.elevationDm));
     this.vector = new TerrainVectorLayer(data.terrain);
     this.world.addChild(this.vector.container);
+    this.envelopes = new EnvelopeLayer(data.views);
+    this.world.addChild(this.envelopes.container);
+    this.states = data.states;
     this.labels = new LabelLayer(data.terrain);
     installCounterFont();
     this.counters = new CounterLayer(app.renderer, data.views, data.defsById);
@@ -86,6 +94,25 @@ export class MapView {
     this.needsRender = true;
   }
 
+  /** Échelon affiché verrouillé (null : il suit le zoom). */
+  setLockedLevel(level: number | null): void {
+    this.counters.setLockedLevel(level);
+    this.needsRender = true;
+  }
+
+  /** Nouvel état des éléments (bac à sable) : positions, fronts. */
+  setStates(states: Readonly<Record<string, UnitState>>): void {
+    this.states = states;
+    this.stateVersion++;
+    this.needsRender = true;
+  }
+
+  /** Le point écran est-il dans la zone d'opération de la formation ? */
+  formationContains(id: string, sx: number, sy: number): boolean {
+    const p: Vec2 = this.camera.screenToWorld(sx, sy);
+    return this.envelopes.contains(id, p, this.states, this.camera.scale, this.stateVersion);
+  }
+
   /** Tracé du lasso (coordonnées écran) ; null pour l'effacer. */
   drawLasso(points: readonly { x: number; y: number }[] | null): void {
     this.lasso.clear();
@@ -107,6 +134,7 @@ export class MapView {
       if (this.vector.ensureScale(this.camera.scale)) this.lineRebuilds++;
       for (const f of this.onViewChange) f(this.camera);
     }
+    if (this.envelopes.update(this.counters.visibleIds, this.states, this.camera.scale, this.stateVersion)) this.needsRender = true;
     const fadeEnded = this.wasAnimating && !animating;
     this.wasAnimating = animating;
     if (changed || animating || fadeEnded || this.needsRender) this.counters.layout(this.camera);

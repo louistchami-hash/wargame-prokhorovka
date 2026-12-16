@@ -17,7 +17,7 @@ export function mountHelp(host: HTMLElement): void {
   const el = document.createElement("div");
   el.className = "panel help";
   el.innerHTML = "Glisser : déplacer · Molette : zoomer · Origine : vue d'ensemble<br>"
-    + "Clic : sélectionner · Maj + clic : ajouter · Maj + glisser : lasso · Double-clic : ouvrir une formation · Alt : aperçu · Échap : tout refermer";
+    + "Clic : sélectionner · Maj + clic : ajouter · Maj + glisser : lasso · Survol ou Alt : ouvrir une formation · Double-clic : la garder ouverte · Échap : tout refermer";
   host.appendChild(el);
 }
 

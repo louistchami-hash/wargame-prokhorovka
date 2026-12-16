@@ -162,6 +162,61 @@ test("lasso : Maj + glisser sélectionne les pions entourés", async ({ page }) 
   expect(ok).toMatch(/18|unités sélectionnées/);
 });
 
+test("verrouillage d'échelon : le niveau Régiment tient au dézoom ; Auto le rend au zoom", async ({ page }) => {
+  await page.click('.eb-seg button:has-text("Régiment")');
+  await zoomTo(page, 0.06);
+  let s = await stats(page);
+  expect(s.tier).toBe("régiments et brigades (verrouillé)");
+  expect(s.counters.level).toBe(3);
+  await zoomTo(page, 0.6);
+  expect((await stats(page)).counters.level).toBe(3);
+  await page.click('.eb-seg button:has-text("Auto")');
+  await page.waitForTimeout(400);
+  s = await stats(page);
+  expect(s.tier).toBe("bataillons");
+  await page.evaluate(() => localStorage.clear());
+});
+
+test("ouverture au survol : la formation s'ouvre après un délai et se referme hors de sa zone", async ({ page }) => {
+  await zoomTo(page, 0.1, "de.lssah");
+  const before = (await stats(page)).counters.visible;
+  const p = await counterAt(page, "de.lssah");
+  await page.mouse.move(p.x, p.y);
+  await page.waitForTimeout(150);
+  expect((await stats(page)).counters.visible).toBe(before); // pas d'ouverture immédiate
+  await page.waitForTimeout(1000);
+  const shown = await page.evaluate(() => [...(window as unknown as { __map: MapLike }).__map.counters.visibleIds]);
+  expect(shown).not.toContain("de.lssah");
+  expect(shown.some((id) => id.startsWith("de.lssah."))).toBe(true);
+  await page.mouse.move(p.x + 5, p.y + 5); // toujours dans la zone : reste ouverte
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => (window as unknown as { __map: MapLike }).__map.counters.visibleIds.has("de.lssah"))).toBe(false);
+  await page.mouse.move(5, 300, { steps: 4 }); // bord de la carte, hors de la zone
+  await page.waitForTimeout(900);
+  expect((await stats(page)).counters.visible).toBe(before);
+  // Désactivée : rien ne s'ouvre.
+  await page.click(".eb-hover input");
+  await page.mouse.move(p.x, p.y);
+  await page.waitForTimeout(1200);
+  expect((await stats(page)).counters.visible).toBe(before);
+  await page.evaluate(() => localStorage.clear());
+});
+
+test("zones d'opération : une enveloppe par formation affichée", async ({ page }) => {
+  await zoomTo(page, 0.1);
+  const n = await page.evaluate(() => {
+    const m = (window as unknown as { __map: MapLike & { envelopes: { container: { children: { geometry?: unknown }[] } } } }).__map;
+    return m.envelopes.container.children.length;
+  });
+  expect(n).toBe(2); // remplissages et contours
+  const inside = await page.evaluate(() => {
+    const w = window as unknown as { __map: MapLike & { formationContains(id: string, x: number, y: number): boolean } };
+    const p = w.__map.counters.screenPosition("de.lssah");
+    return p ? w.__map.formationContains("de.lssah", p.x, p.y) : null;
+  });
+  expect(inside).toBe(true);
+});
+
 test("performance : coût processeur du rendu par image pendant le pan et le zoom", async ({ page }) => {
   const r = await page.evaluate(async () => {
     const m = (window as unknown as { __map: MapLike }).__map;

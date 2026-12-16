@@ -70,6 +70,13 @@ export const ZOOM_TIERS: { below: number; level: number; label: string }[] = [
   { below: 0.36, level: 3, label: "régiments et brigades" },
   { below: Infinity, level: 4, label: "bataillons" },
 ];
+/** Échelons du sélecteur de verrouillage (C §5.2, demande du 16/12) : le niveau affiché ne suit plus le zoom. */
+export const LOCK_TIERS: { level: number; label: string; short: string }[] = [
+  { level: 1, label: "corps", short: "Corps" },
+  { level: 2, label: "divisions", short: "Division" },
+  { level: 3, label: "régiments et brigades", short: "Régiment" },
+  { level: 4, label: "bataillons", short: "Bataillon" },
+];
 export const tierForScale = (scale: number): { level: number; label: string } => ZOOM_TIERS.find((t) => scale < t.below)!;
 
 /** Taille des pions selon le niveau d'organisation (pixels). */
@@ -77,3 +84,21 @@ export const COUNTER_SIZE: Record<number, { w: number; h: number }> = {
   0: { w: 54, h: 36 }, 1: { w: 54, h: 36 }, 2: { w: 46, h: 30 }, 3: { w: 40, h: 27 }, 4: { w: 34, h: 23 },
 };
 export const SELECTION_COLOR = 0xffc400;
+
+/** Zones d'opération des formations (enveloppes) : remplissage léger, contour marqué, couleur du camp. */
+export const ENVELOPE_STYLE: Record<"DE" | "SU", { fill: number; edge: number }> = {
+  DE: { fill: 0x6f757c, edge: 0x3d4248 },
+  SU: { fill: 0xc8463b, edge: 0x9a2219 },
+};
+export const ENVELOPE = {
+  fillAlpha: 0.1,
+  edgeAlpha: 0.85,
+  edgePx: 1.8,
+  /** Enveloppe de contexte (division ou régiment ouvert) : contour seul, plus discret. */
+  contextFillAlpha: 0.035,
+  contextEdgeAlpha: 0.7,
+  contextEdgePx: 1.4,
+  /** Élargissement autour des éléments : au moins bufferPx pixels écran et bufferMin_m mètres. */
+  bufferPx: 26,
+  bufferMin_m: 220,
+};

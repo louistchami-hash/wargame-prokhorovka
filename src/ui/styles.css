@@ -110,3 +110,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #eef0e4; fon
   .unit-panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 48%; border-radius: 6px 6px 0 0; }
   .help { display: none; }
 }
+
+/* Sélecteur d'échelon */
+.echelon-bar { top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12px; z-index: 6; white-space: nowrap; }
+.eb-label { font-weight: 700; color: #444; }
+.eb-seg { display: inline-flex; border: 1px solid #999; border-radius: 3px; overflow: hidden; }
+.eb-seg button { font: inherit; font-size: 12px; border: none; border-left: 1px solid #bbb; background: #f6f6f2; padding: 2px 8px; cursor: pointer; color: #222; }
+.eb-seg button:first-child { border-left: none; }
+.eb-seg button:hover { background: #ebebe4; }
+.eb-seg button.on { background: #3b4a5c; color: #fff; }
+.eb-hover { display: inline-flex; align-items: center; gap: 4px; color: #333; cursor: pointer; }
+@media (max-width: 1150px) { .echelon-bar { top: auto; bottom: 100px; left: 10px; transform: none; } }

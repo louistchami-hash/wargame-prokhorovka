@@ -8,7 +8,7 @@ import { BitmapFont, BitmapText, Container, Graphics, Sprite, type Renderer, typ
 import type { UnitDef, Vec2 } from "../../schema";
 import { nearestVisible, visibleUnits, type UnitView } from "../../sim/scenario/unitViews";
 import type { Camera } from "../camera";
-import { COUNTER, COUNTER_INK, COUNTER_SIZE, FONT, SELECTION_COLOR, SIDE_FILL, tierForScale } from "../palette";
+import { COUNTER, COUNTER_INK, COUNTER_SIZE, FONT, LOCK_TIERS, SELECTION_COLOR, SIDE_FILL, tierForScale } from "../palette";
 import { drawCounter } from "../symbols/nato";
 
 const FONT_NAME = "pion";
@@ -58,6 +58,8 @@ export class CounterLayer {
   private opened: ReadonlySet<string> = new Set();
   private selected: ReadonlySet<string> = new Set();
   private dirtyCut = true;
+  /** Échelon verrouillé (null : il suit le zoom). */
+  private lockedLevel: number | null = null;
   tierLabel = "";
 
   constructor(
@@ -70,6 +72,12 @@ export class CounterLayer {
 
   setOpened(ids: ReadonlySet<string>): void {
     this.opened = ids;
+    this.dirtyCut = true;
+  }
+
+  setLockedLevel(level: number | null): void {
+    if (level === this.lockedLevel) return;
+    this.lockedLevel = level;
     this.dirtyCut = true;
   }
 
@@ -143,8 +151,9 @@ export class CounterLayer {
 
   /** Recalcule la coupe si le niveau ou les formations ouvertes ont changé ; renvoie vrai si une animation est en cours. */
   update(cam: Camera, dtMs: number): boolean {
-    const tier = tierForScale(cam.scale);
-    this.tierLabel = tier.label;
+    const locked = this.lockedLevel !== null ? LOCK_TIERS.find((t) => t.level === this.lockedLevel) : undefined;
+    const tier = locked ?? tierForScale(cam.scale);
+    this.tierLabel = locked ? `${tier.label} (verrouillé)` : tier.label;
     if (tier.level !== this.level || this.dirtyCut) {
       const first = this.level < 0;
       this.level = tier.level;

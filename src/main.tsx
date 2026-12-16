@@ -12,8 +12,9 @@ import { attachCameraControls } from "./ui/interaction/cameraControls";
 import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
 import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
+import { EchelonBar } from "./ui/panels/EchelonBar";
 import { UnitPanel } from "./ui/panels/UnitPanel";
-import { effectiveOpened, selection } from "./ui/state";
+import { ancestorsOf, echelonLock, effectiveOpened, selection } from "./ui/state";
 
 async function main(): Promise<void> {
   const host = document.getElementById("app");
@@ -45,7 +46,12 @@ async function main(): Promise<void> {
 
   // État d'interface → carte (la carte ne dépend pas de Preact).
   effect(() => view.setSelection(new Set(selection.value)));
+  ancestorsOf.get = (id) => data.views.get(id)?.ancestors ?? [];
   effect(() => view.setOpened(effectiveOpened.value));
+  effect(() => view.setLockedLevel(echelonLock.value));
+  const barHost = document.createElement("div");
+  host.appendChild(barHost);
+  render(<EchelonBar />, barHost);
   const panelHost = document.createElement("div");
   panelHost.className = "panel-host";
   host.appendChild(panelHost);

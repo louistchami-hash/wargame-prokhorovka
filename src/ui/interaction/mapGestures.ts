@@ -5,18 +5,21 @@
  * - Maj + glisser : lasso ;
  * - double-clic sur une formation : l'ouvrir (montrer ses subordonnés) et les sélectionner ; sur un élément : sélectionner
  *   toute sa formation ; double-clic dans le vide : refermer les formations ouvertes ;
- * - Alt maintenu au-dessus d'une formation : l'ouvrir le temps du survol ;
+ * - survol d'une formation (avec un délai) ou Alt maintenu : l'ouvrir tant que le pointeur reste dans sa zone
+ *   (hoverOpen.ts) ; un clic dans la zone, hors des pions, sélectionne la formation ouverte ;
  * - Échap : tout désélectionner et refermer.
  * Les ordres (glisser un pion, tracer une ligne au clic droit) arriveront au jalon 3.
  */
 import type { UnitView } from "../../sim/scenario/unitViews";
 import type { MapView } from "../../render/MapView";
-import { addToSelection, closeAll, opened, previewOpen, selectOnly, selection, toggleOpened, toggleSelected } from "../state";
+import { addToSelection, closeAll, opened, selectOnly, toggleOpened, toggleSelected } from "../state";
+import { createHoverOpener } from "./hoverOpen";
 
 const CLICK_PX = 4;
 
 export function attachMapGestures(view: MapView, el: HTMLElement, views: ReadonlyMap<string, UnitView>): void {
   const cam = view.camera;
+  const hover = createHoverOpener(view, views);
   let gesture: { id: number; x0: number; y0: number; x: number; y: number; moved: boolean; lasso: { x: number; y: number }[] | null; pan: boolean } | null = null;
   const local = (e: MouseEvent): { x: number; y: number } => {
     const r = el.getBoundingClientRect();
@@ -26,21 +29,14 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     if (e.pointerType === "touch") return; // géré par cameraControls (glisser, pincer)
     if (e.button !== 0 && e.button !== 1) return;
     const p = local(e);
+    hover.pause();
     gesture = { id: e.pointerId, x0: p.x, y0: p.y, x: p.x, y: p.y, moved: false, lasso: e.button === 0 && e.shiftKey ? [p] : null, pan: e.button === 1 };
     el.setPointerCapture(e.pointerId);
     e.preventDefault();
   });
   el.addEventListener("pointermove", (e) => {
     const p = local(e);
-    // Alt maintenu : ouverture temporaire de la formation survolée.
-    if (!gesture) {
-      if (e.altKey) {
-        const hit = view.hitTest(p.x, p.y);
-        const id = hit?.kind === "unit" && !views.get(hit.id)?.isLeaf ? hit.id : null;
-        if (id !== previewOpen.value && (id || !isInsideOpenedPreview(p))) previewOpen.value = id;
-      } else if (previewOpen.value) previewOpen.value = null;
-      return;
-    }
+    if (!gesture) { if (e.pointerType !== "touch") hover.move(p.x, p.y, e.altKey); return; }
     if (e.pointerId !== gesture.id) return;
     if (!gesture.moved && Math.hypot(p.x - gesture.x0, p.y - gesture.y0) > CLICK_PX) {
       gesture.moved = true;
@@ -69,8 +65,10 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     view.drawLasso(null);
     if (g.moved || e.button === 1) return;
     const hit = view.hitTest(g.x, g.y);
-    if (hit?.kind === "unit") {
-      if (e.shiftKey) toggleSelected(hit.id); else selectOnly([hit.id]);
+    // Clic dans la zone d'une formation ouverte au survol, hors des pions : on sélectionne la formation.
+    const id = hit?.kind === "unit" ? hit.id : hover.innermostAt(g.x, g.y);
+    if (id) {
+      if (e.shiftKey) toggleSelected(id); else selectOnly([id]);
     } else if (!e.shiftKey) selectOnly([]);
   };
   el.addEventListener("pointerup", end);
@@ -92,17 +90,8 @@ export function attachMapGestures(view: MapView, el: HTMLElement, views: Readonl
     }
   });
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { selectOnly([]); closeAll(); previewOpen.value = null; }
+    if (e.key === "Escape") { selectOnly([]); closeAll(); hover.reset(); }
   });
-  window.addEventListener("keyup", (e) => { if (e.key === "Alt") previewOpen.value = null; });
-  window.addEventListener("blur", () => { previewOpen.value = null; });
-
-  /** Tant que le pointeur reste sur un des pions de la formation ouverte en aperçu, on la garde ouverte. */
-  function isInsideOpenedPreview(p: { x: number; y: number }): boolean {
-    const id = previewOpen.value;
-    if (!id) return false;
-    const hit = view.hitTest(p.x, p.y);
-    return hit?.kind === "unit" && (views.get(hit.id)?.ancestors.includes(id) ?? false);
-  }
-  void selection;
+  el.addEventListener("pointerleave", () => { if (!gesture) hover.reset(); });
+  window.addEventListener("blur", () => hover.reset());
 }
