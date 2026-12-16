@@ -2284,6 +2284,22 @@
     "spw_light": 79,
     "spw_medium": 61
    },
+   "exhaustive": [
+    "tank",
+    "commandTank",
+    "observationTank",
+    "assaultGun",
+    "tankDestroyer",
+    "spArtillery",
+    "towedArtillery",
+    "rocketArtillery",
+    "towedAT",
+    "aaGun",
+    "mortar",
+    "halftrack",
+    "armoredCar",
+    "mgTeam"
+   ],
    "inRepair": {
     "pz3_long": 8,
     "pz4_long": 31,
@@ -2308,6 +2324,9 @@
     "tiger1": 1,
     "t34_captured": 8
    },
+   "exhaustive": [
+    "tank"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -2323,6 +2342,9 @@
    "equipment": {
     "stug3": 27
    },
+   "exhaustive": [
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -2338,6 +2360,9 @@
    "equipment": {
     "pz3_cmd": 7
    },
+   "exhaustive": [
+    "commandTank"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -2354,6 +2379,10 @@
     "marder3": 8,
     "pz3_obs": 9
    },
+   "exhaustive": [
+    "tankDestroyer",
+    "observationTank"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -2376,6 +2405,13 @@
     "stug3": 21,
     "marder2": 11
    },
+   "exhaustive": [
+    "tank",
+    "commandTank",
+    "observationTank",
+    "assaultGun",
+    "tankDestroyer"
+   ],
    "prov": {
     "confidence": "A",
     "source": [

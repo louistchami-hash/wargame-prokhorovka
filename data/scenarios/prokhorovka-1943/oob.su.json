@@ -4542,6 +4542,11 @@
     "t34": 22,
     "t70": 21
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "inRepair": {
     "t34": 2
    },
@@ -4561,6 +4566,11 @@
     "t34": 22,
     "t70": 17
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4577,6 +4587,11 @@
     "t34": 24,
     "t70": 20
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4592,6 +4607,11 @@
    "equipment": {
     "churchill": 18
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4625,6 +4645,11 @@
     "t70": 5,
     "churchill": 2
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4644,6 +4669,11 @@
     "su122": 1,
     "su76": 1
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "inRepair": {
     "t34": 1,
     "t70": 3
@@ -4664,6 +4694,11 @@
     "t34": 29,
     "t70": 38
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "inRepair": {
     "t34": 3,
     "t70": 1
@@ -4683,6 +4718,11 @@
    "equipment": {
     "t34": 60
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "inRepair": {
     "t34": 4
    },
@@ -4702,6 +4742,11 @@
     "su122": 11,
     "su76": 8
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4720,6 +4765,11 @@
     "ba64": 10,
     "truck_su": 12
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4737,6 +4787,11 @@
     "ba64": 10,
     "truck_su": 74
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4893,6 +4948,11 @@
     "t34": 14,
     "t70": 4
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "A",
     "source": [
@@ -4908,6 +4968,11 @@
     "t34": 6,
     "t70": 15
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -4923,6 +4988,11 @@
     "t34": 5,
     "t70": 15
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -4939,6 +5009,11 @@
     "t70": 18,
     "churchill": 3
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -4954,6 +5029,11 @@
     "t34": 30,
     "t70": 18
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -4969,6 +5049,11 @@
     "t34": 40,
     "t70": 20
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -4985,6 +5070,11 @@
     "t34": 27,
     "t70": 12
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [
@@ -5001,6 +5091,11 @@
     "su122": 8,
     "su76": 6
    },
+   "exhaustive": [
+    "tank",
+    "spArtillery",
+    "assaultGun"
+   ],
    "prov": {
     "confidence": "C",
     "source": [

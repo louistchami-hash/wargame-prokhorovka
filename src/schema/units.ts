@@ -114,6 +114,11 @@ export const Inventory = z.strictObject({
   equipment: z.record(EquipmentId, z.number().int().nonnegative()),
   /** Matériel en réparation à la même date (remise en ligne possible, mécanique optionnelle du jalon 8). */
   inRepair: z.record(EquipmentId, z.number().int().nonnegative()).optional(),
+  /**
+   * Catégories de matériel pour lesquelles l'inventaire est complet : un type de ces catégories qui n'y figure pas vaut 0
+   * (l'organigramme ne le complète pas).
+   */
+  exhaustive: z.array(z.string()).optional(),
   prov: Provenance,
 });
 export type Inventory = z.infer<typeof Inventory>;
