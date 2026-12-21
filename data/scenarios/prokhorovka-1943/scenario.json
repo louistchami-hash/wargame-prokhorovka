@@ -545,9 +545,11 @@
           "second": 0.25,
           "reserve": 0.15
         },
+        "initiative": "broad",
+        "initiativeRadius_m": 1500,
         "prov": {
           "confidence": "design",
-          "note": "Défense allemande en profondeur avec une réserve mobile forte pour la contre-attaque ; à équilibrer."
+          "note": "Défense allemande en profondeur avec une réserve mobile forte pour la contre-attaque ; à équilibrer. Initiative large : commandement par la mission (Auftragstaktik), demande du 2026-12-21."
         }
       }
     },
@@ -741,9 +743,11 @@
           "second": 0.3,
           "reserve": 0.05
         },
+        "initiative": "limited",
+        "initiativeRadius_m": 1500,
         "prov": {
           "confidence": "design",
-          "note": "Doctrine soviétique de 1943 : défense en deux échelons, attaque en échelons successifs ; à équilibrer."
+          "note": "Doctrine soviétique de 1943 : défense en deux échelons, attaque en échelons successifs ; à équilibrer. Initiative limitée : exécution plus centralisée en 1943, demande du 2026-12-21."
         }
       }
     }

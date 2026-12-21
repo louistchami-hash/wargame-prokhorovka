@@ -16,7 +16,8 @@ import { stateHash } from "../core/hash";
 import { updateCommandLinks } from "../systems/command";
 import type { SimContext } from "./context";
 import { planDefend, planMove, type Task } from "./plan";
-import { createSandbox, planOrder, sideEchelons, stepSandbox, type OrderRequest, type SandboxState, type Trails } from "./sandbox";
+import { approachInColumn } from "./plan";
+import { createSandbox, planOrder, sideEchelons, stepSandbox, type InitiativeLevel, type OrderRequest, type SandboxState, type Trails } from "./sandbox";
 
 /** Abandon d'un ordre : condition, puis halte sur place ou repli vers les positions de départ. */
 export interface AbortRule { when: Condition; then: "halt" | "fallback" }
@@ -44,6 +45,8 @@ export interface GameRun extends SandboxState {
   contacts: string[];
   log: GameEvent[];
   over: boolean;
+  /** Initiative réglée par formation (identifiant) ou par camp (`side:DE`) ; à défaut, la doctrine du camp. */
+  initiative: Record<string, InitiativeLevel>;
 }
 
 /** Relecture d'un tour, pour un camp (sans brouillard avant le jalon 7 : tout est visible). */
@@ -59,14 +62,22 @@ export interface TurnReplay {
 export interface TurnResult { state: GameRun; replays: Partial<Record<SideId, TurnReplay>>; hash: string }
 
 const KIND_LABEL: Record<OrderRequest["kind"], string> = {
-  move: "déplacement", line: "ligne de front", defend: "défense", attack: "attaque", reserve: "mise en réserve", halt: "halte",
+  move: "déplacement", line: "ligne de front", defend: "défense", attack: "attaque", reserve: "mise en réserve", halt: "halte", initiative: "initiative",
 };
 
 export const orderIndex = (id: string): number => Number(id.slice(1)) || 0;
 
 export function createGame(ctx: SimContext, units: Readonly<Record<string, UnitState>>, seed: number): GameRun {
   const sb = createSandbox(ctx, units);
-  return { ...sb, seed, turn: 0, runtime: {}, queued: {}, preview: {}, contacts: contactPairs(ctx, sb.units).keys, log: [], over: false };
+  return { ...sb, seed, turn: 0, runtime: {}, queued: {}, preview: {}, contacts: contactPairs(ctx, sb.units).keys, log: [], over: false, initiative: {} };
+}
+
+/** Initiative d'un élément : réglage de la formation la plus proche, sinon du camp, sinon la doctrine (design). */
+export function initiativeOf(ctx: SimContext, st: Pick<GameRun, "initiative">, id: string): InitiativeLevel {
+  const anc = ctx.views.get(id)?.ancestors ?? [];
+  for (const a of [id, ...[...anc].reverse()]) { const l = st.initiative[a]; if (l) return l; }
+  const side = ctx.defsById.get(id)?.side ?? "";
+  return st.initiative[`side:${side}`] ?? ctx.doctrine?.[side]?.initiative ?? "limited";
 }
 
 /** Éléments concernés par une demande. */
@@ -130,13 +141,15 @@ function orderRecord(ctx: SimContext, st: SandboxState, q: QueuedOrder, id: stri
       return { ...base, kind: "defend", zone: plan.footprint[0] ?? req.zone, echelons: ech, assignments: Object.fromEntries(plan.assignments), facing: plan.facing, bands: plan.bands, ...(req.crossBarriers ? { crossBarriers: true } : {}) };
     }
     case "reserve": return { ...base, kind: "posture", posture: "reserve", localCounterattack: true };
-    case "halt": return { ...base, kind: "posture", posture: "holdFirm", localCounterattack: false };
+    case "halt": case "initiative": return { ...base, kind: "posture", posture: "holdFirm", localCounterattack: false };
   }
 }
 
 /** Donne un ordre : il part en transmission (pas d'effet avant son entrée en vigueur). */
 export function queueOrder(ctx: SimContext, st: GameRun, q: QueuedOrder): GameRun {
   const id = `o${st.nextOrder}`;
+  // Réglage d'initiative : immédiat, sans fiche d'ordre (il garde un numéro pour la correspondance avec les brouillons).
+  if (q.req.kind === "initiative") return { ...st, nextOrder: st.nextOrder + 1, initiative: { ...st.initiative, [q.req.target]: q.req.level } };
   const delay = orderDelay(ctx, st.units, q.req);
   const leaves = requestLeaves(ctx, q.req);
   const record = orderRecord(ctx, st, q, id);
@@ -200,7 +213,7 @@ function activate(ctx: SimContext, st: GameRun, id: string, events: GameEvent[],
   if (q.req.kind === "defend") {
     const ech = q.req.echelons ?? sideEchelons(ctx, q.side, "defend");
     const plan = planDefend(ctx, st.units, q.req.target, q.req.zone, id, ech, q.req.crossBarriers);
-    planned = plan.tasks;
+    planned = approachInColumn(ctx, st.units, q.req.target, plan.tasks, plan.footprint[0] ?? q.req.zone, id, q.req.loose);
     orders = orders.map((o) => (o.id === id && o.kind === "defend" ? { ...o, zone: plan.footprint[0] ?? o.zone, assignments: Object.fromEntries(plan.assignments), facing: plan.facing, bands: plan.bands } : o));
   } else if (q.req.kind !== "reserve" && q.req.kind !== "halt") {
     planned = planOrder(ctx, st, q.req, id);
@@ -315,7 +328,8 @@ export function resolveTurn(ctx: SimContext, start: GameRun, orders: readonly Qu
   for (let s = 0; s < clock.substeps; s++) {
     st = commandPhase(ctx, st, events);
     subStart.push(st.units);
-    st = stepSandbox(ctx, st, sub) as GameRun;
+    const cur = st;
+    st = stepSandbox(ctx, st, sub, { initiative: (uid) => initiativeOf(ctx, cur, uid), events }) as GameRun;
     subTrails.push(st.trails ?? {});
     // Ordres terminés : plus aucune tâche en cours.
     const busy = new Set(Object.values(st.tasks).map((t) => t.orderId));

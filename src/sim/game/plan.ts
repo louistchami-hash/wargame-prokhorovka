@@ -7,12 +7,13 @@
  * - Attaquer : premier échelon jusqu'au bout de l'axe, second échelon derrière sur le même axe, réserve en retrait.
  */
 import type { Echelons, Posture, UnitState, Vec2 } from "../../schema";
-import { bearingDeg, dist, normalize, pointAlong, polylineLength, sub, type Polyline } from "../core/geom";
+import { bearingDeg, dist, normalize, pointAlong, polylineLength, projectOnPolyline, slice, sub, type Polyline } from "../core/geom";
 import { cellIndex, cellPos, contours } from "../systems/fields";
 import { rasterizePolygon } from "../systems/costGrid";
 import { findPath, segmentMinutes } from "../systems/pathfind";
 import { effectiveValue, holdsFront } from "../systems/front";
 import type { SimContext } from "./context";
+import { blockSlots, COHESION_TOL_M, memberPath, offsetRoute, slotPoint, smoothRoute, SPACING, tangentAt, type FormationSync } from "./formation";
 
 export interface TaskZone { ring: Polyline; width_km: number; depth_km: number; area_km2: number }
 
@@ -31,7 +32,19 @@ export interface Task {
   eta_min: number;
   /** Attente avant de partir (minutes) : place dans la colonne de marche. */
   wait_min?: number;
+  /** Mouvement en formation : place et synchronisation (cohésion). Absent : l'élément avance librement. */
+  form?: FormationSync;
+  /** Distance déjà parcourue sur le chemin (m). */
+  walked?: number;
+  /** Décisions d'initiative refusées par le joueur pour cette tâche. */
+  veto?: string[];
+  /** Tâche issue d'une décision d'initiative (pas de nouvelle décision à l'arrivée). */
+  noInit?: boolean;
+  /** Blocage par l'ennemi déjà signalé au journal. */
+  blockedNoted?: boolean;
 }
+
+export { COHESION_TOL_M };
 
 /** Parts des échelons quand le scénario n'en donne pas (design). */
 export const DEFAULT_ECHELONS: Echelons = { first: 2 / 3, second: 0, reserve: 1 / 3 };
@@ -116,33 +129,62 @@ export const COLUMN_GAP_M = 400;
  * suit l'itinéraire le plus rapide (routes), les éléments la rejoignent l'un après l'autre, espacés, puis gagnent leur
  * place autour de la destination (places relatives resserrées).
  */
-export function planMove(ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, dest: Vec2, orderId: string): Map<string, Task> {
+export function planMove(ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, dest: Vec2, orderId: string, loose = false): Map<string, Task> {
   const v = ctx.views.get(target);
   const out = new Map<string, Task>();
   if (!v) return out;
   const center = unitPos(ctx, units, target) ?? v.pos;
   const facing = bearingDeg(center, dest);
-  const leaves = v.leaves.filter((id) => units[id]?.pos);
+  const leaves = v.leaves.filter((id) => units[id]?.pos).sort();
   if (v.isLeaf || leaves.length === 1) {
     const t = moveTask(ctx, units, leaves[0]!, dest, orderId, { facing });
     if (t) out.set(leaves[0]!, t);
     return out;
   }
+  // Formation : itinéraire commun (celui du QG, lissé), colonne de marche, puis déploiement en bloc autour de la destination.
   const lead = leaves.find((l) => ctx.defsById.get(l)!.hqOf === target) ?? leaves[0]!;
   const leadGrid = ctx.grid(ctx.mobilityOf(lead, units[lead]!));
-  const route = findPath(leadGrid, center, dest)?.path ?? null;
-  // Ordre de marche : les plus proches de la tête d'abord (QG en tête de la seconde moitié).
-  const order = [...leaves].sort((a, b) => (dist(units[a]!.pos!, center) - dist(units[b]!.pos!, center)) || (a < b ? -1 : 1));
+  const raw = findPath(leadGrid, center, dest)?.path ?? findPath(ctx.grid("foot"), center, dest)?.path ?? [center, dest];
+  const route = smoothRoute(raw);
+  const L = polylineLength(route);
+  const heading = tangentAt(route, L);
+  const arc = new Map(leaves.map((id) => [id, projectOnPolyline(units[id]!.pos!, route).along] as const));
+  // Ordre de marche : les plus avancés sur l'itinéraire en tête.
+  const order = [...leaves].sort((a, b) => (arc.get(b)! - arc.get(a)!) || (a < b ? -1 : 1));
+  const slots = blockSlots(order.length, 3, SPACING.deploy);
+  const fac = bearingDeg({ x: 0, y: 0 }, heading);
+  // Plus de 10 éléments : deux colonnes parallèles (moitié moins longues).
+  const two = order.length > 10;
   order.forEach((id, k) => {
-    const p = units[id]!.pos!;
-    const slot = { x: dest.x + (p.x - center.x) * 0.6, y: dest.y + (p.y - center.y) * 0.6 };
-    // Attente : temps pour que les éléments précédents s'engagent (vitesse sur route de la classe).
-    const rate = ctx.scenario.scale.marchRate_kmh.rates[ctx.mobilityOf(id, units[id]!)]?.road ?? 4;
-    const wait = route ? Math.round((k * COLUMN_GAP_M) / ((rate * 1000) / 60)) : 0;
-    const t = moveTask(ctx, units, id, slot, orderId, { facing, ...(route ? { follow: route, wait } : {}) });
+    const final = slotPoint(route, L + slots[k]!.v, slots[k]!.u);
+    const u = two ? (k % 2 === 0 ? -SPACING.twin : SPACING.twin) : 0;
+    const t = formationTask(ctx, units, id, offsetRoute(route, u), final, orderId, { facing: fac, key: `${orderId}:${target}`, v: -(two ? Math.floor(k / 2) : k) * SPACING.column, loose });
     if (t) out.set(id, t);
   });
   return out;
+}
+
+/** Posture à l'arrivée d'un mouvement ordonné : un élément de combat en marche ou en réserve se met en défense. */
+function arrivalPosture(ctx: SimContext, s: UnitState, id: string): Posture {
+  return s.posture === "march" || (s.posture === "reserve" && holdsFront(ctx.defsById.get(id)!)) ? "defend" : s.posture;
+}
+
+/** Tâche d'un élément dans une formation : itinéraire décalé, place finale, synchronisation. */
+export function formationTask(
+  ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string, route: Polyline, final: Vec2, orderId: string,
+  o: { facing: number; key: string; v: number; loose?: boolean; kind?: Task["kind"]; posture?: Posture; zone?: TaskZone },
+): Task | null {
+  const s = units[id];
+  if (!s?.pos) return null;
+  const mp = memberPath(ctx, units, id, route, final);
+  if (!mp) return moveTask(ctx, units, id, final, orderId, { facing: o.facing, ...(o.kind ? { kind: o.kind } : {}), ...(o.posture ? { posture: o.posture } : {}), ...(o.zone ? { zone: o.zone } : {}) });
+  return {
+    orderId, kind: o.kind ?? "move", dest: mp.path.length ? mp.path[mp.path.length - 1]! : final, path: mp.path, facing: o.facing,
+    posture: o.posture ?? arrivalPosture(ctx, s, id),
+    eta_min: mp.minutes / Math.max(0.2, speedFactor(ctx, units, id, 0)),
+    ...(o.zone ? { zone: o.zone } : {}),
+    ...(o.loose ? {} : { form: { key: o.key, v: o.v, base: mp.base, join: mp.join } }),
+  };
 }
 
 /** Nuit (design) : de 21:30 à 04:30, heure de Moscou ; la partie commence à 05:00. */
@@ -399,41 +441,105 @@ export function planDefend(
 
 export interface AttackPlan { tasks: Map<string, Task>; echelon: Map<string, 1 | 2 | 3> }
 
-/** Attaque le long d'un axe : premier échelon jusqu'au bout, second à 60 %, réserve à 25 % ; soutiens sur place. */
+/**
+ * Attaque le long d'un axe (demande du 2026-12-21) : la formation suit la flèche, chaque subordonné à sa place dans le
+ * dispositif. Les subordonnés directs (régiments, bataillons) les plus forts forment le premier échelon, en coin (le
+ * centre en pointe), côte à côte ; le second échelon suit à 1,3 km, la réserve à 2,6 km, QG et soutiens à 3,4 km (design).
+ * Dans un subordonné, ses bataillons sont côte à côte. Chacun suit la flèche décalée de sa place ; la progression est
+ * synchronisée (cohésion), sauf ordre contraire (`loose`).
+ */
 export function planAttack(
-  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, axis: Polyline, orderId: string, echelons: Echelons,
+  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, axis: Polyline, orderId: string, echelons: Echelons, loose = false,
 ): AttackPlan {
   const v = ctx.views.get(target);
   const out: AttackPlan = { tasks: new Map(), echelon: new Map() };
   if (!v || axis.length < 2) return out;
-  const L = polylineLength(axis);
-  const end = axis[axis.length - 1]!;
-  const tangentAt = (d: number): Vec2 => normalize(sub(pointAlong(axis, Math.min(L, d + 50)), pointAlong(axis, Math.max(0, d - 50))));
-  const fighters = v.leaves.filter((id) => units[id]?.pos && holdsFront(ctx.defsById.get(id)!));
-  const order = [...fighters].sort((a, b) => (dist(units[a]!.pos!, end) - dist(units[b]!.pos!, end)) || byId(a, b));
-  const [n1, n2] = v.isLeaf ? [1, 0] : echelonCounts(order.length, echelons);
-  const groups = [order.slice(0, n1), order.slice(n1, n1 + n2), order.slice(n1 + n2)];
-  const stops = [1, 0.6, 0.25];
-  groups.forEach((list, k) => {
-    const d = L * stops[k]!;
-    const t = tangentAt(d);
-    const nrm = { x: -t.y, y: t.x };
-    const base = pointAlong(axis, d);
-    const facing = bearingDeg({ x: 0, y: 0 }, t);
-    list.forEach((id, n) => {
-      const off = (n - (list.length - 1) / 2) * 500; // design : 500 m entre éléments
-      const dest = { x: base.x + nrm.x * off, y: base.y + nrm.y * off };
-      // Points de passage : les sommets intermédiaires de l'axe avant la destination, décalés de la même façon.
-      let acc = 0;
-      const via: Vec2[] = [];
-      for (let i = 1; i < axis.length - 1; i++) {
-        acc += dist(axis[i - 1]!, axis[i]!);
-        if (acc < d - 1) via.push({ x: axis[i]!.x + nrm.x * off, y: axis[i]!.y + nrm.y * off });
-      }
-      const posture: Posture = k === 0 ? "attack" : k === 1 ? "advance" : "reserve";
-      const task = moveTask(ctx, units, id, dest, orderId, { kind: k === 2 ? "reserve" : "attack", facing, posture, via });
-      if (task) { out.tasks.set(id, task); out.echelon.set(id, (k + 1) as 1 | 2 | 3); }
+  const route = smoothRoute(axis);
+  const L = polylineLength(route);
+  const facing = bearingDeg({ x: 0, y: 0 }, tangentAt(route, L));
+  const key = `${orderId}:${target}`;
+  const place = (id: string, u: number, vv: number, ech: 1 | 2 | 3): void => {
+    const sLen = Math.max(0, L + vv);
+    const mine = sLen > 0 ? slice(offsetRoute(route, u), 0, sLen) : [slotPoint(route, 0, u)];
+    const final = slotPoint(route, L + vv, u);
+    const posture: Posture = ech === 1 ? "attack" : ech === 2 ? "advance" : holdsFront(ctx.defsById.get(id)!) ? "reserve" : arrivalPosture(ctx, units[id]!, id);
+    const t = formationTask(ctx, units, id, mine.length > 1 ? mine : [final, final], final, orderId, { facing, key, v: vv, loose, kind: ech === 3 ? "reserve" : "attack", posture });
+    if (t) { out.tasks.set(id, t); out.echelon.set(id, ech); }
+  };
+  if (v.isLeaf) { if (units[target]?.pos) place(target, 0, 0, 1); return out; }
+  // Subordonnés directs présents, avec leurs éléments de combat et leur valeur.
+  const groups = v.children
+    .map((c) => ({ id: c, leaves: (ctx.views.get(c)?.leaves ?? []).filter((l) => units[l]?.pos).sort() }))
+    .filter((g) => g.leaves.length > 0)
+    .map((g) => {
+      const fighters = g.leaves.filter((l) => holdsFront(ctx.defsById.get(l)!));
+      return { ...g, fighters, rest: g.leaves.filter((l) => !fighters.includes(l)), value: fighters.reduce((s2, l) => s2 + effectiveValue(units[l]!, ctx.catalog), 0) };
     });
+  const combat = groups.filter((g) => g.fighters.length > 0).sort((a, b) => (b.value - a.value) || byId(a.id, b.id));
+  const support = groups.filter((g) => g.fighters.length === 0).flatMap((g) => g.leaves);
+  const [n1, n2] = echelonCounts(combat.length, echelons);
+  const ranks = [combat.slice(0, n1), combat.slice(n1, n1 + n2), combat.slice(n1 + n2)];
+  const rearOf: string[] = [...support];
+  ranks.forEach((rank, k) => {
+    if (!rank.length) return;
+    // Places côte à côte, centrées sur l'axe ; le subordonné le plus fort au centre.
+    const centered = [...rank].sort((a, b) => (b.value - a.value) || byId(a.id, b.id));
+    const ordered: typeof rank = [];
+    centered.forEach((g, i) => (i % 2 === 0 ? ordered.push(g) : ordered.unshift(g)));
+    const widths = ordered.map((g) => g.fighters.length * SPACING.line);
+    const total = widths.reduce((s2, w) => s2 + w, 0);
+    let x = -total / 2;
+    const vRank = k === 0 ? 0 : k === 1 ? -SPACING.echelon2 : -SPACING.reserve;
+    ordered.forEach((g, gi) => {
+      const fs = [...g.fighters].sort((a, b) => projU(a) - projU(b) || byId(a, b));
+      fs.forEach((id, i) => {
+        const u = x + (i + 0.5) * SPACING.line;
+        // Coin : le centre en pointe, les ailes en retrait.
+        const vv = vRank - (k === 0 ? Math.abs(u) * 0.3 : 0);
+        place(id, u, vv, (k + 1) as 1 | 2 | 3);
+      });
+      x += widths[gi]!;
+      rearOf.push(...g.rest);
+    });
+  });
+  // QG et soutiens en queue, étalés en largeur.
+  const rearSlots = blockSlots(rearOf.length, 4, SPACING.deploy);
+  [...rearOf].sort(byId).forEach((id, i) => place(id, rearSlots[i]!.u, -SPACING.rear + rearSlots[i]!.v, 3));
+  return out;
+
+  /** Position latérale actuelle d'un élément par rapport à l'axe (pour garder les places gauche / droite). */
+  function projU(id: string): number {
+    const p = units[id]!.pos!;
+    const t = tangentAt(route, 0);
+    return (p.x - route[0]!.x) * t.y - (p.y - route[0]!.y) * t.x;
+  }
+}
+
+/**
+ * Approche d'une zone en formation : colonne sur un itinéraire commun jusqu'à l'entrée de la zone, puis chacun gagne sa
+ * place. Si la formation est déjà à moins de 1,5 km de la zone, chacun y va directement.
+ */
+export function approachInColumn(
+  ctx: SimContext, units: Readonly<Record<string, UnitState>>, target: string, tasks: Map<string, Task>, zone: Polyline, orderId: string, loose = false,
+): Map<string, Task> {
+  const v = ctx.views.get(target);
+  const center = unitPos(ctx, units, target);
+  if (!v || v.isLeaf || !center || tasks.size < 2 || zone.length < 3) return tasks;
+  const edge = projectOnPolyline(center, [...zone, zone[0]!]).point;
+  if (dist(center, edge) < 1500) return tasks;
+  const ids = [...tasks.keys()].sort();
+  const lead = ids.find((l) => ctx.defsById.get(l)!.hqOf === target) ?? ids[0]!;
+  const raw = findPath(ctx.grid(ctx.mobilityOf(lead, units[lead]!)), center, edge)?.path ?? [center, edge];
+  const route = smoothRoute(raw);
+  const arc = new Map(ids.map((id) => [id, projectOnPolyline(units[id]!.pos!, route).along] as const));
+  const order = [...ids].sort((a, b) => (arc.get(b)! - arc.get(a)!) || (a < b ? -1 : 1));
+  const out = new Map<string, Task>();
+  const two = order.length > 10;
+  order.forEach((id, k) => {
+    const t0 = tasks.get(id)!;
+    const u = two ? (k % 2 === 0 ? -SPACING.twin : SPACING.twin) : 0;
+    const t = formationTask(ctx, units, id, offsetRoute(route, u), t0.dest, orderId, { facing: t0.facing, key: `${orderId}:${target}`, v: -(two ? Math.floor(k / 2) : k) * SPACING.column, loose, kind: t0.kind, posture: t0.posture, ...(t0.zone ? { zone: t0.zone } : {}) });
+    out.set(id, t ?? t0);
   });
   return out;
 }

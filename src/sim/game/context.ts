@@ -2,9 +2,9 @@
  * Contexte de simulation : données fixes de la partie (hiérarchie, catalogue, échelle, terrain) et grilles de coût
  * construites à la demande, une par classe de mobilité. Pur et déterministe.
  */
-import type { Echelons, EquipmentType, MobilityClass, ScenarioFile, TerrainData, UnitDef, UnitState } from "../../schema";
+import type { Echelons, EquipmentType, MobilityClass, ScenarioFile, TerrainData, UnitDef, UnitState, Vec2 } from "../../schema";
 import type { UnitView } from "../scenario/unitViews";
-import { buildCostGrid, type CostGrid } from "../systems/costGrid";
+import { buildCostGrid, coverGrid, type CostGrid } from "../systems/costGrid";
 import { barrierMask, makeGrid, type Grid } from "../systems/fields";
 import { unitMobility } from "../systems/mobility";
 
@@ -21,19 +21,22 @@ export interface SimContext {
   zoneGrid: Grid;
   zoneBarriers: Uint8Array;
   /** Doctrine des camps (parts des échelons, design). */
-  doctrine?: Readonly<Record<string, { defend: Echelons; attack: Echelons }>>;
+  doctrine?: Readonly<Record<string, { defend: Echelons; attack: Echelons; initiative?: "none" | "limited" | "broad"; initiativeRadius_m?: number }>>;
+  /** Dissimulation du terrain (0..1) en un point (grille de 50 m, zones de terrain). */
+  concealment(p: Vec2): number;
 }
 
 /** Pas de la grille des zones (design). */
 export const ZONE_CELL_M = 100;
 
-export function createContext(input: Omit<SimContext, "grid" | "mobilityOf" | "zoneGrid" | "zoneBarriers" | "doctrine">): SimContext {
+export function createContext(input: Omit<SimContext, "grid" | "mobilityOf" | "zoneGrid" | "zoneBarriers" | "doctrine" | "concealment">): SimContext {
   const zoneGrid = makeGrid(input.terrain.bounds, ZONE_CELL_M);
   const zoneBarriers = barrierMask(zoneGrid, input.terrain);
   const grids = new Map<MobilityClass, CostGrid>();
   const rates = input.scenario.scale.marchRate_kmh.rates;
   const cell = input.scenario.scale.gridCell_m;
-  const doctrine: Record<string, { defend: Echelons; attack: Echelons }> = {};
+  const doctrine: Record<string, { defend: Echelons; attack: Echelons; initiative?: "none" | "limited" | "broad"; initiativeRadius_m?: number }> = {};
+  let cover: { g: ReturnType<typeof coverGrid>; } | null = null;
   for (const [side, cfg] of Object.entries(input.scenario.sides ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))) if (cfg.doctrine) doctrine[side] = cfg.doctrine;
   return {
     ...input,
@@ -47,6 +50,13 @@ export function createContext(input: Omit<SimContext, "grid" | "mobilityOf" | "z
         grids.set(m, g);
       }
       return g;
+    },
+    concealment(p) {
+      cover ??= { g: coverGrid(input.terrain, cell) };
+      const g = cover.g;
+      const c = Math.floor((p.x - g.minX) / g.cell), r = Math.floor((p.y - g.minY) / g.cell);
+      if (c < 0 || r < 0 || c >= g.cols || r >= g.rows) return 0;
+      return g.data[r * g.cols + c]!;
     },
     mobilityOf(id, s) {
       return unitMobility(input.defsById.get(id)!, s, input.catalog);

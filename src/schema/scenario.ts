@@ -158,7 +158,12 @@ export const SideConfig = z.strictObject({
   /** Fichier du plan d'IA (ai-plan.de.json, ai-plan.su.json). */
   aiPlan: z.string(),
   /** Doctrine (design) : parts des échelons par défaut en défense et en attaque. */
-  doctrine: z.strictObject({ defend: Echelons, attack: Echelons, prov: Provenance }).optional(),
+  doctrine: z.strictObject({
+    defend: Echelons, attack: Echelons,
+    /** Initiative des unités par défaut (demande du 2026-12-21) : aucune, limitée ou large ; rayon des réactions larges (m). */
+    initiative: z.enum(["none", "limited", "broad"]).optional(), initiativeRadius_m: z.number().positive().optional(),
+    prov: Provenance,
+  }).optional(),
   /** État moral et physique de départ (0..100), par défaut pour le camp puis par division. */
   conditionDefault: z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance }).optional(),
   conditionByDivision: z.record(UnitId, z.strictObject({ morale: z.number().min(0).max(100), fatigue: z.number().min(0).max(100), experience: z.number().min(0).max(100), cohesion: z.number().min(0).max(100), prov: Provenance })).optional(),

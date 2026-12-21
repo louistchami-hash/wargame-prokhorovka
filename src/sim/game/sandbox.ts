@@ -4,12 +4,13 @@
  * Ordres : déplacer, défendre une zone, attaquer le long d'un axe, mettre en réserve (C §7 révisé le 2026-12-16).
  * Pur et déterministe : chaque fonction renvoie un nouvel état, itérations triées par identifiant.
  */
-import type { Echelons, Order, Posture, UnitState, Vec2 } from "../../schema";
+import type { Echelons, GameEvent, Order, Posture, UnitState, Vec2 } from "../../schema";
 import { bearingDeg, dist } from "../core/geom";
 import { updateCommandLinks } from "../systems/command";
 import { cellOf, type CostGrid } from "../systems/costGrid";
 import type { SimContext } from "./context";
-import { DEFAULT_ECHELONS, planAttack, planDefend, planLine, planMove, speedFactor, type Task } from "./plan";
+import { STRAGGLER_M } from "./formation";
+import { approachInColumn, COHESION_TOL_M, DEFAULT_ECHELONS, planAttack, planDefend, planLine, planMove, speedFactor, type Task } from "./plan";
 
 /** Positions minute par minute pendant le dernier pas (animation continue des pions). */
 export type Trails = Record<string, Vec2[]>;
@@ -32,14 +33,23 @@ export function createSandbox(ctx: SimContext, units: Readonly<Record<string, Un
   return { minute: 0, units: u, tasks: {}, orders: [], nextOrder: 1 };
 }
 
-export type OrderRequest =
-  | { kind: "move"; target: string; dest: Vec2 }
+/**
+ * Demande d'ordre. `loose` : sans cohésion (chacun à sa vitesse) ; `veto` : décisions d'initiative refusées (annulation
+ * d'une décision depuis le journal).
+ */
+export type OrderRequest = ({
+  kind: "move"; target: string; dest: Vec2 }
   | { kind: "line"; target: string; targets: string[]; line: Vec2[] }
   | { kind: "defend"; target: string; zone: Vec2[]; crossBarriers?: boolean; echelons?: Echelons }
   | { kind: "attack"; target: string; axis: Vec2[]; echelons?: Echelons }
   | { kind: "reserve"; target: string }
   /** Halte : les éléments s'arrêtent sur place et tiennent (jalon 4). */
-  | { kind: "halt"; target: string };
+  | { kind: "halt"; target: string }
+  /** Initiative des subordonnés d'une formation, ou d'un camp entier (`side:DE`) : réglage sans délai. */
+  | { kind: "initiative"; target: string; level: InitiativeLevel; radius_m?: number }) & { loose?: boolean; veto?: string[] };
+
+/** Initiative des unités (demande du 2026-12-21) : aucune (exécution stricte), limitée, large. */
+export type InitiativeLevel = "none" | "limited" | "broad";
 
 /** Parts des échelons du camp (doctrine du scénario, design), sinon valeurs par défaut. */
 export function sideEchelons(ctx: SimContext, side: string, kind: "defend" | "attack"): Echelons {
@@ -50,12 +60,21 @@ export function sideEchelons(ctx: SimContext, side: string, kind: "defend" | "at
 export function planOrder(ctx: SimContext, st: SandboxState, req: OrderRequest, orderId: string): Map<string, Task> {
   const side = ctx.defsById.get(req.target)!.side;
   switch (req.kind) {
-    case "move": return planMove(ctx, st.units, req.target, req.dest, orderId);
-    case "defend": return planDefend(ctx, st.units, req.target, req.zone, orderId, req.echelons ?? sideEchelons(ctx, side, "defend"), req.crossBarriers).tasks;
-    case "attack": return planAttack(ctx, st.units, req.target, req.axis, orderId, req.echelons ?? sideEchelons(ctx, side, "attack")).tasks;
+    case "move": return withVeto(planMove(ctx, st.units, req.target, req.dest, orderId, req.loose), req.veto);
+    case "defend": {
+      const plan = planDefend(ctx, st.units, req.target, req.zone, orderId, req.echelons ?? sideEchelons(ctx, side, "defend"), req.crossBarriers);
+      return approachInColumn(ctx, st.units, req.target, plan.tasks, plan.footprint[0] ?? req.zone, orderId, req.loose);
+    }
+    case "attack": return planAttack(ctx, st.units, req.target, req.axis, orderId, req.echelons ?? sideEchelons(ctx, side, "attack"), req.loose).tasks;
     case "line": return planLine(ctx, st.units, req.targets, req.line, orderId);
-    case "reserve": case "halt": return new Map();
+    case "reserve": case "halt": case "initiative": return new Map();
   }
+}
+
+function withVeto(tasks: Map<string, Task>, veto?: string[]): Map<string, Task> {
+  if (!veto?.length) return tasks;
+  for (const [id, t] of tasks) tasks.set(id, { ...t, veto });
+  return tasks;
 }
 
 /** Aperçu des tâches d'un ordre, sans l'appliquer. */
@@ -135,66 +154,195 @@ function arrive(s: UnitState, t: Task): UnitState {
   return out;
 }
 
+/** Distance d'arrêt devant l'ennemi (m, design) : un élément n'avance jamais plus près ; le combat viendra au jalon 5. */
+export const STOP_RANGE_M = 500;
+
+/** Options du pas de mouvement (tour simultané) : initiative des éléments et journal des décisions. */
+export interface StepOptions {
+  initiative(id: string): InitiativeLevel;
+  /** Décisions d'initiative et blocages (ajoutés au journal). */
+  events: GameEvent[];
+}
+
+/** Directions de recherche d'une place (12 directions, sans trigonométrie : cosinus et sinus exacts tabulés). */
+const DIRS: readonly Vec2[] = [
+  { x: 1, y: 0 }, { x: 0.8660254037844387, y: 0.5 }, { x: 0.5, y: 0.8660254037844387 }, { x: 0, y: 1 },
+  { x: -0.5, y: 0.8660254037844387 }, { x: -0.8660254037844387, y: 0.5 }, { x: -1, y: 0 }, { x: -0.8660254037844387, y: -0.5 },
+  { x: -0.5, y: -0.8660254037844387 }, { x: 0, y: -1 }, { x: 0.5, y: -0.8660254037844387 }, { x: 0.8660254037844387, y: -0.5 },
+];
+
+/** Rayon d'empilement (m, design) : deux éléments amis plus proches sont « empilés ». */
+export const STACK_M = 220;
+
+function nearest(pts: readonly Vec2[], p: Vec2): { d: number; q: Vec2 | null } {
+  let d = Infinity;
+  let q: Vec2 | null = null;
+  for (const o of pts) { const dd = dist(o, p); if (dd < d) { d = dd; q = o; } }
+  return { d, q };
+}
+
 /** Avance le temps de `minutes` minutes (pas d'une minute). */
-export function stepSandbox(ctx: SimContext, st: SandboxState, minutes: number): SandboxState {
+export function stepSandbox(ctx: SimContext, st: SandboxState, minutes: number, opts?: StepOptions): SandboxState {
   const units: Record<string, UnitState> = { ...st.units };
   const tasks: Record<string, Task> = { ...st.tasks };
-  const ids = Object.keys(tasks).sort();
-  // Classe de mobilité figée pendant le pas (le matériel ne change pas sans combat).
-  const mob = new Map(ids.map((id) => {
-    const m = ctx.mobilityOf(id, units[id]!);
-    return [id, { g: ctx.grid(m), fallback: ctx.scenario.scale.marchRate_kmh.rates[m]?.offroad ?? 3 }] as const;
-  }));
+  const ids0 = Object.keys(tasks).sort();
+  const mob = new Map<string, { g: CostGrid; fallback: number }>();
+  const mobOf = (id: string): { g: CostGrid; fallback: number } => {
+    let m = mob.get(id);
+    if (!m) {
+      const c = ctx.mobilityOf(id, units[id]!);
+      m = { g: ctx.grid(c), fallback: ctx.scenario.scale.marchRate_kmh.rates[c]?.offroad ?? 3 };
+      mob.set(id, m);
+    }
+    return m;
+  };
+  const sideOf = (id: string): string => ctx.defsById.get(id)?.side ?? "";
+  const name = (id: string): string => ctx.defsById.get(id)?.shortName ?? id;
   const trails: Trails = {};
-  for (const id of ids) trails[id] = [{ ...units[id]!.pos! }];
+  for (const id of ids0) trails[id] = [{ ...units[id]!.pos! }];
+  const all = Object.keys(units).sort();
   for (let m = 0; m < minutes; m++) {
-    for (const id of ids) {
+    const minute = st.minute + m;
+    // Positions par camp au début de la minute (ennemis à ne pas traverser, amis à ne pas empiler).
+    const bySide = new Map<string, { id: string; p: Vec2 }[]>();
+    for (const id of all) { const p = units[id]!.pos; if (p) { const k = sideOf(id); if (!bySide.has(k)) bySide.set(k, []); bySide.get(k)!.push({ id, p }); } }
+    const enemiesOf = (id: string): Vec2[] => [...bySide.entries()].filter(([k]) => k !== sideOf(id)).flatMap(([, l]) => l.map((x) => x.p));
+    const friendsOf = (id: string): Vec2[] => (bySide.get(sideOf(id)) ?? []).filter((x) => x.id !== id).map((x) => units[x.id]!.pos!);
+    // Cohésion : progression (place comprise) du plus en retard du gros de chaque formation ; un retardataire de plus de
+    // STRAGGLER_M derrière la médiane rattrape sans être attendu.
+    const prog = new Map<string, number[]>();
+    for (const id of Object.keys(tasks).sort()) {
+      const t = tasks[id]!;
+      if (!t.form) continue;
+      const k = ((t.walked ?? 0) - t.form.base) - t.form.v;
+      if (!prog.has(t.form.key)) prog.set(t.form.key, []);
+      prog.get(t.form.key)!.push(k);
+    }
+    const slowest = new Map<string, number>();
+    for (const [key, ks] of prog) {
+      const sorted = [...ks].sort((x, y) => x - y);
+      const median = sorted[Math.floor(sorted.length / 2)]!;
+      slowest.set(key, sorted.find((k) => k >= median - STRAGGLER_M)!);
+    }
+    for (const id of Object.keys(tasks).sort()) {
       const t = tasks[id];
-      if (!t) { trails[id]!.push({ ...units[id]!.pos! }); continue; }
+      if (!t) continue;
+      if (!trails[id]) trails[id] = Array.from({ length: m + 1 }, () => ({ ...units[id]!.pos! }));
       let s = units[id]!;
       if (t.wait_min && t.wait_min > 0) {
         tasks[id] = { ...t, wait_min: t.wait_min - 1 };
         trails[id]!.push({ ...s.pos! });
         continue;
       }
+      // Les plus rapides attendent les plus lents (sauf ordre contraire : pas de `form`).
+      const sl = t.form ? slowest.get(t.form.key) : undefined;
+      if (t.form && sl !== undefined && ((t.walked ?? 0) - t.form.base) - t.form.v > sl + COHESION_TOL_M) {
+        trails[id]!.push({ ...s.pos! });
+        continue;
+      }
       let pos = { ...s.pos! };
       const path = t.path.map((p) => ({ ...p }));
-      // Vitesse selon l'état, la nuit et le contact (design).
-      const factor = speedFactor(ctx, units, id, st.minute + m);
-      let budget = factor; // minute « à pleine vitesse »
+      const factor = speedFactor(ctx, units, id, minute);
+      let budget = factor;
       let heading = s.facing ?? 0;
+      let walked = t.walked ?? 0;
+      const enemies = enemiesOf(id);
+      let blocked: { d: number; q: Vec2 } | null = null;
+      const { g, fallback } = mobOf(id);
       while (budget > 1e-9 && path.length > 0) {
         const target = path[0]!;
         const d = dist(pos, target);
         if (d < 1e-6) { path.shift(); continue; }
-        const v = speedAt(mob.get(id)!.g, mob.get(id)!.fallback, pos);
-        // On avance au plus d'une demi-cellule à la fois : la vitesse suit le terrain traversé.
+        const v = speedAt(g, fallback, pos);
         const stepLen = Math.min(d, ctx.scenario.scale.gridCell_m / 2);
         const need = stepLen / v;
+        const k = need <= budget ? stepLen / d : (stepLen * (budget / need)) / d;
+        const next = { x: pos.x + (target.x - pos.x) * k, y: pos.y + (target.y - pos.y) * k };
+        // Jamais à travers l'ennemi : pas de pas qui rapproche à moins de la distance d'arrêt.
+        const e1 = nearest(enemies, next);
+        if (e1.q && e1.d < STOP_RANGE_M && e1.d < nearest(enemies, pos).d) { blocked = { d: e1.d, q: e1.q }; break; }
         heading = bearingDeg(pos, target);
-        if (need <= budget) {
-          const k = stepLen / d;
-          pos = { x: pos.x + (target.x - pos.x) * k, y: pos.y + (target.y - pos.y) * k };
-          budget -= need;
-          if (stepLen === d) path.shift();
-        } else {
-          const k = (stepLen * (budget / need)) / d;
-          pos = { x: pos.x + (target.x - pos.x) * k, y: pos.y + (target.y - pos.y) * k };
-          budget = 0;
+        walked += dist(pos, next);
+        pos = next;
+        if (need <= budget) { budget -= need; if (stepLen === d) path.shift(); } else budget = 0;
+      }
+      const level = opts?.initiative(id) ?? "none";
+      if (blocked && opts) {
+        if (level !== "none" && !t.veto?.includes("deploy")) {
+          // Initiative : s'arrêter et se déployer face à l'ennemi (en se décalant si un ami est déjà là).
+          s = { ...s, pos, posture: "defend", facing: bearingDeg(pos, blocked.q) };
+          delete s.path;
+          delete s.zone;
+          delete tasks[id];
+          units[id] = s;
+          trails[id]!.push({ ...pos });
+          opts.events.push({ minute: minute + 1, side: sideOf(id) as "DE" | "SU", kind: "initiative", units: [id], pos, text: `${name(id)} s'arrête et se déploie : contact ennemi à ${Math.round(blocked.d)} m.`, data: { decision: "deploy", unit: id, orderId: t.orderId, dest: t.dest } });
+          const nd = arrivalDecision(ctx, id, s, { ...t, veto: [...(t.veto ?? []), "cover"] }, friendsOf(id), enemies);
+          if (nd) {
+            const nt = moveTaskTo(ctx, units, id, nd.to, { ...t, posture: "defend", facing: s.facing ?? 0 });
+            if (nt) { tasks[id] = nt; opts.events.push({ minute: minute + 1, side: sideOf(id) as "DE" | "SU", kind: "initiative", units: [id], pos, text: `${name(id)} ${nd.text}`, data: { decision: nd.decision, unit: id, orderId: t.orderId, dest: { ...pos } } }); }
+          }
+          continue;
         }
+        if (!t.blockedNoted) opts.events.push({ minute: minute + 1, side: sideOf(id) as "DE" | "SU", kind: "blocked", units: [id], pos, text: `${name(id)} bloqué par l'ennemi à ${Math.round(blocked.d)} m (exécution stricte : il attend).` });
       }
       if (path.length === 0) {
         s = arrive({ ...s, pos }, t);
         delete tasks[id];
+        // Initiative à l'arrivée : éviter l'empilement, puis se mettre à couvert à proximité.
+        const nudge = opts && level !== "none" && !t.noInit ? arrivalDecision(ctx, id, s, t, friendsOf(id), enemies) : null;
+        if (nudge) {
+          const nt = moveTaskTo(ctx, units, id, nudge.to, t);
+          if (nt) {
+            tasks[id] = nt;
+            opts!.events.push({ minute: minute + 1, side: sideOf(id) as "DE" | "SU", kind: "initiative", units: [id], pos, text: `${name(id)} ${nudge.text}`, data: { decision: nudge.decision, unit: id, orderId: t.orderId, dest: { ...pos } } });
+          }
+        }
       } else {
         s = { ...s, pos, facing: heading, posture: "march", path };
         delete s.zone;
-        tasks[id] = { ...t, path };
+        tasks[id] = { ...t, path, walked, ...(blocked && !t.blockedNoted ? { blockedNoted: true } : {}) };
       }
       units[id] = s;
       trails[id]!.push({ ...pos });
     }
+    for (const id of Object.keys(trails)) while (trails[id]!.length < m + 2) trails[id]!.push({ ...units[id]!.pos! });
   }
   updateCommandLinks(units, ctx.defsById, ctx.scenario.scale.levels);
   return { ...st, minute: st.minute + minutes, units, tasks, trails };
+}
+
+/** Petite tâche de déplacement issue d'une décision d'initiative (même ordre, même posture et zone). */
+function moveTaskTo(ctx: SimContext, units: Readonly<Record<string, UnitState>>, id: string, to: Vec2, t: Task): Task | null {
+  const s = units[id];
+  if (!s?.pos) return null;
+  const g = ctx.grid(ctx.mobilityOf(id, s));
+  if (!Number.isFinite(g.minutes[cellOf(g, to)]!)) return null;
+  return { ...t, dest: to, path: [to], walked: 0, noInit: true, eta_min: 5 };
+}
+
+/**
+ * Décision d'initiative à l'arrivée (niveau limité ou large) : si un ami est à moins de `STACK_M`, se décaler vers la place
+ * libre la plus proche ; sinon, en terrain découvert, gagner un couvert (bois, village, ravin) à moins de 300 m.
+ */
+function arrivalDecision(ctx: SimContext, id: string, s: UnitState, t: Task, friends: readonly Vec2[], enemies: readonly Vec2[]): { to: Vec2; text: string; decision: string } | null {
+  const p = s.pos!;
+  const g = ctx.grid(ctx.mobilityOf(id, s));
+  const free = (q: Vec2): boolean => Number.isFinite(g.minutes[cellOf(g, q)]!) && nearest(friends, q).d >= STACK_M + 30 && nearest(enemies, q).d >= STOP_RANGE_M;
+  if (!t.veto?.includes("unstack") && nearest(friends, p).d < STACK_M) {
+    for (const r of [280, 420, 560, 700]) for (const d of DIRS) {
+      const q = { x: p.x + d.x * r, y: p.y + d.y * r };
+      if (free(q)) return { to: q, decision: "unstack", text: `se décale de ${r} m pour ne pas s'empiler.` };
+    }
+  }
+  if (!t.veto?.includes("cover") && ctx.concealment(p) < 0.4 && (s.posture === "defend" || s.posture === "reserve" || s.posture === "holdFirm")) {
+    let best: { q: Vec2; c: number; r: number } | null = null;
+    for (const r of [100, 200, 300]) for (const d of DIRS) {
+      const q = { x: p.x + d.x * r, y: p.y + d.y * r };
+      const c = ctx.concealment(q);
+      if (c >= 0.5 && free(q) && (!best || c > best.c + 1e-9)) best = { q, c, r };
+    }
+    if (best) return { to: best.q, decision: "cover", text: `se met à couvert à ${best.r} m.` };
+  }
+  return null;
 }

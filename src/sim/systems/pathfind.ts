@@ -174,7 +174,10 @@ export function findPath(g: CostGrid, from: Vec2, to: Vec2, maxExpanded = 400_00
   return { path: smoothPath(g, raw), minutes: gScore[t]!, expanded };
 }
 
-/** Raccourcis gloutons : on relie un point au plus lointain suivant dont la ligne droite ne coûte pas plus cher. */
+/**
+ * Raccourcis gloutons (chemin « à angle libre », sans escalier) : on relie un point au plus lointain suivant dont la ligne
+ * droite est franchissable et ne coûte pas plus de 6 % de plus que le chemin de la grille (design).
+ */
 export function smoothPath(g: CostGrid, pts: readonly Vec2[]): Vec2[] {
   if (pts.length <= 2) return [...pts];
   // Coût cumulé le long du chemin brut.
@@ -186,9 +189,9 @@ export function smoothPath(g: CostGrid, pts: readonly Vec2[]): Vec2[] {
     let best = i + 1;
     // Recherche du plus lointain raccourci acceptable (on s'arrête après quelques échecs consécutifs).
     let fails = 0;
-    for (let j = i + 2; j < pts.length && fails < 12; j++) {
+    for (let j = i + 2; j < pts.length && fails < 80; j++) {
       const direct = segmentMinutes(g, pts[i]!, pts[j]!);
-      if (direct <= (acc[j]! - acc[i]!) * 1.001 + 1e-9) { best = j; fails = 0; } else fails++;
+      if (direct <= (acc[j]! - acc[i]!) * 1.06 + 1e-9) { best = j; fails = 0; } else fails++;
     }
     out.push(pts[best]!);
     i = best;

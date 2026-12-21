@@ -20,6 +20,13 @@ const a = loadAssembled("prokhorovka-1943");
 const terrain = TerrainData.parse(JSON.parse(readFileSync(join(scenarioDir("prokhorovka-1943"), "baked", "terrain.json"), "utf8")));
 const views = buildUnitViews(a.defs, a.states);
 const ctx = createContext({ scenario: a.scenario, terrain, defsById: a.defsById, views, catalog: a.catalog });
+/** Direction (unitaire) qui s'éloigne du barycentre de l'ennemi. */
+function awayFromEnemy(p: { x: number; y: number }, side: string): { x: number; y: number } {
+  let x = 0, y = 0, n = 0;
+  for (const [id, u] of Object.entries(a.states)) if (u.pos && a.defsById.get(id)!.side !== side) { x += u.pos.x; y += u.pos.y; n++; }
+  const dx = p.x - x / n, dy = p.y - y / n, L = Math.hypot(dx, dy) || 1;
+  return { x: dx / L, y: dy / L };
+}
 const crossings = terrain.features.filter((f): f is Extract<typeof f, { kind: "crossing" }> => f.kind === "crossing" && f.lineId === "psel");
 
 describe("grille de coût et chemins", () => {
@@ -152,7 +159,9 @@ describe("ordres et bac à sable", () => {
     const id = "su.18tk.181.tb1";
     const p0 = st.units[id]!.pos!;
     expect(st.units[id]!.command.linkQuality).toBe(1);
-    st = issueOrder(ctx, st, { kind: "move", target: id, dest: { x: p0.x - 9000, y: p0.y - 6000 } });
+    // Vers l'arrière (à l'opposé de l'ennemi) : un élément ne traverse jamais l'ennemi.
+    const away = awayFromEnemy(p0, "SU");
+    st = issueOrder(ctx, st, { kind: "move", target: id, dest: { x: p0.x + away.x * 8000, y: p0.y + away.y * 8000 } });
     st = stepSandbox(ctx, st, 90);
     expect(st.units[id]!.command.linkQuality).toBeLessThan(1);
   });
@@ -186,8 +195,10 @@ describe("qualité des mouvements (jalon 3.5)", () => {
     let st = createSandbox(ctx, a.states);
     const c = views.get("su.18tk")!.pos;
     st = issueOrder(ctx, st, { kind: "move", target: "su.18tk", dest: { x: c.x - 3000, y: c.y - 2500 } });
-    const waits = Object.values(st.tasks).map((t) => t.wait_min ?? 0);
-    expect(Math.max(...waits)).toBeGreaterThan(0);
+    // Places échelonnées dans la colonne (cohésion) au lieu d'attentes fixes.
+    const vs = Object.values(st.tasks).map((t) => t.form?.v ?? 0);
+    expect(Math.min(...vs)).toBeLessThan(0);
+    expect(new Set(vs).size).toBe(vs.length);
     st = stepSandbox(ctx, st, 10);
     for (const tr of Object.values(st.trails!)) expect(tr.length).toBe(11);
   });
@@ -195,7 +206,8 @@ describe("qualité des mouvements (jalon 3.5)", () => {
   it("ligne de front : les éléments se répartissent le long du tracé", () => {
     let st = createSandbox(ctx, a.states);
     const c = views.get("su.29tk.32")!.pos;
-    const line = [{ x: c.x - 1500, y: c.y - 1500 }, { x: c.x + 1500, y: c.y - 2500 }];
+    // Tracé en arrière, côté soviétique (loin de l'ennemi).
+    const line = [{ x: c.x + 500, y: c.y + 2500 }, { x: c.x + 2500, y: c.y + 1000 }];
     st = issueOrder(ctx, st, { kind: "line", target: "su.29tk.32", targets: ["su.29tk.32"], line });
     st = stepSandbox(ctx, st, 180);
     const fighters = views.get("su.29tk.32")!.leaves.filter((l) => !a.defsById.get(l)!.isHQ && a.defsById.get(l)!.branch !== "artillery");

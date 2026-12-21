@@ -170,3 +170,20 @@ export function buildCostGrid(terrain: Pick<TerrainData, "bounds" | "types" | "d
   for (let i = 0; i < n; i++) if (minutes[i]! < minMinutes) minMinutes = minutes[i]!;
   return { mobility, ...g, minutes, minMinutes };
 }
+
+/** Dissimulation (0..1) par case : la plus forte des zones qui la couvrent (types de terrain, design). */
+export function coverGrid(terrain: Pick<TerrainData, "bounds" | "types" | "defaultArea" | "features">, cell: number): { cell: number; cols: number; rows: number; minX: number; minY: number; data: Float32Array } {
+  const b = terrain.bounds;
+  const cols = Math.ceil((b.maxX - b.minX) / cell);
+  const rows = Math.ceil((b.maxY - b.minY) / cell);
+  const g = { cell, cols, rows, minX: b.minX, minY: b.minY };
+  const areaType = new Map(terrain.types.areas.map((a) => [a.id, a] as const));
+  const data = new Float32Array(cols * rows).fill(areaType.get(terrain.defaultArea)?.concealment ?? 0);
+  for (const f of [...terrain.features].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0))) {
+    if (f.kind !== "area") continue;
+    const c = areaType.get((f as Area).type)?.concealment;
+    if (c === undefined) continue;
+    rasterizePolygon(g, (f as Area).geometry, (i) => { if (c > data[i]!) data[i] = c; });
+  }
+  return { ...g, data };
+}
