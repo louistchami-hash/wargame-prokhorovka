@@ -17,7 +17,13 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 4 — Tour simultané (🟦 terminé, en attente de validation)
+## Jalon 4 — Tour simultané (🟦 terminé ; reprise du mouvement en formation avant le jalon 5, en attente de validation)
+
+**Reprise (2026-12-21)** : mouvement en formation (itinéraire commun, dispositifs, cohésion, espacement, arrêt au contact)
+et initiative réglable (aucune / limitée / large). Tests `tests/sim/formation.test.ts` (attaque de la LSSAH, marche du 29e
+Corps blindé, défense de zone du 18e : jamais à moins de 500 m de l'ennemi, pas d'empilement à l'arrêt, chemins sans
+escalier, dispositif, initiative). Vidéos dans l'aperçu compilé : `docs/captures/formation/`.
+
 
 | Critère (B.3) | État | Vérification |
 |---|---|---|

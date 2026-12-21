@@ -5,10 +5,12 @@
  */
 import type { Condition } from "../../schema";
 import type { AbortRule } from "../../sim/game/turn";
-import { clockLabel, draftId, drafts, game, liveViews, removeDraft, setDraftOptions, turnInfo } from "../game";
+import { clockLabel, draftId, drafts, effectiveInitiative, game, liveViews, removeDraft, setDraftLoose, setDraftOptions, setInitiative, turnInfo } from "../game";
 import { showOrders } from "./TurnBar";
 
-const KIND: Record<string, string> = { move: "déplacement", line: "ligne de front", defend: "défense", attack: "attaque", reserve: "réserve", halt: "halte" };
+const KIND: Record<string, string> = { move: "déplacement", line: "ligne de front", defend: "défense", attack: "attaque", reserve: "réserve", halt: "halte", initiative: "initiative" };
+const INIT_FR: Record<string, string> = { none: "aucune", limited: "limitée", broad: "large" };
+const SIDE_FR: Record<string, string> = { DE: "allemands", SU: "soviétiques" };
 const STATUS: Record<string, string> = { inTransmission: "en transmission", waiting: "en attente", active: "en cours", done: "exécuté", aborted: "abandonné", superseded: "remplacé" };
 
 function encodeStart(c: Condition | undefined): string {
@@ -53,9 +55,30 @@ export function OrdersPanel() {
   return (
     <div class="panel side-panel orders-panel" aria-label="Ordres du tour">
       <h3>Ordres du tour <button type="button" class="up-close" onClick={() => (showOrders.value = false)} aria-label="Fermer">×</button></h3>
+      <div class="op-init" title="Initiative des unités : aucune (exécution stricte), limitée (s'arrêter et se déployer au contact, éviter l'empilement, se mettre à couvert), large (en plus, réactions locales au combat, jalon 5). Réglable aussi par formation dans le panneau d'unité.">
+        Initiative
+        {["DE", "SU"].map((side) => (
+          <label>{SIDE_FR[side]}
+            <select value={effectiveInitiative(`side:${side}`)} onChange={(e) => setInitiative(`side:${side}`, (e.target as HTMLSelectElement).value as "none" | "limited" | "broad")}>
+              <option value="none">aucune</option><option value="limited">limitée</option><option value="broad">large</option>
+            </select>
+          </label>
+        ))}
+      </div>
       {list.length === 0 && <div class="sp-empty">Aucun ordre ce tour. Glissez un pion, ou tracez au clic droit.</div>}
       {list.map((q, k) => {
         const id = draftId(k);
+        if (q.req.kind === "initiative") {
+          const tgt = q.req.target.startsWith("side:") ? `camp ${SIDE_FR[q.req.target.slice(5)]}` : nameOf(q.req.target);
+          return (
+            <div class="op-item" key={id}>
+              <div class="op-head"><span><b>{tgt}</b> · initiative {INIT_FR[q.req.level]}</span>
+                <button type="button" class="op-del" onClick={() => removeDraft(k)} title="Retirer ce réglage" aria-label="Retirer ce réglage">✕</button></div>
+              <div class="op-meta">réglage immédiat</div>
+            </div>
+          );
+        }
+        const formation = q.req.kind !== "line" && q.req.kind !== "reserve" && q.req.kind !== "halt" && !(views.get(q.req.target)?.isLeaf ?? true);
         const rt = g.runtime[id];
         const prior = [...list.slice(0, k).map((_, j) => draftId(j)), ...inFlight.map((r) => r.id)];
         return (
@@ -74,6 +97,11 @@ export function OrdersPanel() {
                 <option value="enemy:2000">quand l'ennemi est à moins de 2 km</option>
               </select>
             </label>
+            {formation && (
+              <label title="Cohésion : la formation avance ensemble, les plus rapides attendent les plus lents. Décochée : chacun à sa vitesse, sur sa place du dispositif.">
+                <input type="checkbox" checked={!q.req.loose} onChange={(e) => setDraftLoose(k, !(e.target as HTMLInputElement).checked)} /> Cohésion (les plus rapides attendent)
+              </label>
+            )}
             <label>Abandon
               <select value={encodeAbort(q.abort)} onChange={(e) => setDraftOptions(k, { abort: decodeAbort((e.target as HTMLSelectElement).value) })}>
                 <option value="">jamais</option>

@@ -14,7 +14,7 @@ import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
 import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
 import { createContext } from "./sim/game/context";
-import { advance, currentHash, displayTasks, drafts, endTurn, game, initGame, issue, lastReplay, liveViews, loadSave, makeSave, phase, simContext, unitStatus } from "./ui/game";
+import { advance, currentHash, effectiveInitiative, ownInitiative, setInitiative, displayTasks, drafts, endTurn, game, initGame, issue, lastReplay, liveViews, loadSave, makeSave, phase, simContext, unitStatus } from "./ui/game";
 import { closeReplay, playing, replayOpen, replayT, startReplay } from "./ui/replay";
 import { JournalPanel } from "./ui/panels/JournalPanel";
 import { OrdersPanel } from "./ui/panels/OrdersPanel";
@@ -106,6 +106,7 @@ async function main(): Promise<void> {
       const v = liveViews.value.get(id);
       if (v) view.camera.centerOn(v.pos.x, v.pos.y, v.def.level >= 4 ? 0.3 : v.def.level === 3 ? 0.2 : 0);
     },
+    initiative: { own: ownInitiative, effective: effectiveInitiative, set: (id, level) => setInitiative(id, level as "none" | "limited" | "broad" | null) },
   };
   const LivePanel = () => {
     const g = game.value;

@@ -17,7 +17,11 @@ import {
 export interface PanelActions {
   /** Centre la carte sur l'unité. */
   show(id: string): void;
+  /** Initiative de l'unité : réglage propre (null = celui du camp ou de la formation supérieure) et niveau effectif. */
+  initiative?: { own(id: string): string | null; effective(id: string): string; set(id: string, level: string | null): void };
 }
+
+const INIT_FR: Record<string, string> = { none: "aucune", limited: "limitée", broad: "large" };
 
 const frontValue = (s: NonNullable<PanelData["states"][string]>, data: PanelData): number => effectiveValue(s, data.catalog);
 
@@ -228,6 +232,17 @@ function SingleUnit({ id, data, actions, tasks }: { id: string; data: PanelData;
         <button type="button" onClick={() => actions.show(id)}>Centrer la carte</button>
         {!v.isLeaf && <button type="button" onClick={() => toggleOpened(id)}>{isOpen ? "Refermer sur la carte" : "Ouvrir sur la carte"}</button>}
       </div>
+      {actions.initiative && (
+        <label class="up-init" title="Initiative des subordonnés : aucune (exécution stricte), limitée (s'arrêter et se déployer au contact, éviter l'empilement, se mettre à couvert), large (en plus, réactions locales au combat, jalon 5)">
+          Initiative
+          <select value={actions.initiative.own(id) ?? ""} onChange={(e) => actions.initiative!.set(id, (e.target as HTMLSelectElement).value || null)}>
+            <option value="">héritée ({INIT_FR[actions.initiative.effective(id)]})</option>
+            <option value="none">aucune</option>
+            <option value="limited">limitée</option>
+            <option value="broad">large</option>
+          </select>
+        </label>
+      )}
 
       <Section title="Effectifs" aside={<Prov p={attr?.prov} data={data} />}>
         <div class="up-figs">

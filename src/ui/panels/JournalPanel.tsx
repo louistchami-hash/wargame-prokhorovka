@@ -4,7 +4,7 @@
  */
 import { signal } from "@preact/signals";
 import type { GameEvent, Vec2 } from "../../schema";
-import { clockLabel, game, lastReplay } from "../game";
+import { cancelDecision, cancelled, clockLabel, game, lastReplay, phase } from "../game";
 import { replayMinute, replayOpen, seekMinute } from "../replay";
 import { showJournal, showOrders } from "./TurnBar";
 
@@ -30,6 +30,11 @@ export function JournalPanel({ locate }: { locate: (p: Vec2) => void }) {
         <div key={i} class={`jn-item ${e.kind}${e.minute > now ? " future" : ""}`} onClick={() => { if (e.pos) locate(e.pos); if (r && e.minute >= r.from && e.minute <= r.to) seekMinute(e.minute); }}>
           <span class="jn-time">{clockLabel(e.minute)}</span>
           <span class="jn-text">{e.text}</span>
+          {e.kind === "initiative" && r && e.minute >= r.from && phase.value === "orders" && (() => {
+            const d = e.data as { unit: string; decision: string } | undefined;
+            const done = d && cancelled.value.has(`${e.minute}|${d.unit}|${d.decision}`);
+            return <button type="button" class="jn-undo" disabled={!!done} title="Annuler cette décision : l'élément reprend son ordre sans la reprendre" onClick={(ev) => { ev.stopPropagation(); cancelDecision(e); }}>{done ? "annulée" : "Annuler"}</button>;
+          })()}
         </div>
       ))}
     </div>

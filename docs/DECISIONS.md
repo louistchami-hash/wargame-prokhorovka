@@ -550,3 +550,48 @@ Unity of Command (interface épurée, état sur le pion). Proposition et maquett
 - Dans l'aperçu, le stockage local et le téléchargement peuvent être refusés par la visionneuse : l'export affiche aussi
   le texte à copier, et l'import accepte un texte collé.
 - Le navigateur ne valide pas la sauvegarde avec Zod (Zod n'est pas publié) : contrôle de forme, puis rejeu et empreintes.
+
+## Reprise du mouvement avant le jalon 5 (demande du 2026-12-21)
+
+Constat de l'utilisateur (ordre d'attaque à la LSSAH) : chemins en escalier, bataillons qui partent chacun de leur côté et
+se croisent, empilements, traversée des unités ennemies, flèche d'attaque non suivie.
+
+### Chemins
+- Lissage « à angle libre » : un raccourci en ligne droite est accepté s'il est franchissable et coûte au plus 6 % de plus
+  que le chemin de la grille (au lieu de 0,1 %), avec une recherche plus longue. Les itinéraires de formation sont en plus
+  arrondis (Chaikin) et rééchantillonnés tous les 100 m. Test : pas d'escalier (petits angles droits successifs).
+
+### Mouvement en formation (`sim/game/formation.ts`)
+- Un ordre à une formation : le QG calcule UN itinéraire commun et donne à chaque élément une place (u latéral, v
+  longitudinal) dans un dispositif ; chacun suit l'itinéraire décalé de sa place, puis gagne sa place finale. Les
+  tronçons infranchissables pour sa classe (Psel hors ponts, etc.) sont contournés par un chemin local.
+- Dispositifs (design, `SPACING`) :
+  - **marche** : colonne sur l'itinéraire du QG (500 m entre éléments ; deux colonnes à 260 m de part et d'autre au-delà de
+    10 éléments), puis déploiement en bloc de 3 de front autour de la destination (450 m) ;
+  - **attaque** : les subordonnés directs les plus forts en premier échelon, côte à côte (le plus fort au centre), en coin
+    (ailes en retrait de 30 % de leur écart à l'axe) ; dans chacun, deux bataillons de front et les autres derrière ; second
+    échelon à 1,3 km, réserve à 2,6 km, QG et soutiens à 3,4 km. Parts des échelons : doctrine du camp ;
+  - **défense de zone** : approche en colonne jusqu'au bord de la zone, puis chacun gagne sa place (bandes du jalon 3) ;
+    directement si la formation est déjà à moins de 1,5 km.
+- **Cohésion** : un élément n'avance pas de plus de 150 m au-delà de sa place par rapport au plus lent du gros de la
+  formation ; un retardataire à plus de 1,2 km derrière la médiane rattrape sans être attendu. Désactivable par ordre
+  (case « Cohésion » dans « Ordres du tour »).
+- **Jamais à travers l'ennemi** : aucun pas qui rapproche un élément à moins de 500 m d'un élément ennemi (design, règle
+  dure quel que soit le niveau d'initiative). Le combat viendra au jalon 5.
+- **Espacement** : places finales distinctes (au moins 200 m dans le plan d'une formation) ; à l'arrivée, voir initiative.
+  Simplification : des éléments en marche peuvent encore croiser de près un élément ami arrêté.
+
+### Initiative des unités
+- Trois niveaux : **aucune** (exécution stricte : bloqué devant l'ennemi, il attend), **limitée** (s'arrêter et se déployer
+  face à l'ennemi au contact ; à l'arrivée, se décaler s'il y a un ami à moins de 220 m ; se mettre à couvert — bois,
+  village, ravin — à moins de 300 m s'il est à découvert), **large** (idem pour l'instant ; boucher un trou, contre-attaque
+  locale et poursuite limitée dépendent du combat : jalon 5 ; rayon par camp `initiativeRadius_m` = 1,5 km).
+- Par défaut (design, `sides.*.doctrine.initiative`) : **large** pour les Allemands, **limitée** pour les Soviétiques.
+  Réglable pour tout le camp (« Ordres du tour ») et par formation (panneau d'unité) ; réglage immédiat, gardé dans la
+  sauvegarde. La qualité du chef pourra le moduler plus tard (pas de donnée).
+- Chaque décision est au journal avec sa raison ; « Annuler » redonne à l'élément son ordre (destination d'origine, ou sa
+  place avant le décalage), sans reprendre cette décision ; cette annulation est un ordre, transmis avec son délai.
+
+### Contournement d'obstacle
+- Prévu par le QG pour chaque élément (chemin local autour des tronçons infranchissables), quel que soit le niveau
+  d'initiative : ce n'est pas une décision d'initiative et il n'apparaît pas au journal.

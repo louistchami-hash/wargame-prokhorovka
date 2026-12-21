@@ -17,7 +17,7 @@ import type { SimContext } from "./context";
 /** Tolérance de cohésion (m, design) : avance maximale d'un élément sur sa place dans le dispositif. */
 export const COHESION_TOL_M = 150;
 /** Espacement des éléments (m, design) : colonne, ligne d'attaque, déploiement. */
-export const SPACING = { twin: 220, column: 400, line: 500, deploy: 450, echelon2: 1300, reserve: 2600, rear: 3400 } as const;
+export const SPACING = { twin: 260, column: 500, line: 450, deploy: 450, echelon2: 1300, reserve: 2600, rear: 3400 } as const;
 
 /** Synchronisation d'un élément dans sa formation (portée par sa tâche). */
 export interface FormationSync {

@@ -10,7 +10,8 @@ import type { Condition, UnitDef, UnitState, Vec2 } from "../schema";
 import type { createContext, SimContext } from "../sim/game/context";
 import { splitZone, type Task } from "../sim/game/plan";
 import type { OrderRequest } from "../sim/game/sandbox";
-import { clockOf, createGame, gameHash, orderIndex, queueOrder, type AbortRule, type GameRun, type QueuedOrder, type TurnReplay } from "../sim/game/turn";
+import { clockOf, createGame, gameHash, initiativeOf, orderIndex, queueOrder, type AbortRule, type GameRun, type QueuedOrder, type TurnReplay } from "../sim/game/turn";
+import type { InitiativeLevel } from "../sim/game/sandbox";
 import { buildUnitViews, type UnitView } from "../sim/scenario/unitViews";
 import { effectiveValue } from "../sim/systems/front";
 
@@ -79,7 +80,8 @@ function addDrafts(reqs: readonly OrderRequest[], extra: { start?: Condition; ab
   let st = game.value;
   const add: QueuedOrder[] = [];
   for (const req of reqs) {
-    const q: QueuedOrder = { req, side: ctx.defsById.get(req.target)!.side, ...extra };
+    const side = req.target.startsWith("side:") ? req.target.slice(5) : ctx.defsById.get(req.target)!.side;
+    const q: QueuedOrder = { req, side: side as QueuedOrder["side"], ...extra };
     st = queueOrder(ctx, st, q);
     add.push(q);
   }
@@ -90,6 +92,49 @@ function addDrafts(reqs: readonly OrderRequest[], extra: { start?: Condition; ab
 /** Identifiant qu'aura le brouillon n° k une fois donné. */
 export function draftId(k: number): string {
   return `o${(base.value?.nextOrder ?? 1) + k}`;
+}
+
+/** Cohésion d'un ordre de formation (décochée : chacun avance à sa vitesse). */
+export function setDraftLoose(k: number, loose: boolean): void {
+  drafts.value = drafts.value.map((q, i) => (i === k ? { ...q, req: { ...q.req, ...(loose ? { loose: true } : { loose: undefined }) } } : q));
+  rebuild();
+}
+
+/** Initiative : réglage d'une formation ou d'un camp (`side:DE`) ; null rend le réglage hérité. */
+export function setInitiative(target: string, level: InitiativeLevel | null): void {
+  // Un réglage remplace le précédent du même tour pour la même cible.
+  drafts.value = drafts.value.filter((q) => !(q.req.kind === "initiative" && q.req.target === target));
+  rebuild();
+  if (level) addDrafts([{ kind: "initiative", target, level }]);
+  else if (game.value?.initiative[target]) {
+    // Retour à l'héritage : on ne peut pas « effacer » par un ordre, on recopie le niveau hérité du parent.
+    const parent = ctx?.views.get(target)?.ancestors.at(-1);
+    const inherited = parent ? initiativeOf(ctx!, game.value, parent) : (ctx?.doctrine?.[target.slice(5)]?.initiative ?? "limited");
+    addDrafts([{ kind: "initiative", target, level: inherited }]);
+  }
+  notice.value = "Initiative réglée.";
+}
+
+export function ownInitiative(target: string): InitiativeLevel | null {
+  return game.value?.initiative[target] ?? null;
+}
+
+export function effectiveInitiative(id: string): InitiativeLevel {
+  if (!ctx || !game.value) return "limited";
+  if (id.startsWith("side:")) return game.value.initiative[id] ?? ctx.doctrine?.[id.slice(5)]?.initiative ?? "limited";
+  return initiativeOf(ctx, game.value, id);
+}
+
+/** Décisions d'initiative annulées dans ce tour (clé : minute|unité|décision). */
+export const cancelled = signal<Set<string>>(new Set());
+
+/** Annule une décision d'initiative : l'élément reprend son ordre (ou revient à sa place) sans reprendre cette décision. */
+export function cancelDecision(e: { minute: number; units: string[]; data?: unknown }): void {
+  const d = e.data as { decision: string; unit: string; dest: Vec2 } | undefined;
+  if (!d) return;
+  addDrafts([{ kind: "move", target: d.unit, dest: d.dest, veto: [d.decision] }]);
+  cancelled.value = new Set([...cancelled.value, `${e.minute}|${d.unit}|${d.decision}`]);
+  notice.value = "Décision annulée : l'élément reprend son ordre (transmis avec son délai).";
 }
 
 export function removeDraft(k: number): void {

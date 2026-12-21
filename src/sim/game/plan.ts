@@ -486,16 +486,19 @@ export function planAttack(
     const centered = [...rank].sort((a, b) => (b.value - a.value) || byId(a.id, b.id));
     const ordered: typeof rank = [];
     centered.forEach((g, i) => (i % 2 === 0 ? ordered.push(g) : ordered.unshift(g)));
-    const widths = ordered.map((g) => g.fighters.length * SPACING.line);
+    // Dans un subordonné : deux bataillons de front au plus, les autres derrière (la formation suit la flèche, pas en éventail).
+    const widths = ordered.map((g) => Math.min(2, g.fighters.length) * SPACING.line);
     const total = widths.reduce((s2, w) => s2 + w, 0);
     let x = -total / 2;
     const vRank = k === 0 ? 0 : k === 1 ? -SPACING.echelon2 : -SPACING.reserve;
     ordered.forEach((g, gi) => {
       const fs = [...g.fighters].sort((a, b) => projU(a) - projU(b) || byId(a, b));
+      const front = Math.min(2, fs.length);
       fs.forEach((id, i) => {
-        const u = x + (i + 0.5) * SPACING.line;
-        // Coin : le centre en pointe, les ailes en retrait.
-        const vv = vRank - (k === 0 ? Math.abs(u) * 0.3 : 0);
+        const col = i % front, row = Math.floor(i / front);
+        const u = x + (col + 0.5) * SPACING.line;
+        // Coin : le centre en pointe, les ailes en retrait ; les rangs suivants du subordonné derrière.
+        const vv = vRank - (k === 0 ? Math.abs(u) * 0.3 : 0) - row * SPACING.deploy;
         place(id, u, vv, (k + 1) as 1 | 2 | 3);
       });
       x += widths[gi]!;
