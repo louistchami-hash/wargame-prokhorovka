@@ -79,7 +79,8 @@ export function offsetRoute(pts: Polyline, u: number): Vec2[] {
 /** Direction de marche (vecteur unitaire) à l'abscisse `s` de l'itinéraire. */
 export function tangentAt(pts: Polyline, s: number): Vec2 {
   const L = polylineLength(pts);
-  return normalize(sub(pointAlong(pts, Math.min(L, s + 60)), pointAlong(pts, Math.max(0, s - 60))));
+  const c = Math.max(0, Math.min(L, s));
+  return normalize(sub(pointAlong(pts, Math.min(L, c + 60)), pointAlong(pts, Math.max(0, c - 60))));
 }
 
 /** Point du dispositif : abscisse `s` sur l'itinéraire, décalage latéral `u`. */

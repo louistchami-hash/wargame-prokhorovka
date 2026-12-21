@@ -71,8 +71,8 @@ describe("mouvement en formation (avant le jalon 5)", () => {
     const vs = pv.map(([, t]) => t.form!.v);
     expect(Math.max(...vs)).toBe(0);
     expect(Math.min(...vs)).toBeLessThan(-2000);
-    const dests = pv.map(([, t]) => t.dest);
-    for (let i = 0; i < dests.length; i++) for (let j = i + 1; j < dests.length; j++) expect(dist(dests[i]!, dests[j]!)).toBeGreaterThan(200);
+    const dests = pv.map(([id, t]) => [id, t.dest] as const);
+    for (let i = 0; i < dests.length; i++) for (let j = i + 1; j < dests.length; j++) expect(dist(dests[i]![1], dests[j]![1]), `${dests[i]![0]} / ${dests[j]![0]}`).toBeGreaterThan(200);
   });
 
   it("initiative : aucune → bloqué devant l'ennemi ; limitée → s'arrête et se déploie (journal)", () => {

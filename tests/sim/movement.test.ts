@@ -198,7 +198,8 @@ describe("qualité des mouvements (jalon 3.5)", () => {
     // Places échelonnées dans la colonne (cohésion) au lieu d'attentes fixes.
     const vs = Object.values(st.tasks).map((t) => t.form?.v ?? 0);
     expect(Math.min(...vs)).toBeLessThan(0);
-    expect(new Set(vs).size).toBe(vs.length);
+    // Deux colonnes parallèles au-delà de 10 éléments : chaque rang a deux éléments.
+    expect(new Set(vs).size).toBeGreaterThanOrEqual(vs.length / 2);
     st = stepSandbox(ctx, st, 10);
     for (const tr of Object.values(st.trails!)) expect(tr.length).toBe(11);
   });
