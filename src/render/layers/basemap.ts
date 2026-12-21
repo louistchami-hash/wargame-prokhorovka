@@ -1,12 +1,12 @@
 /**
- * Fond de carte pré-rendu (jalon 3.5) : tuiles WebP de tools/basemap/render.ts, à 8, 4 et 2 m par pixel. Le niveau suit
+ * Fond de carte pré-rendu (jalons 3.5 et 4) : tuiles WebP de tools/basemap/render.ts, à 8, 4, 2 et 1 m par pixel. Le niveau suit
  * l'échelle ; seules les tuiles visibles du niveau courant sont chargées (le niveau le plus grossier reste dessous, en
  * secours pendant le chargement) ; les autres sont libérées. Affichage seulement.
  */
 import { Container, Sprite, Texture } from "pixi.js";
 import type { Camera } from "../camera";
 
-interface BasemapIndex { bounds: { minX: number; minY: number; maxX: number; maxY: number }; tile: number; levels: { res: number; cols: number; rows: number }[] }
+interface BasemapIndex { bounds: { minX: number; minY: number; maxX: number; maxY: number }; tile: number; levels: { res: number; tile?: number; cols: number; rows: number }[] }
 
 export class BasemapLayer {
   readonly container = new Container();
@@ -41,7 +41,7 @@ export class BasemapLayer {
     const idx = this.index!;
     const k = this.key(l, tx, ty);
     if (this.tiles.has(k)) return;
-    const span = idx.tile * idx.levels[l]!.res;
+    const span = (idx.levels[l]!.tile ?? idx.tile) * idx.levels[l]!.res;
     const sprite = new Sprite();
     sprite.position.set(idx.bounds.minX + tx * span, -(idx.bounds.maxY - ty * span));
     // Léger recouvrement : pas de joint visible entre tuiles.
@@ -77,12 +77,14 @@ export class BasemapLayer {
     const want = new Set<string>();
     for (let l = 1; l <= level; l++) {
       if (l !== level) continue;
-      const span = idx.tile * idx.levels[l]!.res;
+      const span = (idx.levels[l]!.tile ?? idx.tile) * idx.levels[l]!.res;
       const { cols, rows } = idx.levels[l]!;
-      const tx0 = Math.max(0, Math.floor((e.minX - idx.bounds.minX) / span) - 1);
-      const tx1 = Math.min(cols - 1, Math.floor((e.maxX - idx.bounds.minX) / span) + 1);
-      const ty0 = Math.max(0, Math.floor((idx.bounds.maxY - e.maxY) / span) - 1);
-      const ty1 = Math.min(rows - 1, Math.floor((idx.bounds.maxY - e.minY) / span) + 1);
+      // Marge d'un quart de vue (les grandes tuiles fines pèsent 16 Mo en mémoire graphique : pas d'anneau entier).
+      const px = (e.maxX - e.minX) * 0.25, py = (e.maxY - e.minY) * 0.25;
+      const tx0 = Math.max(0, Math.floor((e.minX - px - idx.bounds.minX) / span));
+      const tx1 = Math.min(cols - 1, Math.floor((e.maxX + px - idx.bounds.minX) / span));
+      const ty0 = Math.max(0, Math.floor((idx.bounds.maxY - e.maxY - py) / span));
+      const ty1 = Math.min(rows - 1, Math.floor((idx.bounds.maxY - e.minY + py) / span));
       for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) want.add(this.key(l, tx, ty));
     }
     const sig = [...want].sort().join(",");

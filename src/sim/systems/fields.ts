@@ -247,6 +247,34 @@ export function territory(de: Float32Array, su: Float32Array, threshold: number,
   return out;
 }
 
+/**
+ * Profondeur de chaque case tenue : distance (m) à la case la plus proche tenue par l'autre camp ou disputée (distance de
+ * chanfrein, 8 voisins). Sert à teinter le territoire plus fort près du contact et presque pas loin derrière.
+ * Cases neutres et disputées : 0. Aucun contact sur la carte : Infinity.
+ */
+export function territoryDepth(t: Uint8Array, cols: number, rows: number, cell: number): Float32Array {
+  const out = new Float32Array(t.length);
+  const D = cell * 1.4142135623730951;
+  for (const side of [1, 2] as const) {
+    const d = new Float32Array(t.length).fill(Infinity);
+    // Sources : cases de l'autre camp ou disputées.
+    for (let i = 0; i < t.length; i++) if (t[i] === 3 || (t[i] !== 0 && t[i] !== side)) d[i] = 0;
+    const relax = (i: number, j: number, w: number): void => { const v = d[j]! + w; if (v < d[i]!) d[i] = v; };
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c;
+      if (c > 0) relax(i, i - 1, cell);
+      if (r > 0) { relax(i, i - cols, cell); if (c > 0) relax(i, i - cols - 1, D); if (c < cols - 1) relax(i, i - cols + 1, D); }
+    }
+    for (let r = rows - 1; r >= 0; r--) for (let c = cols - 1; c >= 0; c--) {
+      const i = r * cols + c;
+      if (c < cols - 1) relax(i, i + 1, cell);
+      if (r < rows - 1) { relax(i, i + cols, cell); if (c < cols - 1) relax(i, i + cols + 1, D); if (c > 0) relax(i, i + cols - 1, D); }
+    }
+    for (let i = 0; i < t.length; i++) if (t[i] === side) out[i] = d[i]!;
+  }
+  return out;
+}
+
 /** Poids d'influence d'un élément (design) : effectif et blindés. */
 export function influenceWeight(s: { personnel: { present: number }; equipment: Readonly<Record<string, { operational: number }>> }, armored: (equipmentId: string) => boolean): number {
   let w = s.personnel.present / 400;

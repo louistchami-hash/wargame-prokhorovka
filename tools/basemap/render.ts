@@ -1,6 +1,6 @@
 /**
  * Fond de carte pré-rendu en tuiles (jalon 3.5) : tools/basemap/renderer.js dessiné dans Chromium (Playwright), une fois.
- * Niveaux : 8, 4 et 2 m par pixel, tuiles de 1024 px en WebP. Sortie : public/basemap/ (servi par Vite, copié dans
+ * Niveaux : 8, 4, 2 et 1 m par pixel (tuiles de 1024 px au niveau 0, de 2048 px ensuite), en WebP. Sortie : public/basemap/ (servi par Vite, copié dans
  * l'aperçu), avec index.json. Usage : npm run basemap (après python3 tools/basemap/clean.py).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,8 +11,8 @@ import { decodeElevation } from "../../src/sim/core/elevation";
 const ROOT = join(import.meta.dirname, "..", "..");
 const SCN = join(ROOT, "data/scenarios/prokhorovka-1943/baked");
 const OUT = join(ROOT, "public/basemap");
-const TILE = 1024;
-export const LEVELS = [8, 4, 2];
+/** Résolution (m/px) et taille des tuiles (px) de chaque niveau ; le niveau 1 m/px supprime le flou aux zooms rapprochés. */
+export const LEVELS = [{ res: 8, tile: 1024 }, { res: 4, tile: 2048 }, { res: 2, tile: 2048 }, { res: 1, tile: 2048 }];
 
 const terrain = JSON.parse(readFileSync(join(SCN, "terrain.json"), "utf8"));
 const elevFile = JSON.parse(readFileSync(join(SCN, "elevation.json"), "utf8"));
@@ -28,12 +28,15 @@ await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, "rende
 await page.evaluate(([g, el]) => (window as unknown as { initBasemap: (a: unknown, b: unknown) => void }).initBasemap(g, el), [geo, {
   cols: e.cols, rows: e.rows, cell: e.cellSize_m, min_m: e.min_m, max_m: e.max_m, minX: b.minX, maxY: b.maxY, dm: Array.from(dm),
 }] as const);
-const index: { bounds: typeof b; tile: number; levels: { res: number; cols: number; rows: number }[] } = { bounds: b, tile: TILE, levels: [] };
+const index: { bounds: typeof b; tile: number; levels: { res: number; tile: number; cols: number; rows: number }[] } = { bounds: b, tile: LEVELS[0]!.tile, levels: [] };
+const only = process.argv[2] !== undefined ? Number(process.argv[2]) : null; // un seul niveau (essais)
 const t0 = Date.now();
-for (const [li, res] of LEVELS.entries()) {
+for (const [li, { res, tile: TILE }] of LEVELS.entries()) {
   const span = TILE * res;
   const cols = Math.ceil((b.maxX - b.minX) / span);
   const rows = Math.ceil((b.maxY - b.minY) / span);
+  index.levels.push({ res, tile: TILE, cols, rows });
+  if (only !== null && only !== li) continue;
   mkdirSync(join(OUT, `L${li}`), { recursive: true });
   for (let ty = 0; ty < rows; ty++) {
     for (let tx = 0; tx < cols; tx++) {
@@ -43,7 +46,6 @@ for (const [li, res] of LEVELS.entries()) {
       writeFileSync(join(OUT, `L${li}`, `${tx}_${ty}.webp`), Buffer.from(url.split(",")[1]!, "base64"));
     }
   }
-  index.levels.push({ res, cols, rows });
   console.log(`niveau ${li} (${res} m/px) : ${cols} × ${rows} tuiles, ${Math.round((Date.now() - t0) / 1000)} s`);
 }
 writeFileSync(join(OUT, "index.json"), JSON.stringify(index));

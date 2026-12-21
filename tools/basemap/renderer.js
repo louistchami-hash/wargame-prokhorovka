@@ -77,7 +77,7 @@
     const c = cv.getContext("2d");
     const s = W / (maxX - minX);
     const X = (x) => M + (x - minX) * s, Y = (y) => M + (maxY - y) * s;
-    const k = [1.3, 1.1, 1][level] ?? 1; // épaisseurs selon le niveau (les tuiles grossières sont vues réduites)
+    const k = [1.3, 1.1, 1, 1][level] ?? 1; // épaisseurs selon le niveau (les tuiles grossières sont vues réduites)
     // Motifs ancrés dans le repère du monde (raccords invisibles).
     const pattern = (img, scaleK = 1) => { const p = c.createPattern(img, "repeat"); p.setTransform(new DOMMatrix().translate(M - minX * s, M + maxY * s).scale(scaleK)); return p; };
     const path = (rings) => { c.beginPath(); for (const r of rings) { r.forEach((p, i) => (i ? c.lineTo(X(p.x), Y(p.y)) : c.moveTo(X(p.x), Y(p.y)))); c.closePath(); } };
@@ -114,7 +114,7 @@
     const woods = areas("wood").flat();
     c.save(); c.filter = `blur(${2.6 * k}px)`; c.translate(1.2 * k, 1.6 * k); path(woods); c.fillStyle = S.wood.shadow; c.fill("evenodd"); c.restore();
     c.save(); c.filter = "blur(0.7px)"; path(woods); c.fillStyle = S.wood.fill; c.fill("evenodd"); c.restore();
-    c.save(); path(woods); c.clip("evenodd"); c.globalAlpha = 0.55 + 0.45 * (level / 2); c.fillStyle = pattern(pats.wood, 0.75 + 0.25 * k); c.fillRect(0, 0, cv.width, cv.height); c.restore();
+    c.save(); path(woods); c.clip("evenodd"); c.globalAlpha = Math.min(1, 0.55 + 0.45 * (level / 2)); c.fillStyle = pattern(pats.wood, 0.75 + 0.25 * k); c.fillRect(0, 0, cv.width, cv.height); c.restore();
     path(woods); c.strokeStyle = S.wood.edge; c.lineWidth = 0.8 * k; c.stroke();
     // 6. Lieux habités : aplat chaud, liseré, ombre très légère
     for (const t of ["village", "sovkhoz", "town"]) {

@@ -9,7 +9,7 @@ import { barrierMask, makeGrid, type Grid } from "../systems/fields";
 import { unitMobility } from "../systems/mobility";
 
 export interface SimContext {
-  scenario: Pick<ScenarioFile, "scale"> & Partial<Pick<ScenarioFile, "sides">>;
+  scenario: Pick<ScenarioFile, "scale"> & Partial<Pick<ScenarioFile, "sides" | "clock">>;
   terrain: Pick<TerrainData, "bounds" | "types" | "defaultArea" | "features">;
   defsById: ReadonlyMap<string, UnitDef>;
   /** Hiérarchie (enfants, ancêtres, éléments) : la structure ne change pas en cours de partie à ce jalon. */

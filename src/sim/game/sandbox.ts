@@ -37,7 +37,9 @@ export type OrderRequest =
   | { kind: "line"; target: string; targets: string[]; line: Vec2[] }
   | { kind: "defend"; target: string; zone: Vec2[]; crossBarriers?: boolean; echelons?: Echelons }
   | { kind: "attack"; target: string; axis: Vec2[]; echelons?: Echelons }
-  | { kind: "reserve"; target: string };
+  | { kind: "reserve"; target: string }
+  /** Halte : les éléments s'arrêtent sur place et tiennent (jalon 4). */
+  | { kind: "halt"; target: string };
 
 /** Parts des échelons du camp (doctrine du scénario, design), sinon valeurs par défaut. */
 export function sideEchelons(ctx: SimContext, side: string, kind: "defend" | "attack"): Echelons {
@@ -52,7 +54,7 @@ export function planOrder(ctx: SimContext, st: SandboxState, req: OrderRequest, 
     case "defend": return planDefend(ctx, st.units, req.target, req.zone, orderId, req.echelons ?? sideEchelons(ctx, side, "defend"), req.crossBarriers).tasks;
     case "attack": return planAttack(ctx, st.units, req.target, req.axis, orderId, req.echelons ?? sideEchelons(ctx, side, "attack")).tasks;
     case "line": return planLine(ctx, st.units, req.targets, req.line, orderId);
-    case "reserve": return new Map();
+    case "reserve": case "halt": return new Map();
   }
 }
 
@@ -88,6 +90,9 @@ export function issueOrder(ctx: SimContext, st: SandboxState, req: OrderRequest)
   } else if (req.kind === "attack") {
     order = { ...base, kind: "attack", axis: req.axis, intensity: "normal", echelons: req.echelons ?? sideEchelons(ctx, def.side, "attack") };
     tasks = planOrder(ctx, st, req, orderId);
+  } else if (req.kind === "halt") {
+    order = { ...base, kind: "posture", posture: "holdFirm", localCounterattack: false };
+    for (const id of ctx.views.get(req.target)?.leaves ?? []) { delete next[id]; if (units[id]) { const u = { ...units[id]!, orders: [orderId] }; delete u.path; units[id] = u; } }
   } else {
     // Mise en réserve : les éléments s'arrêtent, quittent leur zone et passent en réserve.
     order = { ...base, kind: "posture", posture: "reserve", localCounterattack: true };

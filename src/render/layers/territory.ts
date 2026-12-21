@@ -1,10 +1,11 @@
 /**
  * Territoire à trois états (C §12 révisé) : teinte douce du camp qui contrôle, hachures fines et peu contrastées là où
- * c'est disputé, rien en terrain neutre. Pas de ligne de front tracée. Texture à la résolution de la grille, agrandie avec
+ * c'est disputé, rien en terrain neutre. La teinte est la plus forte au contact des deux camps et s'efface vers l'arrière
+ * (jalon 4 : elle ne voile plus le fond de carte). Pas de ligne de front tracée. Texture à la résolution de la grille, agrandie avec
  * lissage (bords doux) ; hachures en motif à espacement constant à l'écran, masquées par la zone disputée.
  */
 import { Container, Graphics, Sprite, Texture, TilingSprite } from "pixi.js";
-import { contours, type Grid } from "../../sim/systems/fields";
+import { contours, territoryDepth, type Grid } from "../../sim/systems/fields";
 import { TERRITORY } from "../palette";
 
 function canvas(w: number, h: number): HTMLCanvasElement {
@@ -58,6 +59,7 @@ export class TerritoryLayer {
     const tc = this.tintCanvas.getContext("2d")!;
     const ti = tc.createImageData(cols, rows);
     const contested = new Float32Array(cols * rows).fill(-1);
+    const depth = territoryDepth(t, cols, rows, this.g.cell);
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const v = t[r * cols + c]!;
@@ -65,7 +67,10 @@ export class TerritoryLayer {
         const o = ((rows - 1 - r) * cols + c) * 4; // rangée 0 de la grille au sud
         if (v === 3) { contested[r * cols + c] = 1; continue; }
         const col = v === 1 ? TERRITORY.DE : TERRITORY.SU;
-        ti.data[o] = col[0]; ti.data[o + 1] = col[1]; ti.data[o + 2] = col[2]; ti.data[o + 3] = col[3];
+        // Opacité : pleine au contact, puis décroissance douce jusqu'à un fond presque transparent.
+        const d = depth[r * cols + c]!;
+        const f = TERRITORY.depth.floor + (1 - TERRITORY.depth.floor) * Math.exp(-(((Number.isFinite(d) ? d : 1e9) / TERRITORY.depth.fade_m) ** 2));
+        ti.data[o] = col[0]; ti.data[o + 1] = col[1]; ti.data[o + 2] = col[2]; ti.data[o + 3] = Math.round(col[3] * f);
       }
     }
     tc.putImageData(ti, 0, 0);
