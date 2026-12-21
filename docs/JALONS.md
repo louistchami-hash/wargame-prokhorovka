@@ -7,9 +7,9 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 | 0 | Socle | ✅ validé (2026-12-14) |
 | 1 | Carte et rendu | ✅ validé (2026-12-16) |
 | 2 | Données et hiérarchie | ✅ validé (2026-12-16) |
-| 3 | Mouvement et front élastique | 🟦 terminé, testé ; reprise « qualité » (3.5) |
-| 3.5 | Qualité (carte, caméra, mouvements, textes) | 🟦 terminé, en attente de validation |
-| 4 | Tour simultané | ⬜ |
+| 3 | Mouvement et front élastique | ✅ validé avec le 3.5 (2026-12-21) |
+| 3.5 | Qualité (carte, caméra, mouvements, textes) | ✅ validé (2026-12-21) |
+| 4 | Tour simultané | 🟦 terminé, en attente de validation |
 | 5 | Combat et territoire | ⬜ |
 | 6 | Ravitaillement et commandement | ⬜ |
 | 7 | Brouillard et IA | ⬜ |
@@ -17,7 +17,29 @@ Critères d'acceptation : `PROMPT_COMPLET.md` partie B.3. Légende : ⬜ à fair
 
 ---
 
-## Jalon 3.5 — Qualité (🟦 terminé, en attente de validation)
+## Jalon 4 — Tour simultané (🟦 terminé, en attente de validation)
+
+| Critère (B.3) | État | Vérification |
+|---|---|---|
+| Worker | ✔ | `src/client/turnWorker.ts` résout les tours et rejoue les sauvegardes ; la page n'a qu'une copie de l'état. Vérifié dans l'aperçu compilé sous la politique de sécurité de l'artifact (`worker-src 'self'`) ; repli dans la page si le worker est refusé |
+| WEGO complet, 6 sous-pas | ✔ | phase d'ordres → « Exécuter le tour (Espace) » → résolution de l'heure en 6 × 10 min (commandement, mouvement minute par minute, contact) → relecture et journal ; 17 tours, fin à 22:00. `tests/sim/turn.test.ts` |
+| Délais d'ordres | ✔ | base du niveau (`orderDelayBase_min`, design) × lien au QG × chef × désorganisation, arrondie au sous-pas : bataillon près de son QG 10 min, division entière 60 à 120 min (test) ; affiché dans « Ordres du tour » |
+| Ordres conditionnels | ✔ | départ : à une heure, quand un autre ordre est exécuté, quand l'ennemi est à moins de 1 ou 2 km ; abandon : ennemi à moins de 500 m ou pertes au-delà d'un seuil → halte ou repli vers la position de départ (tests) |
+| Relecture animée (lecture, pause, vitesse) | ✔ | trajectoires minute par minute ; lecture, pause, curseur, vitesses ×½ à ×4 ; une heure dure 12 s à ×1 ; Espace termine la relecture |
+| Journal | ✔ | ordres reçus, en attente, exécutés, abandonnés, remplacés ; contacts établis ou rompus (division contre division) ; un clic centre la carte et place la relecture à l'heure de l'événement |
+| Test de déterminisme | ✔ | même graine et mêmes ordres → mêmes empreintes à chaque tour (unitaire) ; empreinte identique entre le serveur de développement et l'aperçu compilé pour les mêmes ordres |
+| Sauvegarde et chargement | ✔ | « Partie » : sauvegarde dans le navigateur, export (fichier ou texte), import ; le chargement rejoue la partie depuis 05:00 et compare les empreintes de chaque tour (« Intégrité vérifiée ») ; test de fumée |
+
+Ajustements demandés en début de jalon : tuiles à 1 m/px (plus de flou aux zooms rapprochés) ; teinte du territoire forte au
+contact et presque transparente loin derrière. La comparaison avec la carte de Bergen attend le fichier (pas reçu).
+
+**Tests** : 100 tests unitaires, 16 tests de rendu, validation des données, contrôle de types, ESLint.
+
+**Simplifications** : voir `DECISIONS.md` (jalon 4).
+
+---
+
+## Jalon 3.5 — Qualité (✅ validé le 2026-12-21)
 
 Demande du 2026-12-16 après le test du jalon 3 : « le principe me plaît, la qualité est très loin de ce que j'attends ».
 

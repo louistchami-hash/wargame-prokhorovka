@@ -36,3 +36,5 @@ est inaccessible depuis le navigateur (pare-feu, extension de blocage).
   une zone » et « attaquer », état sur le pion, flèches corrigées.
 - Jalon 3.5 « qualité » (version `1797448326-ff64`) : fond de carte pré-rendu, caméra stable, marche en colonne continue,
   chemins visibles, heure d'arrivée, outil « ligne de front » (L), Espace = tour suivant.
+- Jalon 4 (version `1797850098-24fa`) : tour simultané (worker, 6 sous-pas, délais, ordres conditionnels), relecture,
+  journal, sauvegarde et chargement ; tuiles à 1 m/px ; teinte de territoire selon le contact.

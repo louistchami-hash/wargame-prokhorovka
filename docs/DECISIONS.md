@@ -495,3 +495,58 @@ Unity of Command (interface épurée, état sur le pion). Proposition et maquett
 - Espace = tour suivant (N gardé).
 - Textes : halo blanc systématique, tailles minimales relevées, boutons du panneau d'unité lisibles, barre du bac à sable
   sans boutons inactifs vides ; `color-scheme: light` pour que le thème sombre de la visionneuse ne grise pas les boutons.
+
+## Jalon 4 — Tour simultané
+
+### Ajustements demandés à la validation du 3.5
+- Fond de carte : niveau supplémentaire à **1 m/px** ; tuiles de 2048 px à partir du niveau 1 (176 fichiers, 15 Mo). Les
+  tuiles fines sont chargées pour la vue et un quart de marge seulement (16 Mo de mémoire graphique chacune).
+- Territoire : opacité selon la **profondeur** (distance au camp adverse ou à la zone disputée, calculée dans `sim/` par
+  distance de chanfrein) : pleine au contact, puis décroissance gaussienne (1,8 km) jusqu'à 12 % (design, `palette.ts`).
+- Carte de Bergen : fichier non reçu ; la comparaison de style est reportée.
+
+### Cycle du tour (C §3, CONCEPTION §1.3)
+- **Phase d'ordres** : les ordres donnés à la souris sont des brouillons du tour ; leur aperçu (chemins, délai) est calculé
+  dans la page par les mêmes fonctions pures que le moteur. « Exécuter le tour » envoie l'état et les ordres au **worker**,
+  qui fait autorité.
+- **Résolution** : 6 sous-pas de 10 min (`clock.substeps`). À chaque sous-pas : commandement (entrée en vigueur,
+  conditions, abandon) → mouvement minute par minute (code du jalon 3) → contact. Détection, combat et ravitaillement
+  s'inséreront aux jalons 5 à 7.
+- **Compte rendu** : relecture des trajectoires minute par minute, journal, empreinte de l'état.
+
+### Délais d'ordres (design)
+- Délai = `orderDelayBase_min` du niveau visé (armée 120, corps 90, division 60, régiment 30, bataillon 10) × (2 − qualité
+  moyenne du lien au QG) × (1,25 − compétence du chef / 200) × (1 + désorganisation / 100), arrondi au sous-pas supérieur
+  (au moins un sous-pas). **Compétence des chefs** : aucune donnée dans l'ordre de bataille, facteur neutre (50).
+- Un ordre est **replanifié à son entrée en vigueur** (chemins et zones à partir des positions du moment).
+- Un ordre plus récent l'emporte, pour les éléments qu'il concerne, sur un ordre plus ancien qui entrerait en vigueur
+  après lui (décision Q11) ; un ordre entièrement couvert est « remplacé ».
+- « Annuler les ordres » retire les ordres du tour ; sans ordre du tour, il donne un **ordre de halte**, qui a lui aussi
+  son délai.
+
+### Ordres conditionnels
+- Départ : à une heure (sous-pas des 3 prochaines heures), à l'exécution d'un autre ordre, à l'approche de l'ennemi (1 ou
+  2 km). Abandon : ennemi à moins de 500 m ou pertes au-delà de 20 / 40 %, puis halte ou repli vers les positions
+  d'entrée en vigueur. Les pertes n'existent qu'à partir du jalon 5 : la condition est prête mais ne peut pas encore se
+  déclencher en jeu.
+
+### Contact et journal
+- Contact : deux éléments ennemis à moins de la distance d'engagement par défaut (1 000 m, `engagementRange_m`),
+  regroupés par division (une ligne de journal par paire de divisions). Les contacts du déploiement initial ne sont pas
+  annoncés.
+
+### Simplifications de ce jalon
+- **Le joueur commande les deux camps** tant que l'IA n'existe pas (jalon 7) ; il voit donc tous les ordres et
+  événements. Le moteur produit déjà une relecture par camp (événements filtrés par camp).
+- **Pas de brouillard** avant le jalon 7 : la relecture montre tous les mouvements.
+- Capacité des ponts et gués par sous-pas (files d'attente) : pas encore ; les colonnes de marche du jalon 3.5 étalent déjà
+  les départs.
+- La graine est gardée dans l'état et la sauvegarde, mais aucun système n'est encore aléatoire.
+
+### Sauvegarde
+- Contenu : format, version, scénario, graine, **ordres de chaque tour**, empreinte de chaque tour, ordres du tour en cours.
+  Pas d'état complet : au chargement, le moteur **rejoue** la partie depuis 05:00 (moins d'une seconde par tour) et
+  compare les empreintes ; une différence est signalée (partie rejouée avec le moteur actuel).
+- Dans l'aperçu, le stockage local et le téléchargement peuvent être refusés par la visionneuse : l'export affiche aussi
+  le texte à copier, et l'import accepte un texte collé.
+- Le navigateur ne valide pas la sauvegarde avec Zod (Zod n'est pas publié) : contrôle de forme, puis rejeu et empreintes.
