@@ -48,6 +48,7 @@ export class MapView {
   private views: ReadonlyMap<string, UnitView>;
   private tasks: Readonly<Record<string, TaskLike>> = {};
   private orderList: readonly OrderLike[] = [];
+  private replay: { trails: Readonly<Record<string, Vec2[]>>; f: number; cut: number } | null = null;
   private selected: ReadonlySet<string> = new Set();
   private preview: OrderPreview | null = null;
   private handles: Handle[] = [];
@@ -145,30 +146,59 @@ export class MapView {
     this.states = states;
     this.views = views;
     this.stateVersion++;
-    if (trails && Object.keys(trails).length) {
-      // Trajectoires minute par minute des pions affichés : celle de l'élément, ou du QG de la formation (sinon la moyenne).
-      const tr = new Map<string, Vec2[]>();
-      for (const id of this.counters.visibleIds) {
-        const v = views.get(id);
-        if (!v) continue;
-        if (v.isLeaf) { if (trails[id]) tr.set(id, trails[id]!); continue; }
-        const hq = v.leaves.find((l) => views.get(l)?.def.hqOf === id);
-        if (hq && trails[hq]) { tr.set(id, trails[hq]!); continue; }
-        const moving = v.leaves.filter((l) => trails[l]);
-        if (!moving.length) continue;
-        const n = trails[moving[0]!]!.length;
-        const pts: Vec2[] = [];
-        for (let m = 0; m < n; m++) {
-          let x = 0, y = 0, k = 0;
-          for (const l of v.leaves) { const p = trails[l]?.[m] ?? states[l]?.pos; if (p) { x += p.x; y += p.y; k++; } }
-          pts.push({ x: x / k, y: y / k });
-        }
-        tr.set(id, pts);
-      }
-      this.counters.setTrajectories(views, tr);
-    } else this.counters.setViews(views);
+    if (trails && Object.keys(trails).length) this.counters.setTrajectories(views, this.counterTrails(trails));
+    else this.counters.setViews(views);
     this.zoneCache.clear();
     this.needsRender = true;
+  }
+
+  /** Trajectoires minute par minute des pions affichés : celle de l'élément, ou du QG de la formation (sinon la moyenne). */
+  private counterTrails(trails: Readonly<Record<string, Vec2[]>>): Map<string, Vec2[]> {
+    const views = this.views;
+    const states = this.states;
+    const tr = new Map<string, Vec2[]>();
+    for (const id of this.counters.visibleIds) {
+      const v = views.get(id);
+      if (!v) continue;
+      if (v.isLeaf) { if (trails[id]) tr.set(id, trails[id]!); continue; }
+      const hq = v.leaves.find((l) => views.get(l)?.def.hqOf === id);
+      if (hq && trails[hq]) { tr.set(id, trails[hq]!); continue; }
+      const moving = v.leaves.filter((l) => trails[l]);
+      if (!moving.length) continue;
+      const n = trails[moving[0]!]!.length;
+      const pts: Vec2[] = [];
+      for (let m = 0; m < n; m++) {
+        let x = 0, y = 0, k = 0;
+        for (const l of v.leaves) { const p = trails[l]?.[m] ?? states[l]?.pos; if (p) { x += p.x; y += p.y; k++; } }
+        pts.push({ x: x / k, y: y / k });
+      }
+      tr.set(id, pts);
+    }
+    return tr;
+  }
+
+  /** Relecture d'un tour (jalon 4) : les pions suivent leurs trajectoires à l'instant choisi (0 à 1). */
+  startReplay(trails: Readonly<Record<string, Vec2[]>>, f = 0): void {
+    this.replay = { trails, f, cut: -1 };
+    this.needsRender = true;
+  }
+
+  seekReplay(f: number): void {
+    if (!this.replay) return;
+    this.replay.f = f;
+    this.counters.seek(f);
+    this.needsRender = true;
+  }
+
+  endReplay(): void {
+    if (!this.replay) return;
+    this.replay = null;
+    this.counters.setViews(this.views, 250);
+    this.needsRender = true;
+  }
+
+  get replaying(): boolean {
+    return this.replay !== null;
   }
 
   /** Flèches de marche des pions affichés dont les éléments se déplacent. */
@@ -303,6 +333,12 @@ export class MapView {
     this.onFrame?.(dtMs);
     this.camera.update(dtMs);
     const animating = this.counters.update(this.camera, dtMs);
+    // Relecture : trajectoires des pions de la coupe affichée (recalculées si le zoom change la coupe).
+    if (this.replay && this.replay.cut !== this.counters.cutVersion) {
+      this.counters.setManual(this.counterTrails(this.replay.trails), this.replay.f);
+      this.replay.cut = this.counters.cutVersion;
+      this.needsRender = true;
+    }
     const changed = this.camera.version !== this.lastVersion;
     if (changed) {
       this.lastVersion = this.camera.version;

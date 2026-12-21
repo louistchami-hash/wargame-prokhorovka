@@ -1,6 +1,6 @@
 /**
- * Point d'entrée du client. Jalon 3 : carte, ordre de bataille en zoom sémantique, sélection, panneau d'unité, ordres de
- * mouvement et lignes à tenir, fronts, liens au QG, bac à sable.
+ * Point d'entrée du client. Jalon 4 : carte, ordre de bataille en zoom sémantique, sélection, panneau d'unité, ordres à
+ * la souris, tour simultané résolu par le worker, relecture, journal, ordres conditionnels, sauvegarde.
  */
 // Pixi sans eval : nécessaire sous une politique de sécurité stricte (aperçu publié sur claude.ai).
 import "pixi.js/unsafe-eval";
@@ -14,10 +14,13 @@ import { attachMapGestures } from "./ui/interaction/mapGestures";
 import { mountLegend } from "./ui/panels/legend";
 import { mountFpsMeter, mountHeader, mountHelp, mountScaleBar, mountTooltip, unitTooltip } from "./ui/panels/mapChrome";
 import { createContext } from "./sim/game/context";
-import { advance, game, initGame, issue, liveViews, simContext, unitStatus } from "./ui/game";
+import { advance, currentHash, displayTasks, drafts, endTurn, game, initGame, issue, lastReplay, liveViews, loadSave, makeSave, phase, simContext, unitStatus } from "./ui/game";
+import { closeReplay, playing, replayOpen, replayT, startReplay } from "./ui/replay";
+import { JournalPanel } from "./ui/panels/JournalPanel";
+import { OrdersPanel } from "./ui/panels/OrdersPanel";
+import { TurnBar } from "./ui/panels/TurnBar";
 import { InfluenceModel } from "./sim/systems/influence";
 import { EchelonBar } from "./ui/panels/EchelonBar";
-import { SandboxBar } from "./ui/panels/SandboxBar";
 import { UnitPanel, type PanelActions } from "./ui/panels/UnitPanel";
 import { ancestorsOf, echelonLock, effectiveOpened, layers, selection } from "./ui/state";
 
@@ -39,7 +42,8 @@ async function main(): Promise<void> {
   const data = await loadScenarioData();
   const view = await MapView.create(host, data);
   loading.remove();
-  initGame(createContext({ scenario: data.scenario, terrain: data.terrain, defsById: data.defsById, views: data.views, catalog: data.catalog }), data.states, data.defs);
+  const init = { scenario: data.scenario, terrain: data.terrain, defsById: data.defsById, views: data.views, catalog: data.catalog };
+  initGame(createContext(init), data.states, data.defs, init);
 
   attachCameraControls(view, view.app.canvas);
   attachMapGestures(view, view.app.canvas, data.views);
@@ -55,16 +59,28 @@ async function main(): Promise<void> {
   ancestorsOf.get = (id) => data.views.get(id)?.ancestors ?? [];
   effect(() => view.setOpened(effectiveOpened.value));
   effect(() => view.setLockedLevel(echelonLock.value));
-  // Partie (bac à sable) → carte : positions, fronts, liens, ordres planifiés, poignées.
-  let lastTrails: unknown = null;
+  // Partie → carte : positions de fin de tour, liens, ordres et chemins (y compris ceux en transmission), poignées.
   effect(() => {
     const g = game.value;
     if (!g) return;
-    // Après un pas de temps, les pions suivent leurs trajectoires minute par minute.
-    const trails = g.trails && g.trails !== lastTrails ? g.trails : undefined;
-    lastTrails = g.trails ?? null;
-    view.setLive(g.units, liveViews.value, trails);
-    view.setTasks(g.tasks, g.orders);
+    view.setLive(g.units, liveViews.value);
+    view.setTasks(displayTasks.value, g.orders);
+  });
+  // Relecture : un nouveau tour résolu démarre la relecture ; les commandes déplacent les pions sur leurs trajectoires.
+  let shownReplay: unknown = null;
+  effect(() => {
+    const r = lastReplay.value;
+    if (r && r !== shownReplay) { shownReplay = r; startReplay(); }
+  });
+  let replayOnMap: unknown = null;
+  effect(() => {
+    const r = lastReplay.value;
+    const open = replayOpen.value;
+    const t = replayT.value;
+    if (r && open) {
+      if (!view.replaying || replayOnMap !== r) { view.startReplay(r.trails, t); replayOnMap = r; }
+      view.seekReplay(t);
+    } else if (view.replaying) { view.endReplay(); replayOnMap = null; }
   });
   const sc = simContext();
   view.setInfluence(new InfluenceModel(data.terrain, sc.zoneGrid, sc.zoneBarriers, data.defsById, data.catalog));
@@ -73,14 +89,15 @@ async function main(): Promise<void> {
   window.addEventListener("keydown", (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    // Espace : tour suivant (aujourd'hui, avancer de 10 minutes) ; N en secours.
-    if (e.key === " " || e.code === "Space") { e.preventDefault(); if (!e.repeat) advance(10); }
-    else if (e.key === "n" || e.key === "N") advance(10);
+    // Espace : fin de la phase d'ordres (N en secours). Pendant la relecture, Espace la termine d'abord.
+    const next = (): void => { if (replayOpen.value && (playing.value || replayT.value < 1)) closeReplay(); else advance(); };
+    if (e.key === " " || e.code === "Space") { e.preventDefault(); if (!e.repeat) next(); }
+    else if ((e.key === "n" || e.key === "N") && !e.ctrlKey && !e.metaKey) next();
   });
 
   const barHost = document.createElement("div");
   host.appendChild(barHost);
-  render(<><EchelonBar /><SandboxBar /></>, barHost);
+  render(<><EchelonBar /><TurnBar /></>, barHost);
   const panelHost = document.createElement("div");
   panelHost.className = "panel-host";
   host.appendChild(panelHost);
@@ -92,12 +109,15 @@ async function main(): Promise<void> {
   };
   const LivePanel = () => {
     const g = game.value;
-    return <UnitPanel data={{ ...data, states: g?.units ?? data.states, views: liveViews.value }} tasks={g?.tasks ?? {}} actions={actions} />;
+    return <UnitPanel data={{ ...data, states: g?.units ?? data.states, views: liveViews.value }} tasks={displayTasks.value} actions={actions} />;
   };
   render(<LivePanel />, panelHost);
+  const sideHost = document.createElement("div");
+  host.appendChild(sideHost);
+  render(<><OrdersPanel /><JournalPanel locate={(p) => view.camera.centerOn(p.x, p.y)} /></>, sideHost);
 
   // Repère pour les tests de fumée et le débogage.
-  Object.assign(window, { __map: view, __data: data, __game: { game, issue, advance, liveViews, unitStatus } });
+  Object.assign(window, { __map: view, __data: data, __game: { game, displayTasks, issue, advance, endTurn, drafts, phase, lastReplay, liveViews, unitStatus, currentHash, makeSave, loadSave, replayT, replayOpen, closeReplay } });
 }
 
 main().catch((err: unknown) => {

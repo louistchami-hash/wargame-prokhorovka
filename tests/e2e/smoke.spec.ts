@@ -213,13 +213,29 @@ test("ouverture au survol : la formation s'ouvre après un délai et se referme 
   await page.evaluate(() => localStorage.clear());
 });
 
-type GameLike = { game: { value: { minute: number; orders: { kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { pos: { x: number; y: number }; posture: string }> } } };
+type GameLike = {
+  game: { value: { minute: number; orders: { kind: string; target: string }[]; tasks: Record<string, unknown>; units: Record<string, { pos: { x: number; y: number }; posture: string }> } };
+  displayTasks: { value: Record<string, unknown> };
+};
+/** État affiché : ordres donnés (y compris ceux du tour, en transmission) et tâches prévues ou en cours. */
 const gameState = (page: Page) => page.evaluate(() => {
-  const g = (window as unknown as { __game: GameLike }).__game.game.value;
-  return { minute: g.minute, orders: g.orders.map((o) => ({ kind: o.kind, target: o.target })), tasks: Object.keys(g.tasks), units: g.units };
+  const w = (window as unknown as { __game: GameLike }).__game;
+  const g = w.game.value;
+  return { minute: g.minute, orders: g.orders.map((o) => ({ kind: o.kind, target: o.target })), tasks: Object.keys(w.displayTasks.value), units: g.units };
 });
+/** Fin de la phase d'ordres, puis fin de la relecture. */
+async function endTurn(page: Page, how: "click" | "space" | "n" = "click"): Promise<void> {
+  if (how === "click") await page.click(".sb-step");
+  else await page.keyboard.press(how === "space" ? "Space" : "n");
+  await page.waitForFunction(() => (window as unknown as { __game: { phase: { value: string } } }).__game.phase.value === "orders");
+  await page.evaluate(() => (window as unknown as { __game: { closeReplay: () => void } }).__game.closeReplay());
+}
+async function restart(page: Page): Promise<void> {
+  await page.click('button:has-text("Partie")');
+  await page.click('button:has-text("Recommencer")');
+}
 
-test("glisser un pion : chemin prévisualisé, ordre de mouvement, avance de 10 min", async ({ page }) => {
+test("glisser un pion : chemin prévisualisé, ordre de mouvement, tour d'une heure", async ({ page }) => {
   await page.click('.eb-seg button:has-text("Bataillon")');
   await zoomTo(page, 0.25, "su.29tk.32");
   const id = (await page.evaluate(() => [...(window as unknown as { __map: MapLike }).__map.counters.visibleIds].find((x) => x.startsWith("su.29tk.32.tb"))))!;
@@ -236,15 +252,15 @@ test("glisser un pion : chemin prévisualisé, ordre de mouvement, avance de 10 
   let g = await gameState(page);
   expect(g.orders).toEqual([{ kind: "move", target: id }]);
   expect(g.tasks).toContain(id);
-  await page.click(".sb-step");
-  await expect(page.locator(".sb-clock")).toHaveText("05:10");
+  await endTurn(page);
+  await expect(page.locator(".sb-clock")).toHaveText("06:00");
   g = await gameState(page);
-  expect(g.minute).toBe(10);
+  expect(g.minute).toBe(60);
   const after = g.units[id]!.pos;
   expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeGreaterThan(200);
-  await page.keyboard.press("n");
-  await expect(page.locator(".sb-clock")).toHaveText("05:20");
-  await page.click('button:has-text("Recommencer")');
+  await endTurn(page, "n");
+  await expect(page.locator(".sb-clock")).toHaveText("07:00");
+  await restart(page);
   await expect(page.locator(".sb-clock")).toHaveText("05:00");
   await page.evaluate(() => localStorage.clear());
 });
@@ -279,7 +295,8 @@ test("clic droit en boucle : défendre une zone ; en trait : attaquer ; Z et A f
   await page.keyboard.press("r");
   g = await gameState(page);
   expect(g.orders.at(-1)!.kind).toBe("posture");
-  expect(Object.entries(g.units).filter(([k]) => k.startsWith("su.18tk.")).every(([, u]) => u.posture === "reserve")).toBe(true);
+  // Les ordres partent en transmission (délai du niveau visé) : ils sont dans les ordres du tour.
+  expect(await page.evaluate(() => (window as unknown as { __game: { drafts: { value: unknown[] } } }).__game.drafts.value.length)).toBeGreaterThanOrEqual(3);
   await page.evaluate(() => localStorage.clear());
 });
 
@@ -374,8 +391,8 @@ test("ligne de front (L) : les unités choisies s'alignent ; Espace avance le to
   // Un seul ordre (outil de placement), une tâche par unité choisie.
   expect(g.orders.length).toBe(1);
   for (const i of ids) expect(g.tasks).toContain(i);
-  await page.keyboard.press("Space");
-  await expect(page.locator(".sb-clock")).toHaveText("05:10");
+  await endTurn(page, "space");
+  await expect(page.locator(".sb-clock")).toHaveText("06:00");
   // Un QG reçoit lui aussi un ordre de mouvement.
   const hq = await page.evaluate(() => {
     const w = window as unknown as { __game: { game: { value: { units: Record<string, { pos: { x: number; y: number } }> } }; issue: (r: unknown) => unknown } };
@@ -386,5 +403,34 @@ test("ligne de front (L) : les unités choisies s'alignent ; Espace avance le to
   expect(hq).toBeTruthy();
   const g2 = await gameState(page);
   expect(g2.tasks).toContain("su.29tk.qg");
-  await page.click('button:has-text("Recommencer")');
+  await restart(page);
+});
+
+test("tour simultané : départ conditionnel, relecture (lecture, pause, curseur), journal, sauvegarde et rechargement", async ({ page }) => {
+  await page.evaluate(() => {
+    const w = window as unknown as { __game: { issue: (r: unknown) => void }; __data: { views: Map<string, { pos: { x: number; y: number } }> } };
+    const p = w.__data.views.get("su.29tk.32.tb1")!.pos;
+    w.__game.issue({ kind: "move", target: "su.29tk.32.tb1", dest: { x: p.x - 900, y: p.y + 500 } });
+  });
+  await page.click('button:has-text("Ordres")');
+  await page.locator(".orders-panel .op-item select").first().selectOption("t:30");
+  await expect(page.locator(".orders-panel .op-meta").first()).toContainText("transmis en 10 min");
+  await page.click(".sb-step");
+  await expect(page.locator(".tb-replay")).toBeVisible();
+  await page.waitForTimeout(800);
+  await page.click(".tb-play"); // pause
+  await page.locator(".tb-replay input[type=range]").fill("250");
+  await expect(page.locator(".tb-rp-clock")).toHaveText("05:15");
+  await page.click('button:has-text("Journal")');
+  await expect(page.locator(".journal-panel")).toContainText("condition de départ remplie");
+  const tr = await page.evaluate(() => (window as unknown as { __game: { lastReplay: { value: { trails: Record<string, unknown[]> } } } }).__game.lastReplay.value.trails["su.29tk.32.tb1"]!.length);
+  expect(tr).toBe(61);
+  const h1 = await page.evaluate(() => (window as unknown as { __game: { currentHash: () => string } }).__game.currentHash());
+  const save = await page.evaluate(() => (window as unknown as { __game: { makeSave: () => unknown } }).__game.makeSave());
+  await endTurn(page, "space");
+  await page.evaluate((s) => (window as unknown as { __game: { loadSave: (s: unknown) => Promise<void> } }).__game.loadSave(s), save);
+  await expect(page.locator(".sb-notice")).toContainText("Intégrité vérifiée");
+  await expect(page.locator(".sb-clock")).toHaveText("06:00");
+  const h2 = await page.evaluate(() => (window as unknown as { __game: { currentHash: () => string } }).__game.currentHash());
+  expect(h2).toBe(h1);
 });

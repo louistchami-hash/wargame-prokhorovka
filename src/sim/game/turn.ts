@@ -183,7 +183,7 @@ function event(st: GameRun, e: Omit<GameEvent, "minute">): GameEvent {
 }
 
 /** Entrée en vigueur : replanification aux positions du moment ; les éléments déjà sous un ordre plus récent le gardent. */
-function activate(ctx: SimContext, st: GameRun, id: string, events: GameEvent[]): GameRun {
+function activate(ctx: SimContext, st: GameRun, id: string, events: GameEvent[], afterWait = false): GameRun {
   const q = st.queued[id]!;
   const idx = orderIndex(id);
   const leaves = requestLeaves(ctx, q.req);
@@ -222,7 +222,9 @@ function activate(ctx: SimContext, st: GameRun, id: string, events: GameEvent[])
   events.push(event(st, {
     side: q.side, kind: "orderActive", units: [q.req.target],
     pos: st.units[keep[0]!]?.pos,
-    text: `${name(ctx, q.req.target)} : ordre de ${KIND_LABEL[q.req.kind]} reçu${rt.delay_min ? ` (transmis en ${rt.delay_min} min)` : ""}.`,
+    text: afterWait
+      ? `${name(ctx, q.req.target)} : condition de départ remplie, ${KIND_LABEL[q.req.kind]} en cours (ordre ${id}).`
+      : `${name(ctx, q.req.target)} : ordre de ${KIND_LABEL[q.req.kind]} reçu (transmis en ${rt.delay_min} min).`,
   }));
   const status: OrderRuntime["status"] = instant ? "done" : "active";
   return { ...st, units, tasks, orders, runtime: { ...st.runtime, [id]: { ...rt, status, origin } } };
@@ -262,7 +264,7 @@ function commandPhase(ctx: SimContext, st: GameRun, events: GameEvent[]): GameRu
         events.push(event(st, { side: q.side, kind: "orderWaiting", units: [q.req.target], text: `${name(ctx, q.req.target)} : ordre ${id} reçu, en attente de sa condition de départ.` }));
       } else st = activate(ctx, st, id, events);
     } else if (rt.status === "waiting" && q.start && evalCondition(ctx, st, q.start, id)) {
-      st = activate(ctx, st, id, events);
+      st = activate(ctx, st, id, events, true);
     } else if (rt.status === "active" && q.abort && evalCondition(ctx, st, q.abort.when, id)) {
       st = abort(ctx, st, id, events);
     }

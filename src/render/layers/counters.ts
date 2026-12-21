@@ -109,6 +109,29 @@ export class CounterLayer {
     this.dirtyCut = true;
   }
 
+  /**
+   * Relecture (jalon 4) : chaque pion affiché suit sa trajectoire de l'heure, à l'instant `f` (0 à 1) choisi par les
+   * commandes de relecture ; pas d'avance automatique.
+   */
+  setManual(trails: ReadonlyMap<string, Vec2[]>, f: number): void {
+    for (const id of this.visible) {
+      const n = this.nodes.get(id);
+      const v = this.views.get(id);
+      if (!n || !v || n.leaving) continue;
+      const tr = trails.get(id);
+      if (tr && tr.length > 1) { n.path = tr; n.from = tr[0]!; n.to = tr[tr.length - 1]!; }
+      else { n.path = null; n.from = v.pos; n.to = v.pos; }
+      n.alphaFrom = n.alphaTo;
+      n.t = f;
+      n.dur = Infinity;
+    }
+  }
+
+  /** Instant de la relecture (0 à 1). */
+  seek(f: number): void {
+    for (const n of this.nodes.values()) if (!Number.isFinite(n.dur) && !n.leaving) n.t = f;
+  }
+
   /** Position monde actuellement affichée d'un pion (pendant une animation). */
   displayedWorld(id: string): Vec2 | null {
     const n = this.nodes.get(id);
@@ -304,7 +327,7 @@ export class CounterLayer {
     }
     let animating = false;
     for (const n of this.nodes.values()) {
-      if (n.t >= 1) continue;
+      if (n.t >= 1 || !Number.isFinite(n.dur)) continue;
       n.t = Math.min(1, n.t + dtMs / n.dur);
       animating = true;
       if (n.t >= 1 && n.leaving) n.root.visible = false;
